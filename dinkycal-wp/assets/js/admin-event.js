@@ -132,6 +132,44 @@
     }
 
     /**
+     * Venue screen: the block editor saves meta boxes in the background and does not reload, so messages
+     * queued by the server (for example "possible duplicate") are fetched after saving and shown as snackbars.
+     */
+    function initPendingNotices() {
+        if (!config.venueScreen || !window.wp || !window.wp.data) {
+            return;
+        }
+
+        var wasSaving = false;
+
+        window.wp.data.subscribe(function () {
+            var editor = window.wp.data.select('core/editor');
+            var editPost = window.wp.data.select('core/edit-post');
+            if (!editor) {
+                return;
+            }
+
+            var saving = (editor.isSavingPost() && !editor.isAutosavingPost()) || (editPost && editPost.isSavingMetaBoxes && editPost.isSavingMetaBoxes());
+
+            if (wasSaving && !saving) {
+                window.fetch(config.ajaxUrl + '?action=dinkycal_pending_notices&nonce=' + encodeURIComponent(config.noticesNonce), { credentials: 'same-origin' })
+                    .then(function (response) { return response.json(); })
+                    .then(function (json) {
+                        if (json && json.success) {
+                            json.data.forEach(function (notice) {
+                                var level = notice.level === 'error' ? 'error' : (notice.level === 'warning' ? 'warning' : 'info');
+                                window.wp.data.dispatch('core/notices').createNotice(level, notice.text, { isDismissible: true });
+                            });
+                        }
+                    })
+                    .catch(function () {});
+            }
+
+            wasSaving = !!saving;
+        });
+    }
+
+    /**
      * The block editor keeps the meta boxes in a collapsed panel at the bottom. The event details are the
      * main form for editors, so make the panel open by default, with a height that leaves room for the
      * title and description. Only defaults: whatever the user chooses later is remembered by WordPress.
@@ -154,6 +192,7 @@
     }
 
     initMetaBoxPanelDefaults();
+    initPendingNotices();
 
     document.addEventListener('DOMContentLoaded', function () {
         initLinks();

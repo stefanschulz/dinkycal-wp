@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 – unreleased (M2: venues)
+
+- Venue address (`_dinkycal_address`), "Venue details" metabox, duplicate warning (same name without case/country code like "(NL)", or same address; never blocks saving).
+- Searchable venue select in the event form (name or start of the address; in the browser up to 300 venues, via AJAX beyond), "Use as venue" creates a venue from the free text or reuses an existing one with the same name and address.
+- Venue list: name, address, number of events (linked to the filtered event list), status; sorted by name.
+- No silent orphans: a venue in use cannot be trashed directly; "Trash…" shows what happens and converts name and address to free text in the events. Permanent deletion does the same.
+- Notices from background saves in the block editor are shown as snackbars on the venue screen.
+
 ## 0.2.0 – unreleased (M1: event editing)
 
 - Event fields (date/time, venue or free text, performers, admission, ticket button, up to 8 info links, club flag, notice badge, category) with server-side validation and the "Event details" metabox.

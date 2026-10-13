@@ -13,7 +13,6 @@ use Dinkycal\WP\Meta\Notice;
 use Dinkycal\WP\Meta\Validation;
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
 use Dinkycal\WP\PostTypes\EventPostType;
-use Dinkycal\WP\PostTypes\VenuePostType;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -68,6 +67,20 @@ final class EventMetabox {
 		$deps = $screen->is_block_editor() ? array( 'wp-data', 'wp-preferences' ) : array();
 
 		wp_enqueue_style( 'dinkycal-admin', DINKYCAL_URL . 'assets/css/admin.css', array(), self::asset_version( 'assets/css/admin.css' ) );
+		wp_enqueue_script( 'dinkycal-venue-picker', DINKYCAL_URL . 'assets/js/venue-picker.js', array(), self::asset_version( 'assets/js/venue-picker.js' ), true );
+		wp_localize_script(
+			'dinkycal-venue-picker',
+			'dinkycalVenuePicker',
+			array(
+				'none'      => __( '— none (use the free text below) —', 'dinkycal' ),
+				/* translators: %d: number of venues */
+				'found'     => __( '%d venues found', 'dinkycal' ),
+				'foundOne'  => __( '1 venue found', 'dinkycal' ),
+				'foundNone' => __( 'No venue found', 'dinkycal' ),
+				'error'     => __( 'The venue could not be saved. Please try again.', 'dinkycal' ),
+				'needName'  => __( 'Please enter a name for the venue.', 'dinkycal' ),
+			)
+		);
 		wp_enqueue_script( 'dinkycal-admin-event', DINKYCAL_URL . 'assets/js/admin-event.js', $deps, self::asset_version( 'assets/js/admin-event.js' ), true );
 		wp_localize_script(
 			'dinkycal-admin-event',
@@ -138,38 +151,15 @@ final class EventMetabox {
 	 * @param array<string, mixed> $meta Event meta.
 	 */
 	private function render_where( array $meta ): void {
-		$venues = get_posts(
-			array(
-				'post_type'      => VenuePostType::NAME,
-				'post_status'    => 'publish',
-				'orderby'        => 'title',
-				'order'          => 'ASC',
-				'posts_per_page' => 500,
-				'no_found_rows'  => true,
-			)
-		);
-
 		$this->section_start( __( 'Where', 'dinkycal' ) );
 
-		echo '<p class="dinkycal-field"><label for="dinkycal-venue_id">' . esc_html__( 'Venue', 'dinkycal' ) . '</label>';
-		echo '<select id="dinkycal-venue_id" name="' . esc_attr( self::FORM_KEY ) . '[venue_id]" aria-describedby="dinkycal-help-where">';
-		echo '<option value="0">' . esc_html__( '— none (use the free text below) —', 'dinkycal' ) . '</option>';
-
-		foreach ( $venues as $venue ) {
-			printf(
-				'<option value="%1$d"%2$s>%3$s</option>',
-				(int) $venue->ID,
-				selected( (int) $meta['venue_id'], $venue->ID, false ),
-				esc_html( $venue->post_title )
-			);
-		}
-
-		echo '</select></p>';
+		( new VenuePicker() )->render( self::FORM_KEY . '[venue_id]', (int) $meta['venue_id'], 'dinkycal-help-where' );
 
 		echo '<div class="dinkycal-row">';
 		$this->input( 'location', __( 'Venue name (free text)', 'dinkycal' ), 'text', (string) $meta['location'], array( 'maxlength' => '255' ) );
 		$this->input( 'address', __( 'Address (free text)', 'dinkycal' ), 'text', (string) $meta['address'], array( 'maxlength' => '255' ) );
 		echo '</div>';
+		echo '<p><button type="button" class="button" data-dinkycal-adopt-venue hidden>' . esc_html__( 'Use as venue', 'dinkycal' ) . '</button></p>';
 		$this->help( 'where', __( 'Reusing venues saves typing and avoids duplicates. The free text is only used if no venue is selected.', 'dinkycal' ) );
 		$this->section_end();
 	}

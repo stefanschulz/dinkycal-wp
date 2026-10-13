@@ -21,6 +21,17 @@ export function cleanupEvents(): void {
     }
 }
 
+export function cleanupVenues(): void {
+    try {
+        const ids = wp(`post list --post_type=dinkycal_venue --post_status=any --s="${PREFIX}" --format=ids`);
+        if (ids) {
+            wp(`post delete ${ids} --force`);
+        }
+    } catch {
+        // nothing to clean up
+    }
+}
+
 export function ensureVenue(title: string, address: string): void {
     const existing = wp(`post list --post_type=dinkycal_venue --post_status=any --title="${title}" --format=ids`);
     if (!existing) {
@@ -41,6 +52,12 @@ export async function openNewEvent(page: Page): Promise<void> {
     await page.goto('/wp-admin/post-new.php?post_type=dinkycal_event');
     await dismissWelcome(page);
     await page.locator('#dinkycal-date_from').waitFor({ state: 'visible' });
+}
+
+export async function openNewVenue(page: Page): Promise<void> {
+    await page.goto('/wp-admin/post-new.php?post_type=dinkycal_venue');
+    await dismissWelcome(page);
+    await page.locator('#dinkycal-venue-address').waitFor({ state: 'visible' });
 }
 
 export async function setTitle(page: Page, title: string): Promise<void> {

@@ -40,6 +40,14 @@ Transient je Benutzer. Der Block-Editor speichert Meta-Boxen per POST, der auf e
 - **Suche (Entscheidung):** `Query/Search` ersetzt per `posts_search` die Standardsuche, wenn die Query das Argument `dinkycal_search` trägt. Jedes Wort muss in Titel, Inhalt, Auszug, Freitext-Ort/Adresse oder Ortstitel vorkommen (korrelierte `EXISTS`-Unterabfragen). Keine zweite Abfrage; Seitenzählung bleibt korrekt. Wiederverwendbar im Frontend (M3).
 - Admin-Liste (`Admin/EventList`): Standardansicht „Kommende“ inkl. Entwürfe ohne Datum (stehen oben); Ansichten `dinkycal_view=upcoming|past|all`, `post_status=draft|trash`; `id:12` springt auf einen Termin.
 
+## Orte (M2)
+
+- `Venues/VenueRepository` ist die einzige Stelle für Ortsabfragen: `all()`, `search()` (Name enthält **oder** Adresse beginnt mit), `find_duplicates()`, `find_exact()`, `create_or_reuse()`, `usage_counts()` (ein Query für alle Orte einer Listenseite), `detach_from_events()`.
+- `Venues/Normalizer` (rein, ohne WP): Namen ohne Groß-/Kleinschreibung, Mehrfach-Leerzeichen und angehängtes Länderkürzel `(NL)`; Adressen zusätzlich ohne Satzzeichen. „Gleicher Ort“ = gleicher Name **und** gleiche Adresse (Wiederverwendung); Dublettenwarnung = gleicher Name **oder** gleiche Adresse.
+- Ort-Auswahl (`Admin/VenuePicker`, `assets/js/venue-picker.js`): bis `LOCAL_LIMIT` (300) Orte stehen im Seitenquelltext und werden im Browser gefiltert, darüber fragt die Suche den Server (entprellt). Ohne JavaScript bleibt das normale Auswahlfeld. Der gewählte Ort ist immer eine Option. AJAX: `dinkycal_venue_search`, `dinkycal_venue_adopt` (Nonce + Capability).
+- Löschschutz (`Admin/VenueTrash`): `pre_trash_post` verweigert den Papierkorb für Orte in Benutzung (Hinweis); die Zeilenaktion „Papierkorb…“ führt zu einer Bestätigungsseite, die Name und Adresse als Freitext in die Termine schreibt (alle Status, auch Papierkorb) und dann den Ort in den Papierkorb legt. `before_delete_post` übernimmt beim endgültigen Löschen ebenfalls.
+- Meldungen im Block-Editor: nach dem Speichern der Meta-Boxen holt `admin-event.js` anstehende Meldungen per AJAX (`dinkycal_pending_notices`) und zeigt sie als Snackbar (Orte-Bildschirm). Termine laden stattdessen neu (siehe oben).
+
 ## Tests
 
 `tests/Integration/IntegrationTestCase` registriert Beitragstypen und Meta vor jedem Test neu und legt vor jeder Testklasse die Standardkategorien an – `WP_UnitTestCase` entfernt beides nach jedem Test bzw. jeder Klasse. E2E-Tests (`tests/e2e/editor-tasks.spec.ts`) bilden die Redakteursaufgaben im echten Block-Editor ab und räumen über WP-CLI im Docker-Stack auf (nur lokal).

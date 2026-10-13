@@ -13,11 +13,16 @@ use Dinkycal\WP\Admin\EventMetabox;
 use Dinkycal\WP\Admin\Help;
 use Dinkycal\WP\Admin\Notices;
 use Dinkycal\WP\Admin\PublishGuard;
+use Dinkycal\WP\Admin\VenueList;
+use Dinkycal\WP\Admin\VenueMetabox;
+use Dinkycal\WP\Admin\VenuePicker;
+use Dinkycal\WP\Admin\VenueTrash;
 use Dinkycal\WP\Meta\EventMeta;
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
 use Dinkycal\WP\PostTypes\EventPostType;
 use Dinkycal\WP\PostTypes\VenuePostType;
 use Dinkycal\WP\Query\Search;
+use Dinkycal\WP\Venues\VenueMeta;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -45,7 +50,9 @@ final class Plugin {
 		add_action( 'init', array( $this, 'maybe_upgrade' ), 20 );
 
 		add_action( 'init', array( new EventMeta(), 'register' ) );
+		add_action( 'init', array( new VenueMeta(), 'register' ) );
 		( new Search() )->register();
+		( new VenueTrash() )->register();
 		( new PublishGuard() )->register();
 
 		if ( is_admin() ) {
@@ -53,6 +60,9 @@ final class Plugin {
 			( new EventMetabox() )->register();
 			( new EventList() )->register();
 			( new DuplicateAction() )->register();
+			( new VenueMetabox() )->register();
+			( new VenueList() )->register();
+			( new VenuePicker() )->register();
 			( new Help() )->register();
 		}
 	}

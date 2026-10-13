@@ -99,7 +99,7 @@ dinkycal-wp/                          (Repo-Root = Entwicklungsumgebung)
 
 ## 5. Meilensteine
 
-Je Meilenstein: ein Branch/PR, Tests zuerst bzw. zugleich, Abnahme-Checkliste im PR, danach Selbstreview (Sicherheit/Datenschutz/A11y), Changelog, 5-Zeilen-Demo („So probierst du es aus"). Die Abnahmekriterien stehen vollständig in Spec `09`; hier die Arbeitspakete.
+Je Meilenstein (direkt auf `main`, keine Feature-Branches): Tests zuerst bzw. zugleich, Abnahme-Checkliste im PR, danach Selbstreview (Sicherheit/Datenschutz/A11y), Changelog, 5-Zeilen-Demo („So probierst du es aus"). Die Abnahmekriterien stehen vollständig in Spec `09`; hier die Arbeitspakete.
 
 ### M0 – Gerüst
 - Repo-Werkzeug aufsetzen: `composer.json`, `package.json`, `phpcs.xml.dist` (WordPress-Extra + PHPCompatibilityWP), `phpstan.neon` (Level 6 + `szepeviktor/phpstan-wordpress`), PHPUnit-Configs, `bin/install-wp-tests.sh`, `.docker/` (WordPress + MariaDB, Plugin-Ordner gemountet, `test.sh`), CI-Workflow.

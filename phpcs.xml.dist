@@ -37,6 +37,8 @@
                 <element value="edit_dinkycal_venues"/>
                 <element value="publish_dinkycal_events"/>
                 <element value="manage_dinkycal_categories"/>
+                <element value="delete_dinkycal_venues"/>
+                <element value="publish_dinkycal_venues"/>
             </property>
         </properties>
     </rule>

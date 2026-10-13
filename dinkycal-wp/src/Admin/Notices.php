@@ -14,6 +14,8 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Notices {
 
+	public const AJAX_NONCE = 'dinkycal_pending_notices';
+
 	private const TTL = 300;
 
 	/**
@@ -21,6 +23,7 @@ final class Notices {
 	 */
 	public function register(): void {
 		add_action( 'admin_notices', array( $this, 'render' ) );
+		add_action( 'wp_ajax_dinkycal_pending_notices', array( $this, 'ajax_pending' ) );
 	}
 
 	/**
@@ -88,6 +91,32 @@ final class Notices {
 				'error' === $notice['level'] ? ' role="alert"' : ''
 			);
 		}
+	}
+
+	/**
+	 * Return and clear the queued notices of the current user.
+	 *
+	 * @return list<array{level: string, text: string}>
+	 */
+	public static function take(): array {
+		$user_id = get_current_user_id();
+		$pending = self::pending( $user_id );
+
+		if ( array() !== $pending ) {
+			delete_transient( self::key( $user_id ) );
+		}
+
+		return $pending;
+	}
+
+	/**
+	 * AJAX: hand the queued notices to the block editor, which shows them as snackbars after saving
+	 * meta boxes (the editor does not reload the page).
+	 */
+	public function ajax_pending(): void {
+		check_ajax_referer( self::AJAX_NONCE, 'nonce' );
+
+		wp_send_json_success( self::take() );
 	}
 
 	/**
