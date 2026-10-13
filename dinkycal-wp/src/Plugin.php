@@ -8,6 +8,7 @@
 namespace Dinkycal\WP;
 
 use Dinkycal\WP\Admin\DuplicateAction;
+use Dinkycal\WP\Admin\EventBulk;
 use Dinkycal\WP\Admin\EventList;
 use Dinkycal\WP\Admin\EventMetabox;
 use Dinkycal\WP\Admin\Help;
@@ -17,6 +18,7 @@ use Dinkycal\WP\Admin\Privacy;
 use Dinkycal\WP\Admin\PublishGuard;
 use Dinkycal\WP\Admin\SettingsPage;
 use Dinkycal\WP\Admin\VenueList;
+use Dinkycal\WP\Admin\VenueMerge;
 use Dinkycal\WP\Admin\VenueMetabox;
 use Dinkycal\WP\Admin\VenuePicker;
 use Dinkycal\WP\Admin\VenueTrash;
@@ -74,6 +76,7 @@ final class Plugin {
 		add_action( 'init', array( new VenueMeta(), 'register' ) );
 		( new Search() )->register();
 		( new VenueTrash() )->register();
+		( new VenueMerge() )->register();
 		( new Archive() )->register();
 		( new Single() )->register();
 		( new Rewrite() )->register();
@@ -92,6 +95,7 @@ final class Plugin {
 			( new Notices() )->register();
 			( new EventMetabox() )->register();
 			( new EventList() )->register();
+			( new EventBulk() )->register();
 			( new DuplicateAction() )->register();
 			( new VenueMetabox() )->register();
 			( new VenueList() )->register();

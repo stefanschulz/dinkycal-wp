@@ -35,6 +35,92 @@ final class VenueList {
 		add_action( "manage_{$type}_posts_custom_column", array( $this, 'render_column' ), 10, 2 );
 		add_action( 'pre_get_posts', array( $this, 'default_order' ) );
 		add_filter( 'the_posts', array( $this, 'preload_counts' ), 10, 2 );
+		add_action( 'restrict_manage_posts', array( $this, 'render_check_filter' ), 10, 2 );
+		add_action( 'pre_get_posts', array( $this, 'apply_check_filter' ) );
+		add_filter( "bulk_actions-edit-{$type}", array( $this, 'bulk_actions' ) );
+		add_filter( "handle_bulk_actions-edit-{$type}", array( $this, 'handle_bulk_action' ), 10, 3 );
+	}
+
+	/**
+	 * "Check" dropdown above the venue list: venues without events, possible duplicates.
+	 *
+	 * @param string $post_type Post type of the screen.
+	 * @param string $which     `top` or `bottom`.
+	 */
+	public function render_check_filter( string $post_type, string $which = 'top' ): void {
+		if ( VenuePostType::NAME !== $post_type || 'top' !== $which ) {
+			return;
+		}
+
+		$current = isset( $_GET['dinkycal_check'] ) ? sanitize_key( wp_unslash( $_GET['dinkycal_check'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list filter.
+
+		echo '<label class="screen-reader-text" for="dinkycal-check">' . esc_html__( 'Check venues', 'dinkycal' ) . '</label>';
+		echo '<select name="dinkycal_check" id="dinkycal-check">';
+		printf( '<option value="">%s</option>', esc_html__( 'All venues', 'dinkycal' ) );
+		printf( '<option value="unused"%1$s>%2$s</option>', selected( $current, 'unused', false ), esc_html__( 'Without events', 'dinkycal' ) );
+		printf( '<option value="duplicates"%1$s>%2$s</option>', selected( $current, 'duplicates', false ), esc_html__( 'Possible duplicates', 'dinkycal' ) );
+		echo '</select>';
+	}
+
+	/**
+	 * Apply the "Check" filter: only the matching venues, duplicates side by side.
+	 *
+	 * @param \WP_Query $query Query.
+	 */
+	public function apply_check_filter( \WP_Query $query ): void {
+		global $pagenow;
+
+		if ( ! is_admin() || ! $query->is_main_query() || 'edit.php' !== $pagenow || VenuePostType::NAME !== $query->get( 'post_type' ) ) {
+			return;
+		}
+
+		$check = isset( $_GET['dinkycal_check'] ) ? sanitize_key( wp_unslash( $_GET['dinkycal_check'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only list filter.
+
+		if ( 'unused' === $check ) {
+			$ids = VenueRepository::without_events();
+		} elseif ( 'duplicates' === $check ) {
+			$groups = VenueRepository::duplicate_groups();
+			$ids    = array() === $groups ? array() : array_merge( ...$groups );
+			$query->set( 'orderby', 'post__in' );
+		} else {
+			return;
+		}
+
+		// An empty list must match nothing (post__in with no IDs would match everything).
+		$query->set( 'post__in', array() !== $ids ? $ids : array( 0 ) );
+	}
+
+	/**
+	 * Add "Merge" to the bulk actions.
+	 *
+	 * @param array<string, string> $actions Actions.
+	 * @return array<string, string>
+	 */
+	public function bulk_actions( array $actions ): array {
+		$actions['dinkycal_merge'] = __( 'Merge venues…', 'dinkycal' );
+
+		return $actions;
+	}
+
+	/**
+	 * Bulk "Merge": continue on the confirmation page.
+	 *
+	 * @param string $redirect Redirect URL.
+	 * @param string $action   Bulk action.
+	 * @param int[]  $ids      Selected venues.
+	 */
+	public function handle_bulk_action( string $redirect, string $action, array $ids ): string {
+		if ( 'dinkycal_merge' !== $action ) {
+			return $redirect;
+		}
+
+		if ( count( $ids ) < 2 ) {
+			Notices::add( 'warning', __( 'Select at least two venues to merge.', 'dinkycal' ) );
+
+			return $redirect;
+		}
+
+		return VenueMerge::url( $ids );
 	}
 
 	/**

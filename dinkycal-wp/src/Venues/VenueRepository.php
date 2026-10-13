@@ -101,6 +101,109 @@ final class VenueRepository {
 	}
 
 	/**
+	 * Groups of venues that look like duplicates (same normalized name, or same non-empty normalized address),
+	 * each group sorted by name, groups sorted by their first venue.
+	 *
+	 * @return list<list<int>> Venue IDs per group (at least two each).
+	 */
+	public static function duplicate_groups(): array {
+		$venues = self::all();
+		$parent = array();
+
+		$find = static function ( int $id ) use ( &$parent ): int {
+			while ( $parent[ $id ] !== $id ) {
+				$parent[ $id ] = $parent[ $parent[ $id ] ];
+				$id            = $parent[ $id ];
+			}
+
+			return $id;
+		};
+
+		// First venue seen per key; later venues with the same key join its group.
+		$seen = array(
+			'name'    => array(),
+			'address' => array(),
+		);
+
+		foreach ( $venues as $venue ) {
+			$parent[ $venue['id'] ] = $venue['id'];
+			$keys                   = array(
+				'name'    => Normalizer::name( $venue['title'] ),
+				'address' => Normalizer::address( $venue['address'] ),
+			);
+
+			foreach ( $keys as $kind => $key ) {
+				if ( '' === $key ) {
+					continue;
+				}
+
+				if ( isset( $seen[ $kind ][ $key ] ) ) {
+					$parent[ $find( $venue['id'] ) ] = $find( $seen[ $kind ][ $key ] );
+				} else {
+					$seen[ $kind ][ $key ] = $venue['id'];
+				}
+			}
+		}
+
+		$groups = array();
+
+		foreach ( $venues as $venue ) {
+			$groups[ $find( $venue['id'] ) ][] = $venue['id'];
+		}
+
+		return array_values( array_filter( $groups, static fn ( array $group ): bool => count( $group ) > 1 ) );
+	}
+
+	/**
+	 * Venues that no event uses.
+	 *
+	 * @return list<int> Venue IDs.
+	 */
+	public static function without_events(): array {
+		$ids    = wp_list_pluck( self::all(), 'id' );
+		$counts = self::usage_counts( $ids );
+
+		return array_values( array_filter( array_map( 'intval', $ids ), static fn ( int $id ): bool => 0 === ( $counts[ $id ] ?? 0 ) ) );
+	}
+
+	/**
+	 * Merge venues: every event of the removed venues moves to the one that stays, then the others are deleted for good.
+	 *
+	 * @param int   $keep   Venue that stays.
+	 * @param int[] $remove Venues to merge into it (the kept one is ignored).
+	 * @return array{moved: int, removed: list<array{title: string, address: string}>}
+	 */
+	public static function merge( int $keep, array $remove ): array {
+		$result = array(
+			'moved'   => 0,
+			'removed' => array(),
+		);
+
+		foreach ( array_unique( array_map( 'absint', $remove ) ) as $venue_id ) {
+			$venue = get_post( $venue_id );
+
+			if ( $venue_id === $keep || null === $venue || VenuePostType::NAME !== $venue->post_type ) {
+				continue;
+			}
+
+			foreach ( self::event_ids_using( $venue_id ) as $event_id ) {
+				update_post_meta( $event_id, Fields::key( 'venue_id' ), (string) $keep );
+				clean_post_cache( $event_id );
+				++$result['moved'];
+			}
+
+			$result['removed'][] = array(
+				'title'   => $venue->post_title,
+				'address' => self::address_of( $venue_id ),
+			);
+
+			wp_delete_post( $venue_id, true );
+		}
+
+		return $result;
+	}
+
+	/**
 	 * Address of a venue.
 	 *
 	 * @param int $venue_id Venue ID.
@@ -282,21 +385,34 @@ final class VenueRepository {
 	 * @return int Number of events changed.
 	 */
 	public static function detach_from_events( int $venue_id ): int {
-		$title   = get_the_title( $venue_id );
-		$address = self::address_of( $venue_id );
-		$ids     = self::event_ids_using( $venue_id );
+		$ids = self::event_ids_using( $venue_id );
 
 		foreach ( $ids as $event_id ) {
-			update_post_meta( $event_id, Fields::key( 'location' ), $title );
+			self::detach_event( $event_id );
+		}
+
+		return count( $ids );
+	}
+
+	/**
+	 * Turn the venue of one event into free text (name and address) and unlink it.
+	 *
+	 * @param int $event_id Event ID.
+	 */
+	public static function detach_event( int $event_id ): void {
+		$venue_id = absint( get_post_meta( $event_id, Fields::key( 'venue_id' ), true ) );
+
+		if ( $venue_id > 0 && null !== get_post( $venue_id ) ) {
+			update_post_meta( $event_id, Fields::key( 'location' ), get_the_title( $venue_id ) );
+
+			$address = self::address_of( $venue_id );
 
 			if ( '' !== $address ) {
 				update_post_meta( $event_id, Fields::key( 'address' ), $address );
 			}
-
-			delete_post_meta( $event_id, Fields::key( 'venue_id' ) );
-			clean_post_cache( $event_id );
 		}
 
-		return count( $ids );
+		delete_post_meta( $event_id, Fields::key( 'venue_id' ) );
+		clean_post_cache( $event_id );
 	}
 }
