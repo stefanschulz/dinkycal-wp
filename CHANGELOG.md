@@ -8,7 +8,6 @@
 - Shortcode `[dinkycal_events]` and block `dinkycal/events` (server-side rendered, no JS build).
 - Neutral base stylesheet (< 3 KB), loaded only when a list is rendered; `dinkycal_enqueue_styles` switches it off. `noindex` for search and date-range results.
 - Search (admin and public) now also covers the performers field.
-- "View events page" link at the end of the Events menu and "Events page" under the site name in the admin bar (also on the website), for users who may edit events.
 
 ## 0.3.0 – unreleased (M2: venues)
 

@@ -13,7 +13,6 @@ use Dinkycal\WP\Admin\EventMetabox;
 use Dinkycal\WP\Admin\Help;
 use Dinkycal\WP\Admin\Notices;
 use Dinkycal\WP\Admin\PublishGuard;
-use Dinkycal\WP\Admin\QuickLinks;
 use Dinkycal\WP\Admin\VenueList;
 use Dinkycal\WP\Admin\VenueMetabox;
 use Dinkycal\WP\Admin\VenuePicker;
@@ -61,7 +60,6 @@ final class Plugin {
 		( new Shortcodes() )->register();
 		add_action( 'init', array( new EventsBlock(), 'register' ) );
 		( new PublishGuard() )->register();
-		( new QuickLinks() )->register();
 
 		if ( is_admin() ) {
 			( new Notices() )->register();
