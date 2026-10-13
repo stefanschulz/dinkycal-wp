@@ -1,0 +1,94 @@
+/*
+ * DinkyCal WP - neutral styles of the event detail page (layout only). Loaded on single events only.
+ */
+.dinkycal-event-single .dinkycal-event-title {
+	display: block;
+	margin: 0 0 0.25em;
+	font-size: 2em;
+}
+
+.dinkycal-event-lead {
+	margin: 0 0 1rem;
+	font-size: 1.1em;
+}
+
+.dinkycal-alert {
+	display: block;
+	margin: 0 0 1rem;
+	padding: 0.5rem 1rem;
+	border: 2px solid currentColor;
+	font-weight: 700;
+}
+
+.dinkycal-event-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(12rem, 1fr);
+	gap: 2rem;
+	align-items: start;
+}
+
+.dinkycal-event-image {
+	margin: 0 0 1rem;
+}
+
+.dinkycal-event-image img {
+	max-width: 100%;
+	height: auto;
+}
+
+.dinkycal-facts {
+	display: grid;
+	grid-template-columns: max-content 1fr;
+	gap: 0.4rem 1rem;
+	margin: 0 0 1.5rem;
+}
+
+.dinkycal-facts dt {
+	font-weight: 700;
+}
+
+.dinkycal-facts dd {
+	margin: 0;
+}
+
+.dinkycal-event-actions {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+	align-items: flex-start;
+}
+
+.dinkycal-event-actions h2 {
+	margin: 0;
+	font-size: 1.2em;
+}
+
+.dinkycal-btn {
+	display: inline-block;
+	padding: 0.5em 1em;
+	border: 2px solid currentColor;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.dinkycal-btn--primary {
+	font-weight: 700;
+}
+
+.dinkycal-related {
+	margin-top: 2rem;
+}
+
+@media (max-width: 40rem) {
+	.dinkycal-event-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.dinkycal-facts {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.dinkycal-facts dd {
+		margin-bottom: 0.5rem;
+	}
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "dinkycal/event-single",
+  "title": "Event details",
+  "category": "widgets",
+  "icon": "calendar-alt",
+  "description": "The detail page of the current event: date, venue, performers, tickets, description and further events. Meant for the single event template.",
+  "textdomain": "dinkycal",
+  "editorScript": "file:./edit.js",
+  "render": "file:./render.php",
+  "usesContext": ["postId", "postType"],
+  "supports": {
+    "html": false,
+    "inserter": true
+  }
+}

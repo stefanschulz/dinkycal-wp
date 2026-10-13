@@ -16,7 +16,8 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Assets {
 
-	public const STYLE_HANDLE = 'dinkycal';
+	public const STYLE_HANDLE        = 'dinkycal';
+	public const SINGLE_STYLE_HANDLE = 'dinkycal-single';
 
 	/**
 	 * Enqueue the stylesheet (idempotent).
@@ -32,5 +33,17 @@ final class Assets {
 		}
 
 		wp_enqueue_style( self::STYLE_HANDLE, DINKYCAL_URL . 'assets/css/dinkycal.css', array(), EventMetabox::asset_version( 'assets/css/dinkycal.css' ) );
+	}
+
+	/**
+	 * Enqueue the stylesheet of the detail page (idempotent; follows the same filter).
+	 */
+	public static function enqueue_single(): void {
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- documented above.
+		if ( ! apply_filters( 'dinkycal_enqueue_styles', true ) ) {
+			return;
+		}
+
+		wp_enqueue_style( self::SINGLE_STYLE_HANDLE, DINKYCAL_URL . 'assets/css/dinkycal-single.css', array( self::STYLE_HANDLE ), EventMetabox::asset_version( 'assets/css/dinkycal-single.css' ) );
 	}
 }

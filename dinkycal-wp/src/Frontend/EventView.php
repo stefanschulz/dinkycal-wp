@@ -71,6 +71,7 @@ final class EventView {
 			'iso'           => '' === $date_from ? '' : ( '' !== $time_from ? $date_from . 'T' . $time_from : $date_from ),
 			'date_text'     => self::date_text( $date_from, $date_to, $time_from, $time_to, $long, $multi_day ),
 			'start_text'    => Format::date( $date_from, $long ),
+			'end_text'      => Format::date( $date_to, $long ),
 			'time_text'     => self::time_text( $time_from, $time_to ),
 			'venue_title'   => $venue_title,
 			'venue_address' => $venue_address,

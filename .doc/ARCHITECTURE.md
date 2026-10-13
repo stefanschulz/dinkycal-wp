@@ -58,6 +58,16 @@ Transient je Benutzer. Der Block-Editor speichert Meta-Boxen per POST, der auf e
 - **Suche** erweitert gegenüber der Spec: auch das Feld „Mitwirkende“ (Künstler sind der häufigste Suchbegriff).
 - **A11y:** axe (WCAG 2 A/AA, 2.1/2.2 AA) im E2E-Test; das Plugin-CSS sorgt für 24 px Zielgröße der Seitenlinks.
 
+## Detailseite (M4)
+
+- `Frontend/SingleRenderer` baut den Kontext, `templates/event-single.php` druckt ihn (Spec `04` §4). Block-Themes: Block `dinkycal/event-single` (nimmt `postId` aus dem Kontext) in der registrierten Vorlage `single-dinkycal_event`; klassische Themes: `template_include` auf `templates/single-template.php`, falls das Theme keine eigene `single-dinkycal_event.php` hat.
+- Links werden bei der Ausgabe erneut geprüft (`Validation::url`), auch wenn die Meta-Sanitizer schon filtern (Altdaten, direkte DB-Schreibzugriffe).
+- Karte: nur ein OSM-Suchlink (`rel="noopener"`), kein Embed; `map_mode=off` blendet ihn aus, `click` (Phase 2) verhält sich bis dahin wie `link`.
+- „Weitere Termine“: die nächsten drei kommenden, nicht abgesagten Termine ohne den aktuellen (Karten-Template `event-card`). Tour-Liste folgt in Phase 2.
+- CSS der Detailseite liegt getrennt in `dinkycal-single.css` und wird nur dort geladen (das Listen-CSS bleibt unter 3 KB).
+- Slugs (`Frontend/Slugs`): `wp_unique_post_slug_is_bad_flat_slug` sperrt reservierte Wörter; `wp_unique_post_slug` bevorzugt `<slug>-<datum>`; weil der Block-Editor erst den Beitrag und danach das Formular mit dem Datum speichert, ersetzt `Slugs::apply_date_suffix()` nach dem Speichern der Metabox eine von WordPress erzeugte Zahl (`-2`) durch das Datum – ein vom Redakteur selbst gewählter Slug bleibt unangetastet.
+- „Zum Kalender hinzufügen“ erscheint auf der Detailseite erst mit M5 (Einzel-ICS).
+
 ## Tests
 
 `tests/Integration/IntegrationTestCase` registriert Beitragstypen und Meta vor jedem Test neu und legt vor jeder Testklasse die Standardkategorien an – `WP_UnitTestCase` entfernt beides nach jedem Test bzw. jeder Klasse. E2E-Tests (`tests/e2e/editor-tasks.spec.ts`) bilden die Redakteursaufgaben im echten Block-Editor ab und räumen über WP-CLI im Docker-Stack auf (nur lokal).

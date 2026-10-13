@@ -7,6 +7,7 @@
 
 namespace Dinkycal\WP\Admin;
 
+use Dinkycal\WP\Frontend\Slugs;
 use Dinkycal\WP\Meta\EventMeta;
 use Dinkycal\WP\Meta\Fields;
 use Dinkycal\WP\Meta\Notice;
@@ -373,6 +374,7 @@ final class EventMetabox {
 			wp_set_object_terms( $post_id, 0 === $category ? array() : array( $category ), CategoryTaxonomy::NAME );
 		}
 
+		Slugs::apply_date_suffix( $post_id );
 		$this->enforce_date_for_publishing( $post_id, $post, (string) ( $result['values']['date_from'] ?? '' ) );
 	}
 

@@ -20,6 +20,8 @@ use Dinkycal\WP\Admin\VenueTrash;
 use Dinkycal\WP\Frontend\Archive;
 use Dinkycal\WP\Frontend\Blocks\EventsBlock;
 use Dinkycal\WP\Frontend\Shortcodes;
+use Dinkycal\WP\Frontend\Single;
+use Dinkycal\WP\Frontend\Slugs;
 use Dinkycal\WP\Meta\EventMeta;
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
 use Dinkycal\WP\PostTypes\EventPostType;
@@ -57,6 +59,8 @@ final class Plugin {
 		( new Search() )->register();
 		( new VenueTrash() )->register();
 		( new Archive() )->register();
+		( new Single() )->register();
+		( new Slugs() )->register();
 		( new Shortcodes() )->register();
 		add_action( 'init', array( new EventsBlock(), 'register' ) );
 		( new PublishGuard() )->register();

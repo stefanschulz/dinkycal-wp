@@ -1,6 +1,6 @@
 # DinkyCal WP – Projektstatus
 
-**Version**: 0.4.0 (M3) · **Stand**: 2026-10-13
+**Version**: 0.5.0 (M4) · **Stand**: 2026-10-13
 
 ## Meilensteine
 
@@ -10,8 +10,9 @@
 | M1 Termin erfassen | ✔ umgesetzt |
 | M2 Orte | ✔ umgesetzt |
 | M3 Frontend-Liste | ✔ umgesetzt |
-| M4 Detailseite | offen – als Nächstes |
-| M5–M8 | offen |
+| M4 Detailseite | ✔ umgesetzt |
+| M5 Kalender & strukturierte Daten | offen – als Nächstes |
+| M6–M8 | offen |
 | M9 Ausbau (Phase 2) | offen |
 
 ## M0 – Abnahme (Spec `09`)
@@ -83,6 +84,25 @@ Stand der Tests: 29 Unit, 122 Integration, 21 E2E – lokal grün. Die CI auf Gi
 - Menüeintrag „Events“ im Frontend: auf der Dev-Instanz per `.docker/add-events-nav-link.php`; auf der echten Website legt ihn der Betreiber im Menü an (Anleitung folgt in `USER_GUIDE.md`, M8). Das Plugin verändert keine Menüs.
 - Die Dev-Instanz braucht für `/termine/` sprechende Adressen (`wp rewrite structure …`, siehe `.docker/README.md`).
 
+## M4 – Abnahme (Spec `09`)
+
+| Kriterium | Ergebnis |
+|---|---|
+| Termin ohne Ort/Mitwirkende/Eintritt zeigt keine leeren Zeilen | ✔ `SingleEventTest::testEventWithoutOptionalFields…`, E2E |
+| Abgesagter Termin ist als solcher erkennbar (Text) | ✔ `testNoticeIsAVisibleText…` (alle vier Hinweise, passende Rolle), E2E |
+| Links nur `http(s)`/`mailto` | ✔ `testUnsafeLinksFromOldData…` (Ausgabe prüft erneut), Validierung aus M1 |
+| Faktenliste, Haupt-/Info-Links, OSM-Link, „Weitere Termine“, Breadcrumb-Funktion | ✔ Tests + E2E im Block-Theme |
+| Vorlage Block-Theme + klassischer Fallback, Theme-Override | ✔ `testBlockTemplateAndClassicFallback`, `testThemeCanOverride…` |
+| Slug-Strategie (Datum bei Duplikat, reservierte Wörter) | ✔ Integrationstests + E2E im echten Block-Editor |
+| axe ohne Befunde, ohne JS bedienbar, keine Fremdanfragen, 360 px | ✔ E2E |
+
+Stand der Tests: 29 Unit, 145 Integration, 28 E2E – lokal grün. Die CI auf GitHub ist noch nicht gelaufen.
+
+**Hinweise**
+
+- „Zum Kalender hinzufügen“ fehlt auf der Detailseite bis M5 (braucht den Einzel-ICS-Endpunkt).
+- Zeitformat: die Detailseite folgt dem WordPress-Zeitformat (auf der Dev-Instanz `7:30 pm`); für „19:30 Uhr“ das Format `H:i \U\h\r` einstellen.
+
 ## Nächste Schritte
 
-1. M4: Detailseite (`/termine/<slug>/`, Block-Vorlage + klassischer Fallback, Faktenliste, Haupt-/Info-Links, OSM-Link, Abgesagt-Hinweis, „Weitere Termine“, Breadcrumb-Hilfsfunktion, Slug-Strategie).
+1. M5: ICS-Abo-Feed (`/termine/feed.ics`), Einzel-ICS (`/termine/<slug>/ics/`) mit „Zum Kalender hinzufügen“ auf der Detailseite, JSON-LD (`MusicEvent`), optional Open-Graph-Metadaten. `IcalWriter` wird aus DinkyCal `IcalExporter` portiert.

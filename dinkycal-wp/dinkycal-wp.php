@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       DinkyCal WP
  * Description:       Lean event management for WordPress: events, venues, list/detail output, blocks, iCal feed and schema.org data. No external requests.
- * Version:           0.4.0
+ * Version:           0.5.0
  * Requires at least: 7.0
  * Requires PHP:      8.2
  * Author:            Stefan Schulz
@@ -33,6 +33,7 @@ define( 'DINKYCAL_URL', plugin_dir_url( __FILE__ ) );
 unset( $dinkycal_header );
 
 require_once DINKYCAL_DIR . 'src/autoload.php';
+require_once DINKYCAL_DIR . 'src/functions.php';
 
 register_activation_hook( __FILE__, array( \Dinkycal\WP\Activator::class, 'activate' ) );
 register_deactivation_hook( __FILE__, array( \Dinkycal\WP\Activator::class, 'deactivate' ) );

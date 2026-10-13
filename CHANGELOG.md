@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 – unreleased (M4: event detail page)
+
+- Detail page `/termine/<slug>/`: title, lead line (date · venue), visible notice for cancelled / sold-out / changed / postponed events (`role="alert"` or `status`), image with caption, facts list (date, time, venue, performers, admission, info links – only filled rows), description, plain OpenStreetMap search link (nothing is loaded from OSM; `map_mode` = off hides it), main button (ticket / registration), link back to all events and up to three further upcoming events as cards.
+- Templates for block themes (registered block template `single-dinkycal_event` with the new block `dinkycal/event-single`) and classic themes (plugin template as fallback); overridable as `<theme>/dinkycal/event-single.php`.
+- Links are validated again at output time (http/https, mailto only for the main button).
+- `dinkycal_breadcrumb_items()` for themes (Home > Events > event), filter `dinkycal_breadcrumb_items`.
+- Slugs: an event with the title of an existing one gets `<slug>-<date>` instead of `<slug>-2` (also when the date is saved after the post, as in the block editor); the words `kategorie`, `feed`, `feed-ics`, `ics`, `page` are reserved.
+
 ## 0.4.0 – unreleased (M3: public event list)
 
 - Event archive `/termine/` (block theme: registered block template `archive-dinkycal_event`; classic themes: plugin template as fallback) and event category archives.

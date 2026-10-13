@@ -49,3 +49,33 @@ foreach ( $dinkycal_events as $dinkycal_event ) {
 }
 
 echo count( $dinkycal_events ) . " events seeded\n";
+
+// One event with every field, for the detail page tests (no category, far enough in the future not to disturb the list tests).
+$dinkycal_detail = wp_insert_post(
+	array(
+		'post_type'    => 'dinkycal_event',
+		'post_status'  => 'publish',
+		'post_title'   => 'E2E Detail',
+		'post_content' => '<!-- wp:paragraph --><p>Ambient and more.</p><!-- /wp:paragraph -->',
+	)
+);
+
+$dinkycal_meta = array(
+	'date_from'    => $dinkycal_day( 30 ),
+	'date_to'      => $dinkycal_day( 30 ),
+	'time_from'    => '19:30',
+	'time_to'      => '22:00',
+	'location'     => 'E2E Halle',
+	'address'      => 'Teststraße 1, 44801 Bochum',
+	'performers'   => 'Meesha, Axess & Maxxess',
+	'price'        => '€ 33,00 VVK · € 40,00 AK',
+	'ticket_label' => 'Tickets',
+	'ticket_url'   => 'https://example.org/tickets',
+	'links'        => wp_json_encode( array( array( 'label' => 'Organizer', 'url' => 'https://example.org/organizer' ) ) ),
+);
+
+foreach ( $dinkycal_meta as $dinkycal_key => $dinkycal_value ) {
+	update_post_meta( $dinkycal_detail, '_dinkycal_' . $dinkycal_key, $dinkycal_value );
+}
+
+echo "detail event " . $dinkycal_detail . " seeded" . PHP_EOL;
