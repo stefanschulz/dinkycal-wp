@@ -39,6 +39,7 @@ final class EventList {
 		add_filter( 'display_post_states', array( $this, 'post_states' ), 10, 2 );
 		add_action( 'pre_get_posts', array( $this, 'pre_get_posts' ) );
 		add_action( 'restrict_manage_posts', array( $this, 'render_filters' ), 10, 2 );
+		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_styles' ) );
 		add_filter( 'bulk_actions-' . self::SCREEN, array( $this, 'bulk_actions' ) );
 		add_filter( 'handle_bulk_actions-' . self::SCREEN, array( $this, 'handle_bulk_actions' ), 10, 3 );
 		add_action( 'admin_notices', array( $this, 'bulk_notice' ) );
@@ -339,6 +340,19 @@ final class EventList {
 	}
 
 	/**
+	 * Layout of the filter row (the list screen shares the admin stylesheet of the edit screen).
+	 *
+	 * @param string $hook_suffix Current admin page.
+	 */
+	public function enqueue_styles( string $hook_suffix ): void {
+		$screen = get_current_screen();
+
+		if ( 'edit.php' === $hook_suffix && null !== $screen && EventPostType::NAME === $screen->post_type ) {
+			wp_enqueue_style( 'dinkycal-admin', DINKYCAL_URL . 'assets/css/admin.css', array(), EventMetabox::asset_version( 'assets/css/admin.css' ) );
+		}
+	}
+
+	/**
 	 * Filter controls next to the bulk actions.
 	 *
 	 * @param string $post_type Post type of the screen.
@@ -426,13 +440,14 @@ final class EventList {
 		echo '</select>';
 
 		printf(
-			'<label for="dinkycal-filter-club"><input type="checkbox" name="dinkycal_club" id="dinkycal-filter-club" value="1"%1$s> %2$s</label> ',
+			'<label for="dinkycal-filter-club" class="dinkycal-filter-club"><input type="checkbox" name="dinkycal_club" id="dinkycal-filter-club" value="1"%1$s> %2$s</label> ',
 			checked( $current_club, true, false ),
 			esc_html__( 'Club events only', 'dinkycal' )
 		);
 
+		// One unit that never breaks apart: "From [date] to [date]".
 		printf(
-			'<label for="dinkycal-filter-from">%1$s</label> <input type="date" name="dinkycal_from" id="dinkycal-filter-from" value="%2$s"> <label for="dinkycal-filter-to">%3$s</label> <input type="date" name="dinkycal_to" id="dinkycal-filter-to" value="%4$s">',
+			'<span class="dinkycal-filter-range"><label for="dinkycal-filter-from">%1$s</label> <input type="date" name="dinkycal_from" id="dinkycal-filter-from" value="%2$s"> <label for="dinkycal-filter-to">%3$s</label> <input type="date" name="dinkycal_to" id="dinkycal-filter-to" value="%4$s"></span>',
 			esc_html__( 'From', 'dinkycal' ),
 			esc_attr( $current_from ),
 			esc_html__( 'to', 'dinkycal' ),

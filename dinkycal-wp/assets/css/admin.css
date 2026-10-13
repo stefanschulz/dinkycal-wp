@@ -55,3 +55,45 @@
 	margin-left: 1.5em;
 	list-style: decimal;
 }
+
+/* Event list: bulk actions and filters wrap cleanly and keep a vertical gap between rows. */
+.post-type-dinkycal_event .tablenav.top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	height: auto;
+	margin: 6px 0 8px;
+}
+
+.post-type-dinkycal_event .tablenav.top .actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 6px;
+	float: none;
+	margin: 0;
+	padding: 0;
+	overflow: visible;
+}
+
+.post-type-dinkycal_event .tablenav.top .tablenav-pages {
+	float: none;
+	margin: 0 0 0 auto;
+}
+
+.post-type-dinkycal_event .tablenav.top .clear {
+	display: none;
+}
+
+.post-type-dinkycal_event .dinkycal-filter-range {
+	display: inline-flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 6px;
+	white-space: nowrap;
+}
+
+.post-type-dinkycal_event .dinkycal-filter-club {
+	white-space: nowrap;
+}
