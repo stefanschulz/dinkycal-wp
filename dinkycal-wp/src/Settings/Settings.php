@@ -72,6 +72,48 @@ final class Settings {
 	public static function feed_slug(): string {
 		$slug = (string) preg_replace( '/[^a-z0-9._-]/', '', strtolower( (string) self::get( 'feed_slug' ) ) );
 
-		return '' === $slug ? 'feed.ics' : $slug;
+		return '' === $slug || str_starts_with( $slug, '.' ) ? 'feed.ics' : $slug;
+	}
+
+	public const FLUSH_FLAG = 'dinkycal_flush_rewrite';
+
+	/**
+	 * Sanitize the submitted settings (Settings API callback): unknown keys are dropped, every value is
+	 * validated, checkboxes that are missing mean "off". Changed addresses schedule a rewrite flush.
+	 *
+	 * @param mixed $input Submitted values.
+	 * @return array<string, mixed>
+	 */
+	public static function sanitize( mixed $input ): array {
+		$input    = is_array( $input ) ? $input : array();
+		$current  = self::all();
+		$defaults = self::defaults();
+		$clean    = array();
+
+		$scope                            = isset( $input['default_scope'] ) && is_string( $input['default_scope'] ) ? $input['default_scope'] : '';
+		$clean['default_scope']           = in_array( $scope, array( 'upcoming', 'past' ), true ) ? $scope : $defaults['default_scope'];
+		$clean['per_page']                = max( 1, min( 100, isset( $input['per_page'] ) && is_numeric( $input['per_page'] ) ? (int) $input['per_page'] : (int) $defaults['per_page'] ) );
+		$clean['group_by_month']          = ! empty( $input['group_by_month'] );
+		$clean['show_search']             = ! empty( $input['show_search'] );
+		$clean['show_cancelled_in_lists'] = ! empty( $input['show_cancelled_in_lists'] );
+		$clean['uninstall_delete_data']   = ! empty( $input['uninstall_delete_data'] );
+
+		$archive               = sanitize_title( isset( $input['archive_slug'] ) && is_scalar( $input['archive_slug'] ) ? (string) $input['archive_slug'] : '' );
+		$clean['archive_slug'] = '' === $archive || in_array( $archive, array( 'wp-admin', 'wp-content', 'wp-json', 'feed', 'page' ), true ) ? (string) $defaults['archive_slug'] : $archive;
+		$feed                  = (string) preg_replace( '/[^a-z0-9._-]/', '', strtolower( isset( $input['feed_slug'] ) && is_scalar( $input['feed_slug'] ) ? (string) $input['feed_slug'] : '' ) );
+		$clean['feed_slug']    = '' === $feed || str_starts_with( $feed, '.' ) ? (string) $defaults['feed_slug'] : $feed;
+
+		$map               = isset( $input['map_mode'] ) && is_string( $input['map_mode'] ) ? $input['map_mode'] : '';
+		$clean['map_mode'] = in_array( $map, array( 'off', 'link' ), true ) ? $map : (string) $defaults['map_mode'];
+
+		$clean['club_event_label']     = mb_substr( sanitize_text_field( isset( $input['club_event_label'] ) && is_scalar( $input['club_event_label'] ) ? (string) $input['club_event_label'] : '' ), 0, 30 );
+		$club_alias                    = sanitize_title( isset( $input['map_category_to_club'] ) && is_scalar( $input['map_category_to_club'] ) ? (string) $input['map_category_to_club'] : '' );
+		$clean['map_category_to_club'] = '' === $club_alias ? '' : $club_alias;
+
+		if ( $clean['archive_slug'] !== $current['archive_slug'] || $clean['feed_slug'] !== $current['feed_slug'] ) {
+			update_option( self::FLUSH_FLAG, 1, false );
+		}
+
+		return $clean;
 	}
 }

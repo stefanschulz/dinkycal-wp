@@ -7,3 +7,5 @@ parameters:
         - dinkycal-wp/languages
     bootstrapFiles:
         - tests/phpstan-bootstrap.php
+    scanFiles:
+        - tests/phpstan-wp-cli.stub

@@ -1,6 +1,6 @@
 # DinkyCal WP – Projektstatus
 
-**Version**: 0.7.0 (M6) · **Stand**: 2026-10-13
+**Version**: 0.8.0 (M7) · **Stand**: 2026-10-13
 
 ## Meilensteine
 
@@ -13,8 +13,8 @@
 | M4 Detailseite | ✔ umgesetzt |
 | M5 Kalender & strukturierte Daten | ✔ umgesetzt (manuelle Abnahmepunkte offen, siehe unten) |
 | M6 „Nächster Termin“ und Einzeltermin-Karte | ✔ umgesetzt |
-| M7 Import/Export (+ Einstellungsseite) | offen – als Nächstes |
-| M8 | offen |
+| M7 Import/Export (+ Einstellungsseite, WP-CLI) | ✔ umgesetzt |
+| M8 Skin, Barrierefreiheit, Übersetzung, Doku, Release-ZIP | offen – als Nächstes |
 | M9 Ausbau (Phase 2) | offen |
 
 ## M0 – Abnahme (Spec `09`)
@@ -144,7 +144,31 @@ Stand der Tests: 53 Unit, 195 Integration, 43 E2E – lokal grün. Die CI auf Gi
 - Die Datums-TTL wird nur **gemeldet** (Filter + Action), nicht als Header gesendet – siehe `ARCHITECTURE.md`. Wer ein Seiten-Cache-Plugin nutzt, sollte Startseiten mit dem Block höchstens bis Mitternacht cachen.
 - Die Darstellung der Hero-Karte (Optik wie im Click-Dummy) folgt im Skin (M8).
 
+## M7 – Abnahme (Spec `09`)
+
+| Kriterium | Ergebnis |
+|---|---|
+| Beispieldatei importieren: 15 Termine, 13 Orte, Kategorien | ✔ `ImportTest`, E2E (Upload → Analyse → „Jetzt importieren“), `wp dinkycal seed` |
+| Zweiter Import legt nichts an (Idempotenz) | ✔ Test, E2E („Termine bereits vorhanden: 15“) |
+| Trockenlauf schreibt nichts | ✔ Test (Datenbank + Medienbibliothek unverändert), E2E (Analyse zeigt Zahlen, 0 Beiträge) |
+| Export → alles löschen → Import → Export ist gleich (Rundlauf) | ✔ `ExportTest` |
+| Bilder per ZIP: Wiederherstellung, SHA-256-Prüfung, Umbenennen bei Kollision, Nicht-Bilder/SVG abgelehnt, Pfad-Traversal | ✔ `TransferArchiveTest`, `MediaPathTest` |
+| Kompatibilitätsmodus (verschoben→geändert, `links[0]`→`link`, Verein→Kategorie) und `ext` | ✔ `ExportTest` |
+| (c) Export → DinkyCal (Joomla-Testinstanz 1.5.2): Analyse ohne Fehler, `ext` wird ignoriert | ✔ manuell 2026-10-13: 15 Termine, 13 Orte; 2 neue / 11 vorhandene Kategorien, keine Fehler |
+| (d) DinkyCal-Export (531 Termine, 268 Orte, 11 Kategorien) → WordPress | ✔ manuell: 531 Termine, 267 Orte, 1 Ort als Freitext (Platzhalter/ohne Adresse); 513 Bilder fehlen (Export ohne Bilder) → Warnungen, kein Abbruch |
+| Einstellungsseite, Rewrite-Regeln werden beim Speichern erneuert, Hinweis bei Adresskollision mit einer Seite | ✔ Integration + E2E |
+| Nur Administratoren sehen Import/Export und Einstellungen | ✔ Test + E2E |
+| WP-CLI `export`, `import`, `seed`, `check-venues` | ✔ im Docker-Stack gelaufen, E2E-Test |
+
+Stand der Tests: 78 Unit, 278 Integration, 53 E2E – lokal grün; phpcs und PHPStan sauber.
+
+**Hinweise**
+
+- Import **ergänzt nur**, überschreibt nie; Treffer über Schlüssel Titel|Datum|Zeit|Ort.
+- Der Transferordner liegt in `uploads/dinkycal-transfer` (`.htaccess`, `index.php`, zufällige Namen) oder – besser – außerhalb des Webroots über die Konstante `DINKYCAL_TRANSFER_DIR`.
+- Offene manuelle Punkte aus M5: ICS in Validatoren/Kalender-Apps prüfen, Rich-Results-Test.
+
 ## Nächste Schritte
 
-1. M7: Import/Export (JSON/ZIP/ICS, Trockenlauf, Idempotenz, WP-CLI, `ext`-Felder, Kompatibilitätsmodus) – inkl. der **Einstellungsseite** (Spec `03` §6), die dort mit den anderen Admin-Unterseiten angelegt wird und beim Speichern die Rewrite-Regeln erneuert.
-2. Dafür vorher den DinkyCal-Code `Exporter`, `Importer`, `ArchiveReader`, `MediaPath`, `TransferStorage` lesen und portieren; Beispieldatei `anhang/beispieldaten-schallwende.json` als Fixture übernehmen.
+1. M8: Skin `skin-schallwende.css`, Datenschutztext, Barrierefreiheit, Übersetzung de_DE (.po/.mo), README/USER_GUIDE (inkl. Hinweis, wie man den Menüeintrag „Termine“ anlegt)/THEME_GUIDE, Release-ZIP.
+2. M9: Ausbau (Phase 2), u. a. Stapelaktionen Kategorie/Ort.

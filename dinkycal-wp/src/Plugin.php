@@ -11,12 +11,15 @@ use Dinkycal\WP\Admin\DuplicateAction;
 use Dinkycal\WP\Admin\EventList;
 use Dinkycal\WP\Admin\EventMetabox;
 use Dinkycal\WP\Admin\Help;
+use Dinkycal\WP\Admin\ImportExportPage;
 use Dinkycal\WP\Admin\Notices;
 use Dinkycal\WP\Admin\PublishGuard;
+use Dinkycal\WP\Admin\SettingsPage;
 use Dinkycal\WP\Admin\VenueList;
 use Dinkycal\WP\Admin\VenueMetabox;
 use Dinkycal\WP\Admin\VenuePicker;
 use Dinkycal\WP\Admin\VenueTrash;
+use Dinkycal\WP\Cli\Commands;
 use Dinkycal\WP\Feeds\FeedEndpoint;
 use Dinkycal\WP\Feeds\SingleIcs;
 use Dinkycal\WP\Frontend\Archive;
@@ -33,6 +36,7 @@ use Dinkycal\WP\PostTypes\EventPostType;
 use Dinkycal\WP\PostTypes\VenuePostType;
 use Dinkycal\WP\Query\Search;
 use Dinkycal\WP\Schema\JsonLd;
+use Dinkycal\WP\Settings\Settings;
 use Dinkycal\WP\Venues\VenueMeta;
 
 defined( 'ABSPATH' ) || exit;
@@ -59,6 +63,11 @@ final class Plugin {
 		add_action( 'init', array( $this, 'load_textdomain' ), 0 );
 		add_action( 'init', array( self::class, 'register_content_types' ) );
 		add_action( 'init', array( $this, 'maybe_upgrade' ), 20 );
+		add_action( 'init', array( $this, 'maybe_flush_rewrite_rules' ), 99 );
+
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+			\WP_CLI::add_command( 'dinkycal', Commands::class );
+		}
 
 		add_action( 'init', array( new EventMeta(), 'register' ) );
 		add_action( 'init', array( new VenueMeta(), 'register' ) );
@@ -87,6 +96,8 @@ final class Plugin {
 			( new VenueList() )->register();
 			( new VenuePicker() )->register();
 			( new Help() )->register();
+			( new ImportExportPage() )->register();
+			( new SettingsPage() )->register();
 		}
 	}
 
@@ -104,6 +115,17 @@ final class Plugin {
 		( new CategoryTaxonomy() )->register();
 		( new EventPostType() )->register();
 		( new VenuePostType() )->register();
+	}
+
+	/**
+	 * Rewrite the permalink rules once after the addresses were changed in the settings. Rules are never
+	 * flushed on ordinary requests.
+	 */
+	public function maybe_flush_rewrite_rules(): void {
+		if ( get_option( Settings::FLUSH_FLAG ) ) {
+			delete_option( Settings::FLUSH_FLAG );
+			flush_rewrite_rules();
+		}
 	}
 
 	/**

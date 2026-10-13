@@ -110,4 +110,92 @@ abstract class IntegrationTestCase extends WP_UnitTestCase
         remove_all_filters('dinkycal_today');
         add_filter('dinkycal_today', static fn () => $date);
     }
+
+    /** @var string[] */
+    private array $tmp_files = [];
+
+    public function tear_down(): void
+    {
+        foreach ($this->tmp_files as $file) {
+            if (is_file($file)) {
+                unlink($file);
+            }
+        }
+
+        $this->tmp_files = [];
+
+        parent::tear_down();
+    }
+
+    /**
+     * Write a temporary file that is removed after the test.
+     */
+    protected function write_tmp(string $content, string $extension = 'json'): string
+    {
+        $path = sys_get_temp_dir() . '/dinkycal-test-' . wp_generate_password(10, false) . '.' . $extension;
+
+        file_put_contents($path, $content);
+        $this->tmp_files[] = $path;
+
+        return $path;
+    }
+
+    /**
+     * An export document with the given sections.
+     *
+     * @param array<string, mixed> $extra Extra top-level keys (e.g. media).
+     * @return array<string, mixed>
+     */
+    protected function export_document(array $events = [], array $venues = [], array $categories = [], array $extra = []): array
+    {
+        return array_merge([
+            'format'            => 'dinkycal-export',
+            'format_version'    => 1,
+            'component_version' => '1.5.0',
+            'exported_at'       => '2026-10-13T00:00:00Z',
+            'categories'        => $categories,
+            'venues'            => $venues,
+            'events'            => $events,
+        ], $extra);
+    }
+
+    /**
+     * An event record as DinkyCal writes it.
+     *
+     * @param array<string, mixed> $override
+     * @return array<string, mixed>
+     */
+    protected function export_event(int $id, array $override = []): array
+    {
+        return array_merge([
+            'id' => $id, 'title' => 'Event ' . $id, 'alias' => '', 'category_id' => null, 'venue_id' => null,
+            'date_from' => '2026-12-05', 'date_to' => '2026-12-05', 'time_from' => null, 'time_to' => null,
+            'description' => '', 'image' => '', 'location' => '', 'address' => '', 'link' => '',
+            'notice' => '', 'notice_text' => '', 'tour' => '', 'published' => 1, 'ordering' => 0,
+            'created' => null, 'modified' => null,
+        ], $override);
+    }
+
+    /**
+     * Import a document (as a file, like the real thing).
+     *
+     * @param array<string, mixed> $document
+     * @return array<string, mixed>
+     */
+    protected function import_document(array $document, bool $dry_run = false): array
+    {
+        $json = wp_json_encode($document, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+        $this->assertIsString($json);
+
+        return \Dinkycal\WP\Transfer\Service::import($this->write_tmp($json), $dry_run);
+    }
+
+    /**
+     * @return int[] IDs of all events in any status
+     */
+    protected function all_event_ids(): array
+    {
+        return array_map(static fn ($post) => $post->ID, \Dinkycal\WP\Transfer\Posts::all(EventPostType::NAME));
+    }
 }

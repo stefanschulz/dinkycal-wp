@@ -1,0 +1,743 @@
+{
+  "format": "dinkycal-export",
+  "format_version": 1,
+  "component_version": "sample",
+  "exported_at": "2026-10-13T00:00:00Z",
+  "categories": [
+    {
+      "id": 1,
+      "title": "Konzerte & Festivals",
+      "alias": "konzerte",
+      "description": "",
+      "published": 1,
+      "ordering": 1,
+      "created": null,
+      "modified": null
+    },
+    {
+      "id": 2,
+      "title": "Verein",
+      "alias": "verein",
+      "description": "Vereinsveranstaltungen des schallwende e. V.",
+      "published": 1,
+      "ordering": 2,
+      "created": null,
+      "modified": null
+    }
+  ],
+  "venues": [
+    {
+      "id": 1,
+      "title": "Lea Hall Pavilion",
+      "alias": "lea-hall-pavilion",
+      "address": "Sandy Lane, Rugeley, Staffs, WS15 2LB, England",
+      "description": "",
+      "published": 1,
+      "ordering": 1,
+      "created": null,
+      "modified": null
+    },
+    {
+      "id": 2,
+      "title": "De Stoelendans (De Enck)",
+      "alias": "de-stoelendans-de-enck",
+      "address": "De Loop 67, 5688 EW Oirschot, Niederlande",
+      "description": "",
+      "published": 1,
+      "ordering": 2,
+      "created": null,
+      "modified": null
+    },
+    {
+      "id": 3,
+      "title": "Sankt-Viti-Kirche",
+      "alias": "sankt-viti-kirche",
+      "address": "Am Klostergang, 27404 Zeven",
+      "description": "",
+      "published": 1,
+      "ordering": 3,
+      "created": null,
+      "modified": null
+    },
+    {
+      "id": 4,
+      "title": "Kunstraum Erlensee",
+      "alias": "kunstraum-erlensee",
+      "address": "Friedrich-Ebert-Straße 16, 63526 Erlensee",
+      "description": "",
+      "published": 1,
+      "ordering": 4,
+      "created": null,
+      "modified": null
+    },
+    {
+      "id": 5,
+      "title": "Toskana-Therme",
+      "alias": "toskana-therme",
+      "address": "Wunderwaldstraße 2a, 99518 Bad Sulza",
+      "description": "",
+      "published": 1,
+      "ordering": 5,
+      "created": null,
+      "modified": null
+    },
+    {
+      "id": 6,
+      "title": "Immanuelskirche",
+      "alias": "immanuelskirche",
+      "address": "Sternstraße 73, 42275 Wuppertal",
+      "description": "",
+      "published": 1,
+      "ordering": 6,
+      "created": null,
+      "modified": null
+    },
+    {
+      "id": 7,
+      "title": "Neuapostolische Kirche",
+      "alias": "neuapostolische-kirche",
+      "address": "Neustadt 53, 35576 Wetzlar",
+      "description": "",
+      "published": 1,
+      "ordering": 7,
+      "created": null,
+      "modified": null
+    },
+    {
+      "id": 8,
+      "title": "Dechenhöhle",
+      "alias": "dechenh-hle",
+      "address": "Dechenhöhle 5, 58644 Iserlohn",
+      "description": "",
+      "published": 1,
+      "ordering": 8,
+      "created": null,
+      "modified": null
+    },
+    {
+      "id": 9,
+      "title": "Jugendkulturhaus Cairo",
+      "alias": "jugendkulturhaus-cairo",
+      "address": "Burkaderstraße 44, 97082 Würzburg",
+      "description": "",
+      "published": 1,
+      "ordering": 9,
+      "created": null,
+      "modified": null
+    },
+    {
+      "id": 10,
+      "title": "Gasthaus Goeke",
+      "alias": "gasthaus-goeke",
+      "address": "Josephinenstraße 65, 44807 Bochum-Grumme",
+      "description": "",
+      "published": 1,
+      "ordering": 10,
+      "created": null,
+      "modified": null
+    },
+    {
+      "id": 11,
+      "title": "Planetarium Bochum",
+      "alias": "planetarium-bochum",
+      "address": "Castroper Straße 67, 44791 Bochum",
+      "description": "",
+      "published": 1,
+      "ordering": 11,
+      "created": null,
+      "modified": null
+    },
+    {
+      "id": 12,
+      "title": "Rohrmeisterei",
+      "alias": "rohrmeisterei",
+      "address": "Ruhrstraße 20, 58239 Schwerte",
+      "description": "",
+      "published": 1,
+      "ordering": 12,
+      "created": null,
+      "modified": null
+    },
+    {
+      "id": 13,
+      "title": "Alte Molkerei",
+      "alias": "alte-molkerei",
+      "address": "Werther Straße 16, 46395 Bocholt",
+      "description": "",
+      "published": 1,
+      "ordering": 13,
+      "created": null,
+      "modified": null
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "title": "Awakenings-Konzerte",
+      "alias": "awakenings-konzerte",
+      "category_id": 1,
+      "venue_id": 1,
+      "date_from": "2026-09-26",
+      "date_to": "2026-09-26",
+      "time_from": "18:00:00",
+      "time_to": null,
+      "description": "",
+      "image": "",
+      "location": "",
+      "address": "",
+      "link": "",
+      "notice": "",
+      "notice_text": "",
+      "tour": "",
+      "published": 1,
+      "ordering": 0,
+      "created": null,
+      "modified": null,
+      "ext": {
+        "performers": "",
+        "price": "",
+        "ticket": null,
+        "links": [],
+        "club_event": false
+      }
+    },
+    {
+      "id": 2,
+      "title": "E-Live 2026",
+      "alias": "e-live-2026",
+      "category_id": 1,
+      "venue_id": 2,
+      "date_from": "2026-10-10",
+      "date_to": "2026-10-10",
+      "time_from": "12:30:00",
+      "time_to": null,
+      "description": "<p>Hauptbühne: 14:00 Meesha · 15:40 Axess & Maxxess · 19:20 F. D. Project · 21:15 Jerome Froese. Skoulaman und Jessi's Soundscapes spielen in den Pausen im Obergeschoss.</p>",
+      "image": "",
+      "location": "",
+      "address": "",
+      "link": "https://www.groove.nl/blog/e-news/",
+      "notice": "",
+      "notice_text": "",
+      "tour": "",
+      "published": 1,
+      "ordering": 0,
+      "created": null,
+      "modified": null,
+      "ext": {
+        "performers": "Jerome Froese, Axess (Axel Stupplich), Maxxess (Max Schiefele), F. D. Project (Frank Dorittke), Meesha, Skoulaman, Jessi's Soundscapes",
+        "price": "€ 39,00",
+        "ticket": null,
+        "links": [
+          {
+            "label": "groove.nl – E-News",
+            "url": "https://www.groove.nl/blog/e-news/"
+          },
+          {
+            "label": "destoelendans.eu",
+            "url": "https://destoelendans.eu/"
+          }
+        ],
+        "club_event": false
+      }
+    },
+    {
+      "id": 3,
+      "title": "Awakenings All-Dayer",
+      "alias": "awakenings-all-dayer",
+      "category_id": 1,
+      "venue_id": 1,
+      "date_from": "2026-10-17",
+      "date_to": "2026-10-17",
+      "time_from": "13:00:00",
+      "time_to": null,
+      "description": "",
+      "image": "",
+      "location": "",
+      "address": "",
+      "link": "http://www.awakenings-em.co.uk/",
+      "notice": "",
+      "notice_text": "",
+      "tour": "",
+      "published": 1,
+      "ordering": 0,
+      "created": null,
+      "modified": null,
+      "ext": {
+        "performers": "Air Sculpture, Field Lines Cartographer, Ideation, Infinity Room, Cycling Envelope",
+        "price": "30 englische Pfund",
+        "ticket": null,
+        "links": [
+          {
+            "label": "awakenings-em.co.uk",
+            "url": "http://www.awakenings-em.co.uk/"
+          }
+        ],
+        "club_event": false
+      }
+    },
+    {
+      "id": 4,
+      "title": "Kirchenkonzert mit Joerg Dankert",
+      "alias": "joerg-dankert-zeven",
+      "category_id": 1,
+      "venue_id": 3,
+      "date_from": "2026-10-23",
+      "date_to": "2026-10-23",
+      "time_from": "19:00:00",
+      "time_to": "21:00:00",
+      "description": "",
+      "image": "",
+      "location": "",
+      "address": "",
+      "link": "https://joerg-dankert.bandcamp.com/",
+      "notice": "cancelled",
+      "notice_text": "",
+      "tour": "",
+      "published": 1,
+      "ordering": 0,
+      "created": null,
+      "modified": null,
+      "ext": {
+        "performers": "Joerg Dankert – „From 78 to 24 up to 26\"",
+        "price": "",
+        "ticket": null,
+        "links": [
+          {
+            "label": "Bandcamp",
+            "url": "https://joerg-dankert.bandcamp.com/"
+          },
+          {
+            "label": "Kirche Zeven",
+            "url": "https://www.kirche-zeven.de/"
+          }
+        ],
+        "club_event": false
+      }
+    },
+    {
+      "id": 5,
+      "title": "Konzert mit Bridge to Imla",
+      "alias": "bridge-to-imla-erlensee",
+      "category_id": 1,
+      "venue_id": 4,
+      "date_from": "2026-10-31",
+      "date_to": "2026-10-31",
+      "time_from": "19:00:00",
+      "time_to": null,
+      "description": "",
+      "image": "",
+      "location": "",
+      "address": "",
+      "link": "https://bridge-to-imla.de/",
+      "notice": "",
+      "notice_text": "",
+      "tour": "0b2f6c1a9d3e4f57",
+      "published": 1,
+      "ordering": 0,
+      "created": null,
+      "modified": null,
+      "ext": {
+        "performers": "Michael Brückner, Hans-Dieter Schmidt, Volker Lankow",
+        "price": "",
+        "ticket": null,
+        "links": [
+          {
+            "label": "bridge-to-imla.de",
+            "url": "https://bridge-to-imla.de/"
+          }
+        ],
+        "club_event": false
+      }
+    },
+    {
+      "id": 6,
+      "title": "Liquid Sound Festival",
+      "alias": "liquid-sound-festival",
+      "category_id": 1,
+      "venue_id": 5,
+      "date_from": "2026-11-07",
+      "date_to": "2026-11-08",
+      "time_from": "18:00:00",
+      "time_to": "08:30:00",
+      "description": "",
+      "image": "",
+      "location": "",
+      "address": "",
+      "link": "https://toskanaworld.net/veranstaltung/25-liquid-sound-festival-bad-sulza/",
+      "notice": "",
+      "notice_text": "",
+      "tour": "",
+      "published": 1,
+      "ordering": 0,
+      "created": null,
+      "modified": null,
+      "ext": {
+        "performers": "Bas Broekhuis, Detlef Keller, Mario Schönwälder",
+        "price": "",
+        "ticket": null,
+        "links": [
+          {
+            "label": "Toskana-Therme",
+            "url": "https://toskanaworld.net/veranstaltung/25-liquid-sound-festival-bad-sulza/"
+          }
+        ],
+        "club_event": false
+      }
+    },
+    {
+      "id": 7,
+      "title": "Phobos-Festival 2026",
+      "alias": "phobos-festival-2026",
+      "category_id": 1,
+      "venue_id": 6,
+      "date_from": "2026-11-14",
+      "date_to": "2026-11-15",
+      "time_from": "19:00:00",
+      "time_to": "00:00:00",
+      "description": "",
+      "image": "",
+      "location": "",
+      "address": "",
+      "link": "https://phobosfestival.de/",
+      "notice": "",
+      "notice_text": "",
+      "tour": "",
+      "published": 1,
+      "ordering": 0,
+      "created": null,
+      "modified": null,
+      "ext": {
+        "performers": "Halo Manash, Empusae (Nicolas van Meirhaeghe), Te/DIS, Circular (Johannes Riedel)",
+        "price": "€ 33,00 VVK · € 40,00 AK",
+        "ticket": {
+          "label": "Tickets (wuppertal-live.de)",
+          "url": "https://www.wuppertal-live.de/652597"
+        },
+        "links": [
+          {
+            "label": "phobosfestival.de",
+            "url": "https://phobosfestival.de/"
+          },
+          {
+            "label": "Immanuelskirche",
+            "url": "https://www.immanuelskirche.de/"
+          }
+        ],
+        "club_event": false
+      }
+    },
+    {
+      "id": 8,
+      "title": "Konzert mit Globotom",
+      "alias": "globotom-wetzlar",
+      "category_id": 1,
+      "venue_id": 7,
+      "date_from": "2026-11-20",
+      "date_to": "2026-11-20",
+      "time_from": "19:00:00",
+      "time_to": null,
+      "description": "<p>Das Konzert findet im Rahmen einer Veranstaltung zum Thema „Die Pflanzenwelt der Bibel\" statt.</p>",
+      "image": "",
+      "location": "",
+      "address": "",
+      "link": "https://globotom.bandcamp.com/",
+      "notice": "",
+      "notice_text": "",
+      "tour": "",
+      "published": 1,
+      "ordering": 0,
+      "created": null,
+      "modified": null,
+      "ext": {
+        "performers": "Globotom",
+        "price": "Eintritt frei",
+        "ticket": null,
+        "links": [
+          {
+            "label": "Bandcamp",
+            "url": "https://globotom.bandcamp.com/"
+          }
+        ],
+        "club_event": false
+      }
+    },
+    {
+      "id": 9,
+      "title": "Höhlenkonzerte mit Axess und KelMen",
+      "alias": "dechenhoehle-axess-kelmen",
+      "category_id": 1,
+      "venue_id": 8,
+      "date_from": "2026-11-21",
+      "date_to": "2026-11-21",
+      "time_from": "19:15:00",
+      "time_to": "23:00:00",
+      "description": "",
+      "image": "",
+      "location": "",
+      "address": "",
+      "link": "https://www.dechenhoehle.de/termine/konzert-axess-kelmen---elektronische-klangwelten",
+      "notice": "",
+      "notice_text": "",
+      "tour": "",
+      "published": 1,
+      "ordering": 0,
+      "created": null,
+      "modified": null,
+      "ext": {
+        "performers": "Axess (Axel Stupplich), KelMen (Detlef Keller, Michael Menze)",
+        "price": "€ 29,00 zzgl. € 3,00 Porto und Versand",
+        "ticket": null,
+        "links": [
+          {
+            "label": "Dechenhöhle – Termine",
+            "url": "https://www.dechenhoehle.de/termine/konzert-axess-kelmen---elektronische-klangwelten"
+          }
+        ],
+        "club_event": false
+      }
+    },
+    {
+      "id": 10,
+      "title": "Konzert mit Bridge to Imla",
+      "alias": "bridge-to-imla-wuerzburg",
+      "category_id": 1,
+      "venue_id": 9,
+      "date_from": "2026-11-29",
+      "date_to": "2026-11-29",
+      "time_from": "14:00:00",
+      "time_to": null,
+      "description": "<p>Das Konzert findet im Rahmen des Psychedelic Network Festivals statt. Beginn ca. 14:00 Uhr.</p>",
+      "image": "",
+      "location": "",
+      "address": "",
+      "link": "https://bridge-to-imla.de/",
+      "notice": "",
+      "notice_text": "",
+      "tour": "0b2f6c1a9d3e4f57",
+      "published": 1,
+      "ordering": 0,
+      "created": null,
+      "modified": null,
+      "ext": {
+        "performers": "Michael Brückner, Hans-Dieter Schmidt, Volker Lankow",
+        "price": "",
+        "ticket": null,
+        "links": [
+          {
+            "label": "bridge-to-imla.de",
+            "url": "https://bridge-to-imla.de/"
+          }
+        ],
+        "club_event": false
+      }
+    },
+    {
+      "id": 11,
+      "title": "29. EM-Breakfast",
+      "alias": "em-breakfast-29",
+      "category_id": 2,
+      "venue_id": 10,
+      "date_from": "2026-12-05",
+      "date_to": "2026-12-05",
+      "time_from": "10:30:00",
+      "time_to": null,
+      "description": "<p>Das EM-Breakfast ist die Vereinsveranstaltung zur Nikolauszeit: Frühstück und Live-Musik. Anmeldung über die Ticketliste oder per E-Mail an den Verein.</p>",
+      "image": "",
+      "location": "",
+      "address": "",
+      "link": "https://www.gasthausgoeke.de/",
+      "notice": "",
+      "notice_text": "",
+      "tour": "",
+      "published": 1,
+      "ordering": 0,
+      "created": null,
+      "modified": null,
+      "ext": {
+        "performers": "Lunaar (Dirk Scussel)",
+        "price": "",
+        "ticket": {
+          "label": "Anmeldung (Ticketliste)",
+          "url": "https://schallwelle-preis.de/ticketliste/"
+        },
+        "links": [
+          {
+            "label": "gasthausgoeke.de",
+            "url": "https://www.gasthausgoeke.de/"
+          }
+        ],
+        "club_event": true
+      }
+    },
+    {
+      "id": 12,
+      "title": "Planetariumskonzert mit Stefan Erbe",
+      "alias": "planetariumskonzert-stefan-erbe",
+      "category_id": 1,
+      "venue_id": 11,
+      "date_from": "2026-12-05",
+      "date_to": "2026-12-05",
+      "time_from": "21:15:00",
+      "time_to": "22:35:00",
+      "description": "<p>Das Konzert findet im Rahmen der Reihe „Sound of Sky\" statt.</p>",
+      "image": "",
+      "location": "",
+      "address": "",
+      "link": "https://www.planetarium-bochum.de/de_DE/calendar/sound-of-sky.1404115",
+      "notice": "",
+      "notice_text": "",
+      "tour": "",
+      "published": 1,
+      "ordering": 0,
+      "created": null,
+      "modified": null,
+      "ext": {
+        "performers": "Stefan Erbe – „The History of Electronic Music\", Teil 3",
+        "price": "€ 16,00 · ermäßigt € 13,00",
+        "ticket": {
+          "label": "Anmeldung: mail@planetarium-bochum.de",
+          "url": "mailto:mail@planetarium-bochum.de"
+        },
+        "links": [
+          {
+            "label": "Planetarium Bochum",
+            "url": "https://www.planetarium-bochum.de/de_DE/calendar/sound-of-sky.1404115"
+          },
+          {
+            "label": "erbemusic.com",
+            "url": "https://www.erbemusic.com/"
+          },
+          {
+            "label": "soundofsky.de",
+            "url": "https://www.soundofsky.de/"
+          }
+        ],
+        "club_event": false
+      }
+    },
+    {
+      "id": 13,
+      "title": "Hello 2027",
+      "alias": "hello-2027",
+      "category_id": 2,
+      "venue_id": 11,
+      "date_from": "2026-12-30",
+      "date_to": "2026-12-30",
+      "time_from": "21:15:00",
+      "time_to": null,
+      "description": "<p>„Hello\" ist das traditionelle Jahresabschlusskonzert des Vereins im Planetarium Bochum.</p>",
+      "image": "",
+      "location": "",
+      "address": "",
+      "link": "https://www.planetarium-bochum.de/de_DE/calendar/hello-2027.1405413",
+      "notice": "",
+      "notice_text": "",
+      "tour": "",
+      "published": 1,
+      "ordering": 0,
+      "created": null,
+      "modified": null,
+      "ext": {
+        "performers": "Pond (Paule Fuchs)",
+        "price": "€ 25,00 · ermäßigt € 22,00",
+        "ticket": {
+          "label": "Anmeldung: mail@planetarium-bochum.de",
+          "url": "mailto:mail@planetarium-bochum.de"
+        },
+        "links": [
+          {
+            "label": "Programm Planetarium",
+            "url": "https://www.planetarium-bochum.de/de_DE/calendar/hello-2027.1405413"
+          }
+        ],
+        "club_event": true
+      }
+    },
+    {
+      "id": 14,
+      "title": "19. Schallwelle-Preisverleihung",
+      "alias": "schallwelle-preisverleihung-2027",
+      "category_id": 2,
+      "venue_id": 12,
+      "date_from": "2027-03-20",
+      "date_to": "2027-03-20",
+      "time_from": null,
+      "time_to": null,
+      "description": "<p>Die Wahl der Schallwelle-Preise und die anschließende Preisverleihung gehören zu den Leistungen für Vereinsmitglieder. Informationen: schallwende@web.de.</p>",
+      "image": "",
+      "location": "",
+      "address": "",
+      "link": "https://schallwelle-preis.de/",
+      "notice": "",
+      "notice_text": "",
+      "tour": "",
+      "published": 1,
+      "ordering": 0,
+      "created": null,
+      "modified": null,
+      "ext": {
+        "performers": "",
+        "price": "",
+        "ticket": null,
+        "links": [
+          {
+            "label": "schallwelle-preis.de",
+            "url": "https://schallwelle-preis.de/"
+          },
+          {
+            "label": "Rohrmeisterei Schwerte",
+            "url": "https://www.rohrmeisterei-schwerte.de/"
+          }
+        ],
+        "club_event": true
+      }
+    },
+    {
+      "id": 15,
+      "title": "Molke Modulations",
+      "alias": "molke-modulations",
+      "category_id": 1,
+      "venue_id": 13,
+      "date_from": "2027-04-17",
+      "date_to": "2027-04-17",
+      "time_from": "20:00:00",
+      "time_to": "22:00:00",
+      "description": "<p>Ambient · Cinematic · Hypnotic Grooves · EBM</p>",
+      "image": "",
+      "location": "",
+      "address": "",
+      "link": "https://alte-molkerei.info/event/molke-modulations/",
+      "notice": "",
+      "notice_text": "",
+      "tour": "",
+      "published": 1,
+      "ordering": 0,
+      "created": null,
+      "modified": null,
+      "ext": {
+        "performers": "O.S.CILLATOR (Oliver Schupp), Ede (Edgar Hellwig), Steve Baltes",
+        "price": "€ 18,00 VVK · € 21,00 AK",
+        "ticket": null,
+        "links": [
+          {
+            "label": "Alte Molkerei",
+            "url": "https://alte-molkerei.info/event/molke-modulations/"
+          },
+          {
+            "label": "oliverschupp.de",
+            "url": "https://www.oliverschupp.de/"
+          },
+          {
+            "label": "ede-em.de",
+            "url": "https://ede-em.de/"
+          },
+          {
+            "label": "Instagram Steve Baltes",
+            "url": "https://www.instagram.com/stevebaltes1"
+          }
+        ],
+        "club_event": false
+      }
+    }
+  ]
+}

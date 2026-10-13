@@ -361,7 +361,10 @@ final class CalendarOutputTest extends IntegrationTestCase
     {
         update_option(Settings::OPTION, array_merge(Settings::defaults(), ['feed_slug' => '../Evil Feed!.ics']));
 
-        $this->assertSame('..evilfeed.ics', Settings::feed_slug());
+        $this->assertSame('feed.ics', Settings::feed_slug(), 'a name that starts with a dot is refused');
+
+        update_option(Settings::OPTION, array_merge(Settings::defaults(), ['feed_slug' => 'My Calendar!.ICS']));
+        $this->assertSame('mycalendar.ics', Settings::feed_slug());
 
         update_option(Settings::OPTION, array_merge(Settings::defaults(), ['feed_slug' => '###']));
 

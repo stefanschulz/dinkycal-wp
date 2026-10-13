@@ -12,7 +12,7 @@ export function wp(command: string): string {
 
 export function cleanupEvents(): void {
     try {
-        const ids = wp(`post list --post_type=dinkycal_event --post_status=any --s="${PREFIX}" --format=ids`);
+        const ids = wp(`post list --post_type=dinkycal_event --post_status=publish,draft,pending,private,future,trash --s="${PREFIX}" --format=ids`);
         if (ids) {
             wp(`post delete ${ids} --force`);
         }
@@ -23,7 +23,7 @@ export function cleanupEvents(): void {
 
 export function cleanupPages(): void {
     try {
-        const ids = wp(`post list --post_type=page --post_status=any --s="${PREFIX}" --format=ids`);
+        const ids = wp(`post list --post_type=page --post_status=publish,draft,pending,private,future,trash --s="${PREFIX}" --format=ids`);
         if (ids) {
             wp(`post delete ${ids} --force`);
         }
@@ -34,7 +34,7 @@ export function cleanupPages(): void {
 
 export function cleanupVenues(): void {
     try {
-        const ids = wp(`post list --post_type=dinkycal_venue --post_status=any --s="${PREFIX}" --format=ids`);
+        const ids = wp(`post list --post_type=dinkycal_venue --post_status=publish,draft,pending,private,future,trash --s="${PREFIX}" --format=ids`);
         if (ids) {
             wp(`post delete ${ids} --force`);
         }
@@ -44,7 +44,7 @@ export function cleanupVenues(): void {
 }
 
 export function ensureVenue(title: string, address: string): void {
-    const existing = wp(`post list --post_type=dinkycal_venue --post_status=any --title="${title}" --format=ids`);
+    const existing = wp(`post list --post_type=dinkycal_venue --post_status=publish,draft,pending,private,future,trash --title="${title}" --format=ids`);
     if (!existing) {
         wp(`post create --post_type=dinkycal_venue --post_status=publish --post_title="${title}" --porcelain`);
     }
@@ -112,4 +112,16 @@ export async function apiGet(request: APIRequestContext, path: string, headers: 
     const host = new URL(process.env.E2E_BASE_URL ?? 'http://dinkycal-wp.localhost').host;
 
     return request.get(base + path, { headers: { Host: host, ...headers }, maxRedirects: 0 });
+}
+
+/** Remove the files of the plugin's transfer folder in the dev stack (uploads, exports saved on the server). */
+export function cleanupTransferFolder(): void {
+    try {
+        execSync('docker compose -f .docker/docker-compose.yml exec -T wordpress sh -c "rm -f /var/www/html/wp-content/uploads/dinkycal-transfer/*.json /var/www/html/wp-content/uploads/dinkycal-transfer/*.zip /var/www/html/wp-content/uploads/dinkycal-transfer/*.ics"', {
+            cwd: process.cwd(),
+            stdio: 'ignore',
+        });
+    } catch {
+        // nothing to clean up
+    }
 }

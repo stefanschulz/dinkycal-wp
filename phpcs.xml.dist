@@ -20,6 +20,11 @@
         <exclude name="WordPress.Files.FileName.NotHyphenatedLowercase"/>
     </rule>
 
+    <!-- Exception messages are shown by the admin page / WP-CLI, which escape them where they are printed. -->
+    <rule ref="WordPress.Security.EscapeOutput">
+        <exclude name="WordPress.Security.EscapeOutput.ExceptionNotEscaped"/>
+    </rule>
+
     <config name="minimum_wp_version" value="7.0"/>
     <config name="testVersion" value="8.2-"/>
     <rule ref="PHPCompatibilityWP"/>

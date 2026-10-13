@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.0 – unreleased (M7: import/export, settings, WP-CLI)
+
+- Admin page "Import / Export": export as JSON, ZIP (with images) or iCalendar, as a download or saved in the protected transfer folder; import of JSON/ZIP with analysis first ("nothing is written"), then "Import now"; CSV report; file list with download and delete.
+- Exchange format `dinkycal-export` v1 with `ext` fields; compatibility mode (default) maps postponed → changed, first link → `link`, club event → category, so DinkyCal (Joomla) can import the file. DinkyCal exports can be imported as well.
+- Import only adds, never overwrites; importing the same file again creates nothing. Venues without an address or with placeholder text become free-text locations. Images are restored with checksum check; non-images, SVG and unsafe paths are refused.
+- Transfer folder `uploads/dinkycal-transfer` (protected) or any folder set with the constant `DINKYCAL_TRANSFER_DIR`.
+- Settings page (events per page, list and feed addresses, map mode, …); saving flushes the rewrite rules and warns when a page already uses the chosen address.
+- WP-CLI: `wp dinkycal export`, `import` (`--dry-run`), `seed` (sample data of schallwende), `check-venues`.
+
 ## 0.7.0 – unreleased (M6: next event and single-event card)
 
 - Block `dinkycal/next-event` and shortcode `[dinkycal_next_event]`: a hero card with the next upcoming event that is not cancelled (an event that is running today counts), with date box, venue, time, shortened performers and a "Details" button. Options: label, category, club events only, performers, button, heading level. Without an event nothing is rendered, not even a wrapper element.

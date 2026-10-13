@@ -86,6 +86,15 @@ Transient je Benutzer. Der Block-Editor speichert Meta-Boxen per POST, der auf e
 - **Cache:** `Frontend/Cache::ttl()` = Sekunden bis Mitternacht in der Website-Zeitzone (Sommerzeitwechsel eingerechnet, mindestens 60 s, per `dinkycal_cache_ttl` änderbar). Das Plugin sendet **keine** eigenen Cache-Header (die Ausgabe sitzt mitten in Seiten, die Header sind oft schon raus), sondern meldet die TTL über `do_action( 'dinkycal_date_dependent_output', $ttl )`; Cache-/CDN-Integrationen oder das Theme können sie übernehmen.
 - Editor-Blöcke ohne Build; die Event-Auswahl nutzt `ComboboxControl` mit REST-Suche (`/wp/v2/dinkycal-events?search=`).
 
+## Import/Export, Einstellungen, WP-CLI (M7)
+
+- **Austauschformat** `dinkycal-export` v1 plus `ext` (Felder, die DinkyCal Joomla nicht kennt); Kompatibilitätsmodus (Standard) bildet sie auf Joomla-Felder ab. `Transfer/Exporter` baut das Dokument, `Transfer/ArchiveReader` liest JSON oder ZIP (Größenlimit 64 MB), `Transfer/Importer` schreibt, `Transfer/Service` ist die gemeinsame Schicht für Admin-Seite und WP-CLI.
+- **Import ergänzt nur.** Idempotenz über den Schlüssel Titel|Datum|Zeit|Ort; `source_id` = `dinkycal:<8 hex>:<id>`. Orte ohne Adresse oder mit Platzhalter werden Freitext (`venues_as_text`). Trockenlauf (`apply( $reader, true )`) schreibt nichts und löst `dinkycal_after_import` nicht aus.
+- **Bilder** liegen im Archiv unter dem portablen Pfad `images/<Upload-Pfad>` (`Transfer/MediaPath`), werden per `media_handle_sideload` mit `upload_dir`-Filter wiederhergestellt; SHA-256-Prüfung, bei Kollision mit anderem Inhalt Umbenennen mit Prüfsumme; Nicht-Bilder und SVG werden abgelehnt, Namen aus dem Archiv werden nie als Pfad vertraut.
+- **Transferordner** (`Transfer/Storage`): `uploads/dinkycal-transfer` oder Konstante `DINKYCAL_TRANSFER_DIR`; `.htaccess`, `index.php`, zufällige Dateinamen. Berichte: Transient `dinkycal_report_<token>`, CSV mit Schutz vor Formeln (`Report::safe()`).
+- **Admin**: `Admin/ImportExportPage` (Untermenü, `manage_options`, `admin-post`-Aktionen mit Nonce) und `Admin/SettingsPage` (Settings API; `Settings::sanitize()`; setzt `FLUSH_FLAG`, `Plugin::maybe_flush_rewrite_rules()` erneuert die Regeln auf `init`).
+- **WP-CLI** (`Cli/Commands`): `wp dinkycal export|import|seed|check-venues`; `seed` importiert `samples/beispieldaten-schallwende.json`.
+
 ## Tests
 
 `tests/Integration/IntegrationTestCase` registriert Beitragstypen und Meta vor jedem Test neu und legt vor jeder Testklasse die Standardkategorien an – `WP_UnitTestCase` entfernt beides nach jedem Test bzw. jeder Klasse. E2E-Tests (`tests/e2e/editor-tasks.spec.ts`) bilden die Redakteursaufgaben im echten Block-Editor ab und räumen über WP-CLI im Docker-Stack auf (nur lokal).
