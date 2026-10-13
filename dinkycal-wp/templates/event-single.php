@@ -15,6 +15,7 @@
  *     @type array|null  $calendar    "Add to calendar": url and data attributes.
  *     @type array|null  $figure      Featured image: html, caption.
  *     @type string      $content     Description (filtered).
+ *     @type array|null  $map         Click-to-load map (`query`, `css`, `js`), null otherwise.
  *     @type string[]    $tour        Cards of further upcoming dates of the tour.
  *     @type string[]    $related     Cards of further events.
  *     @type string      $archive_url URL of the event archive.
@@ -103,7 +104,20 @@ $dinkycal_lead = array_filter( array( $dinkycal_view['start_text'], $dinkycal_vi
 				<div class="dinkycal-event-description"><?php echo $context['content']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the_content filter output. ?></div>
 			<?php endif; ?>
 
-			<?php if ( '' !== $context['map_url'] ) : ?>
+			<?php if ( null !== $context['map'] ) : ?>
+				<div class="dinkycal-map" data-dinkycal-map
+					data-query="<?php echo esc_attr( $context['map']['query'] ); ?>"
+					data-leaflet-css="<?php echo esc_url( $context['map']['css'] ); ?>"
+					data-leaflet-js="<?php echo esc_url( $context['map']['js'] ); ?>"
+					data-loading="<?php echo esc_attr__( 'Loading the map…', 'dinkycal' ); ?>"
+					data-failed="<?php echo esc_attr__( 'The map could not be loaded.', 'dinkycal' ); ?>">
+					<p class="dinkycal-map-notice"><?php esc_html_e( 'The map is loaded from OpenStreetMap only when you click the button. Your browser then connects to OpenStreetMap servers, which can see your IP address.', 'dinkycal' ); ?></p>
+					<p><button type="button" class="dinkycal-btn" data-dinkycal-map-load><?php esc_html_e( 'Show map', 'dinkycal' ); ?></button></p>
+					<p class="dinkycal-map-status" data-dinkycal-map-status role="status"></p>
+					<div class="dinkycal-map-canvas" data-dinkycal-map-canvas hidden></div>
+					<noscript><p class="dinkycal-event-map-link"><a rel="noopener" href="<?php echo esc_url( $context['map_url'] ); ?>"><?php esc_html_e( 'Find the venue on a map (OpenStreetMap)', 'dinkycal' ); ?></a></p></noscript>
+				</div>
+			<?php elseif ( '' !== $context['map_url'] ) : ?>
 				<p class="dinkycal-event-map-link"><a rel="noopener" href="<?php echo esc_url( $context['map_url'] ); ?>"><?php esc_html_e( 'Find the venue on a map (OpenStreetMap)', 'dinkycal' ); ?></a></p>
 			<?php endif; ?>
 		</div>

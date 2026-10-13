@@ -522,6 +522,7 @@ final class Importer {
 			'address'      => $venue_id > 0 ? '' : $address,
 			'performers'   => Validation::text( $ext['performers'] ?? '', 500 ),
 			'price'        => Validation::text( $ext['price'] ?? '', 120 ),
+			'price_amount' => Validation::amount( $ext['price_amount'] ?? '' ),
 			'ticket_label' => $ticket_label,
 			'ticket_url'   => $ticket_url,
 			'links'        => $links,

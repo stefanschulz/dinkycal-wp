@@ -80,6 +80,19 @@
 	margin-top: 2rem;
 }
 
+.dinkycal-map-canvas {
+	height: 20rem;
+	max-width: 100%;
+}
+
+.dinkycal-map-canvas[hidden] {
+	display: none;
+}
+
+.dinkycal-map-notice {
+	font-size: 0.9em;
+}
+
 @media (max-width: 40rem) {
 	.dinkycal-event-layout {
 		grid-template-columns: minmax(0, 1fr);

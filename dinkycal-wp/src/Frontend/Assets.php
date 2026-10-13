@@ -20,6 +20,7 @@ final class Assets {
 	public const STYLE_HANDLE        = 'dinkycal';
 	public const SINGLE_STYLE_HANDLE = 'dinkycal-single';
 	public const SKIN_HANDLE         = 'dinkycal-skin';
+	public const MAP_HANDLE          = 'dinkycal-map';
 
 	/**
 	 * Enqueue the stylesheet (idempotent).
@@ -71,5 +72,9 @@ final class Assets {
 
 		wp_enqueue_style( self::SINGLE_STYLE_HANDLE, DINKYCAL_URL . 'assets/css/dinkycal-single.css', array( self::STYLE_HANDLE ), EventMetabox::asset_version( 'assets/css/dinkycal-single.css' ) );
 		self::enqueue_skin( true );
+
+		if ( 'click' === Settings::get( 'map_mode' ) ) {
+			wp_enqueue_script( self::MAP_HANDLE, DINKYCAL_URL . 'assets/js/map.js', array(), EventMetabox::asset_version( 'assets/js/map.js' ), array( 'strategy' => 'defer' ) );
+		}
 	}
 }

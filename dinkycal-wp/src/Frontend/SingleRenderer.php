@@ -60,6 +60,7 @@ final class SingleRenderer {
 			'links'       => self::links( $meta ),
 			'alert'       => self::alert( $view ),
 			'map_url'     => self::map_url( $view ),
+			'map'         => self::map( $view ),
 			'calendar'    => self::calendar( $post, $view ),
 			'figure'      => self::figure( $post ),
 			'content'     => self::content( $post ),
@@ -195,6 +196,24 @@ final class SingleRenderer {
 		$query = '' !== $view['venue_address'] ? $view['venue_title'] . ', ' . $view['venue_address'] : $view['venue_title'];
 
 		return 'https://www.openstreetmap.org/search?query=' . rawurlencode( $query );
+	}
+
+	/**
+	 * The click-to-load map (setting "Map after a click"): the values for the placeholder; null otherwise.
+	 *
+	 * @param array<string, mixed> $view Event view model.
+	 * @return array{query: string, css: string, js: string}|null
+	 */
+	private static function map( array $view ): ?array {
+		if ( 'click' !== Settings::get( 'map_mode' ) || '' === $view['venue_title'] ) {
+			return null;
+		}
+
+		return array(
+			'query' => '' !== $view['venue_address'] ? $view['venue_address'] : $view['venue_title'],
+			'css'   => DINKYCAL_URL . 'assets/vendor/leaflet/leaflet.css',
+			'js'    => DINKYCAL_URL . 'assets/vendor/leaflet/leaflet.js',
+		);
 	}
 
 	/**

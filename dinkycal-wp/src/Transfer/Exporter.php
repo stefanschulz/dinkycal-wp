@@ -271,6 +271,10 @@ final class Exporter {
 			$ext['notice'] = $ext_notice;
 		}
 
+		if ( '' !== $meta['price_amount'] ) {
+			$ext['price_amount'] = $meta['price_amount'];
+		}
+
 		$attached = $this->attached_file( $event->ID );
 		$image    = '' !== $attached ? (string) MediaPath::from_attached_file( $attached ) : '';
 

@@ -188,6 +188,8 @@ final class EventMetabox {
 	private function render_tickets( array $meta ): void {
 		$this->section_start( __( 'Admission and tickets', 'dinkycal' ) );
 		$this->input( 'price', __( 'Admission', 'dinkycal' ), 'text', (string) $meta['price'], array( 'maxlength' => '120' ) );
+		$this->input( 'price_amount', __( 'Admission amount (optional)', 'dinkycal' ), 'text', (string) $meta['price_amount'], array( 'maxlength' => '10', 'inputmode' => 'decimal' ) );
+		$this->help( 'amount', __( 'A number such as 15 or 15,50 (0 = free). Visitors read the text above; the amount is only for search engines.', 'dinkycal' ) );
 		echo '<div class="dinkycal-row">';
 		$this->input( 'ticket_label', __( 'Main button label', 'dinkycal' ), 'text', (string) $meta['ticket_label'], array( 'maxlength' => '60' ) );
 		$this->input( 'ticket_url', __( 'Main button link', 'dinkycal' ), 'text', (string) $meta['ticket_url'], array( 'inputmode' => 'url' ) );
@@ -427,7 +429,7 @@ final class EventMetabox {
 
 		$raw = array();
 
-		foreach ( array( 'date_from', 'date_to', 'time_from', 'time_to', 'venue_id', 'location', 'address', 'performers', 'price', 'ticket_label', 'ticket_url', 'links', 'notice', 'notice_text' ) as $field ) {
+		foreach ( array( 'date_from', 'date_to', 'time_from', 'time_to', 'venue_id', 'location', 'address', 'performers', 'price', 'price_amount', 'ticket_label', 'ticket_url', 'links', 'notice', 'notice_text' ) as $field ) {
 			$raw[ $field ] = $form[ $field ] ?? ( 'links' === $field ? array() : '' );
 		}
 

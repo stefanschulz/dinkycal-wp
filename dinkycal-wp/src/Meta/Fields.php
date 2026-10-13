@@ -31,6 +31,7 @@ final class Fields {
 		'address',
 		'performers',
 		'price',
+		'price_amount',
 		'ticket_label',
 		'ticket_url',
 		'links',

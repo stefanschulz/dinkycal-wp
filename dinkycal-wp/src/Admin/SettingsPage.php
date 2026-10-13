@@ -104,10 +104,11 @@ final class SettingsPage {
 			'map_mode',
 			__( 'Map', 'dinkycal' ),
 			'select',
-			__( 'Nothing is loaded from a map service: the event page only links to OpenStreetMap.', 'dinkycal' ),
+			__( 'The event page links to OpenStreetMap, or shows a map after a click on "Show map" (then the browser contacts OpenStreetMap, which the visitor is told beforehand). Nothing is loaded before that.', 'dinkycal' ),
 			array(
-				'link' => __( 'Link to OpenStreetMap', 'dinkycal' ),
-				'off'  => __( 'No map link', 'dinkycal' ),
+				'link'  => __( 'Link to OpenStreetMap', 'dinkycal' ),
+				'click' => __( 'Map after a click', 'dinkycal' ),
+				'off'   => __( 'No map link', 'dinkycal' ),
 			)
 		);
 		$this->field( 'labels', 'club_event_label', __( 'Label for club events', 'dinkycal' ), 'text', __( 'Shown on events marked as club events. Leave empty for the default text.', 'dinkycal' ) );

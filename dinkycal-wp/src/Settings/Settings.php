@@ -108,7 +108,7 @@ final class Settings {
 		$clean['legacy_redirects'] = ! empty( $input['legacy_redirects'] );
 
 		$map               = isset( $input['map_mode'] ) && is_string( $input['map_mode'] ) ? $input['map_mode'] : '';
-		$clean['map_mode'] = in_array( $map, array( 'off', 'link' ), true ) ? $map : (string) $defaults['map_mode'];
+		$clean['map_mode'] = in_array( $map, array( 'off', 'link', 'click' ), true ) ? $map : (string) $defaults['map_mode'];
 
 		$skin          = isset( $input['skin'] ) && is_string( $input['skin'] ) ? $input['skin'] : '';
 		$clean['skin'] = in_array( $skin, array( 'none', 'schallwende' ), true ) ? $skin : (string) $defaults['skin'];
