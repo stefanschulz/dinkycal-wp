@@ -34,11 +34,20 @@ $iterator = new RecursiveIteratorIterator(
     new RecursiveDirectoryIterator($source_dir, RecursiveDirectoryIterator::SKIP_DOTS)
 );
 
+// The editors' handbook ships inside the plugin (shown under Events > Handbook).
+$handbook = __DIR__ . '/.doc/USER_GUIDE.md';
+if (file_exists($handbook)) {
+    $zip->addFile($handbook, 'dinkycal-wp/docs/redaktion.md');
+}
+
 foreach ($iterator as $file) {
     if (!$file->isFile()) {
         continue;
     }
     $relative = str_replace('\\', '/', substr($file->getPathname(), strlen($source_dir) + 1));
+    if (str_starts_with($relative, 'docs/')) {
+        continue; // the handbook is added from .doc/ above (a file here is only a Docker placeholder)
+    }
     $zip->addFile($file->getPathname(), 'dinkycal-wp/' . $relative);
 }
 

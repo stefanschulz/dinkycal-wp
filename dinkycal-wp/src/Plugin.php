@@ -11,6 +11,7 @@ use Dinkycal\WP\Admin\DuplicateAction;
 use Dinkycal\WP\Admin\EventBulk;
 use Dinkycal\WP\Admin\EventList;
 use Dinkycal\WP\Admin\EventMetabox;
+use Dinkycal\WP\Admin\Handbook;
 use Dinkycal\WP\Admin\Help;
 use Dinkycal\WP\Admin\ImportExportPage;
 use Dinkycal\WP\Admin\Notices;
@@ -105,6 +106,7 @@ final class Plugin {
 			( new VenueList() )->register();
 			( new VenuePicker() )->register();
 			( new Help() )->register();
+			( new Handbook() )->register();
 			( new Privacy() )->register();
 			( new ImportExportPage() )->register();
 			( new SettingsPage() )->register();

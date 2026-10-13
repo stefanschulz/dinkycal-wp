@@ -2,7 +2,7 @@
 
 Lean event management for WordPress (GPL-3.0-or-later): events, venues, categories, list and detail pages, blocks and shortcodes, iCalendar feed, schema.org data – no external requests, no cookies, no bookings. The WordPress edition of DinkyCal (Joomla); data can be exchanged in the DinkyCal JSON/ZIP format. Built for the schallwende e. V. website.
 
-**Status:** feature-complete for phase 1 (milestones M0–M8). Requires WordPress ≥ 7.0 and PHP ≥ 8.2. German (de_DE) translation included.
+**Status:** phases 1 and 2 implemented (milestones M0–M9, except the optional block-editor sidebar). Requires WordPress ≥ 7.0 and PHP ≥ 8.2. German (de_DE) translation included.
 
 ## Install
 Download `dinkycal-wp-<version>.zip` (see `php build-package.php`, SHA-256 file alongside), upload it under *Plugins → Add New → Upload*, activate. Events appear under **Events**; the list is at `/termine/` and the calendar feed at `/termine/feed.ics`.

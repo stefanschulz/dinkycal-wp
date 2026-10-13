@@ -25,6 +25,9 @@ Unter **Hinweis** den Eintrag **Fällt aus** wählen. Der Termin bleibt sichtbar
 ### Einen Termin kopieren
 In der Terminliste mit der Maus über den Termin fahren und **Duplizieren** wählen. Die Kopie ist ein **Entwurf** – Datum anpassen und veröffentlichen. Praktisch für „dasselbe wie letztes Jahr“.
 
+### Eintrittsbetrag für Suchmaschinen
+Unter **Eintritt und Tickets** steht neben dem Text „Eintritt“ (den Besucher lesen) das freiwillige Feld **Eintrittsbetrag** (Zahl wie `15` oder `15,50`, `0` = frei). Es erscheint nicht auf der Seite, sondern nur in den strukturierten Daten für Suchmaschinen (Angebot mit Preis in Euro; die Währung ändert der Filter `dinkycal_currency`).
+
 ### Ticket- oder Anmelde-Link ergänzen
 Unter **Eintritt und Tickets**: bei **Beschriftung des Hauptbuttons** z. B. „Tickets“ oder „Anmeldung“, bei **Link des Hauptbuttons** die Adresse (`https://…`) oder eine E-Mail-Adresse als `mailto:name@example.org`. Auf der Termin-Seite erscheint ein auffälliger Button.
 
@@ -36,6 +39,17 @@ Orte werden einmal angelegt (**Termine → Orte**) und bei vielen Terminen wiede
 
 Ist ein Ort einmalig, genügt der **Freitext** (Name und Adresse).
 
+### Orte aufräumen
+In der Ortsliste zeigt die Spalte **Termine**, wie oft ein Ort verwendet wird. Das Auswahlfeld **Orte prüfen** blendet nur **Orte ohne Termine** oder **Mögliche Dubletten** ein (gleicher Name – Groß-/Kleinschreibung und Länderkürzel wie „(NL)“ zählen nicht – oder gleiche Adresse; Dubletten stehen nebeneinander). Zum Zusammenführen die Orte ankreuzen und **Orte zusammenführen …** wählen. Auf der Bestätigungsseite steht der Ort mit den meisten Terminen vorausgewählt; die Termine der anderen wandern zu ihm, die anderen Orte werden **endgültig gelöscht**. Die Meldung danach nennt Namen und Adressen der gelöschten Orte.
+
+### Mehrere Termine auf einmal ändern
+In der Terminliste Termine ankreuzen und unter **Mehrfachaktionen** wählen:
+- **Veröffentlichen**, **Auf Entwurf setzen**, **Als Vereinsveranstaltung markieren** / **Markierung entfernen** wirken sofort.
+- **Kategorie setzen …**, **Ort setzen …**, **Ort entfernen …**, **In eine Tour aufnehmen …**, **Aus der Tour entfernen …** führen zuerst auf eine Bestätigungsseite. Dort steht, **wie viele Termine** geändert werden; erst „Termine ändern“ führt die Änderung aus. Beim Entfernen eines Ortes bleiben Name und Adresse als Freitext im Termin.
+
+### Touren
+Eine **Tour** ist dasselbe Programm an mehreren Terminen, etwa in verschiedenen Städten. Im Termin unter **Tour** wählst du „Neue Tour mit diesem Termin beginnen“ oder eine vorhandene Tour; darunter siehst du die anderen Termine der Tour. Auf der Detailseite erscheint „Weitere Termine dieser Tour“ (nur kommende, nicht abgesagte). In der Terminliste filtert **Tour** nach einer Tour. Mehrere Termine auf einmal in eine Tour: Mehrfachaktion „In eine Tour aufnehmen …“. **Duplizieren** übernimmt die Tour – praktisch für den nächsten Tourtermin.
+
 ## 3. Termine auf der Website zeigen
 - **Terminliste:** automatisch unter `/termine/` (Adresse in den Einstellungen änderbar). Ein Menüeintrag dorthin gehört unter **Design → Menüs** → *Benutzerdefinierte Links* mit der Adresse der Terminliste (das Plugin verändert keine Menüs).
 - **Block „Termine“** in jede Seite einfügen (Optionen in der Seitenleiste: Anzahl, Kategorie, Liste oder Karten …).
@@ -43,9 +57,11 @@ Ist ein Ort einmalig, genügt der **Freitext** (Name und Adresse).
 - **Block „Einzelner Termin“**: ein ausgesuchter Termin als Karte.
 - **Shortcodes** für Seiten ohne Block-Editor: `[dinkycal_events limit="6" category="konzerte"]`, `[dinkycal_next_event label="Nächstes Konzert"]`, `[dinkycal_event id="12"]`.
 - **Kalender-Abo:** `/termine/feed.ics` – diese Adresse kann in Outlook, Apple Kalender oder Google Kalender abonniert werden.
+- **Nachrichten-Feed (RSS/Atom):** `/termine/feed/` bzw. `/termine/feed/atom/` – kommende Termine, früheste zuerst, mit dem Datum im Titel („17.10. – Awakenings All-Dayer“).
+- **Karte:** Standard ist ein Link zu OpenStreetMap. Unter *Einstellungen → Karte* kann stattdessen „Karte nach einem Klick“ gewählt werden: Auf der Terminseite steht ein Hinweis zum Datenschutz und ein Button „Karte anzeigen“; erst nach dem Klick lädt der Browser die Karte (Kartenbibliothek vom eigenen Server, Adresssuche und Kacheln von OpenStreetMap). Hat ein Termin keinen Ort, gibt es keine Karte.
 
 ## 4. Einstellungen
-**Termine → Einstellungen** (nur Administratoren): Termine pro Seite, Gruppierung nach Monat, Suchfeld, Adresse der Liste und des Feeds (nach dem Speichern sofort gültig; gibt es schon eine Seite mit dieser Adresse, erscheint eine Warnung), Kartenlink, Beschriftung „Verein“, Erscheinungsbild („Schallwende“ gibt der Terminliste das Aussehen der Vereinswebsite) und das Löschen der Daten beim Deinstallieren.
+**Termine → Einstellungen** (nur Administratoren): Termine pro Seite, Gruppierung nach Monat, Suchfeld, Adresse der Liste und des Feeds (nach dem Speichern sofort gültig; gibt es schon eine Seite mit dieser Adresse, erscheint eine Warnung), Kartenlink, Beschriftung „Verein“, **Alte Adressen weiterleiten** (leitet `/news/Termine.html`, `/news/Termine2024.html` und `/atom/Termine.xml` der alten Website auf die neuen Seiten um), Erscheinungsbild („Schallwende“ gibt der Terminliste das Aussehen der Vereinswebsite) und das Löschen der Daten beim Deinstallieren.
 
 ## 5. Sichern und Umziehen: Import / Export
 **Termine → Import / Export** (nur Administratoren).
@@ -53,10 +69,19 @@ Ist ein Ort einmalig, genügt der **Freitext** (Name und Adresse).
 - **Import:** Datei hochladen, **Analyse** ansehen (es wird nichts geschrieben), dann **Jetzt importieren**. Der Import ergänzt nur und überschreibt nie; dieselbe Datei zweimal zu importieren legt nichts doppelt an. Den Bericht gibt es als CSV.
 - Dateien im Serverordner werden angezeigt und können dort gelöscht werden.
 
+**Alte Termine des Vereins (2016–2025)** liegen noch als HTML-Seiten auf der alten Website. Das einmalige Hilfsprogramm `bin/convert-legacy-events.py` macht daraus eine Austauschdatei:
+
+```bash
+curl -O https://schallwen.de/news/Termine.html -O https://schallwen.de/news/Termine2024.html
+python bin/convert-legacy-events.py alte-termine.json Termine.html Termine2024.html --report pruefen.csv
+```
+
+Danach `pruefen.csv` lesen, die Datei bei Bedarf prüfen und unter *Import / Export* importieren (erst „Analyse“). Orte mit Adresse werden als Orte angelegt, die übrigen als Freitext; „fällt aus!“ wird zum Hinweis „Fällt aus“, das Vereinslogo vor dem Titel zur Vereinsveranstaltung. Dieselbe Veranstaltung auf mehreren Seiten wird nur einmal übernommen, bereits vorhandene Termine bleiben unberührt.
+
 Auf der Kommandozeile (WP-CLI): `wp dinkycal export datei.json`, `wp dinkycal import datei.zip --dry-run`, `wp dinkycal check-venues`.
 
 ## 6. Datenschutz
-Das Plugin lädt nichts von fremden Servern (keine Schriften, Karten, Statistik) und setzt keine Cookies. Der Kartenlink öffnet OpenStreetMap erst auf Klick. Unter **Einstellungen → Datenschutz** schlägt WordPress einen Textbaustein für die Datenschutzerklärung vor („Terminkalender“). Namen von Mitwirkenden sind redaktionelle Inhalte – bei Privatpersonen bitte Einwilligung bzw. berechtigtes Interesse klären.
+Das Plugin lädt nichts von fremden Servern (keine Schriften, Karten, Statistik) und setzt keine Cookies. Der Kartenlink öffnet OpenStreetMap erst auf Klick; bei „Karte nach einem Klick“ erst nach dem Klick auf „Karte anzeigen“, nachdem der Hinweis zu sehen war. Unter **Einstellungen → Datenschutz** schlägt WordPress einen Textbaustein für die Datenschutzerklärung vor („Terminkalender“). Namen von Mitwirkenden sind redaktionelle Inhalte – bei Privatpersonen bitte Einwilligung bzw. berechtigtes Interesse klären.
 
 ## 7. Wenn etwas nicht klappt
 | Beobachtung | Ursache / Lösung |

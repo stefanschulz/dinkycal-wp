@@ -188,7 +188,16 @@ final class EventMetabox {
 	private function render_tickets( array $meta ): void {
 		$this->section_start( __( 'Admission and tickets', 'dinkycal' ) );
 		$this->input( 'price', __( 'Admission', 'dinkycal' ), 'text', (string) $meta['price'], array( 'maxlength' => '120' ) );
-		$this->input( 'price_amount', __( 'Admission amount (optional)', 'dinkycal' ), 'text', (string) $meta['price_amount'], array( 'maxlength' => '10', 'inputmode' => 'decimal' ) );
+		$this->input(
+			'price_amount',
+			__( 'Admission amount (optional)', 'dinkycal' ),
+			'text',
+			(string) $meta['price_amount'],
+			array(
+				'maxlength' => '10',
+				'inputmode' => 'decimal',
+			)
+		);
 		$this->help( 'amount', __( 'A number such as 15 or 15,50 (0 = free). Visitors read the text above; the amount is only for search engines.', 'dinkycal' ) );
 		echo '<div class="dinkycal-row">';
 		$this->input( 'ticket_label', __( 'Main button label', 'dinkycal' ), 'text', (string) $meta['ticket_label'], array( 'maxlength' => '60' ) );

@@ -1,6 +1,6 @@
 # DinkyCal WP – Projektstatus
 
-**Version**: 0.9.0 (M8) · **Stand**: 2026-10-13
+**Version**: 0.10.0 (M9, ohne Gutenberg-Seitenleiste) · **Stand**: 2026-10-13
 
 ## Meilensteine
 
@@ -15,7 +15,7 @@
 | M6 „Nächster Termin“ und Einzeltermin-Karte | ✔ umgesetzt |
 | M7 Import/Export (+ Einstellungsseite, WP-CLI) | ✔ umgesetzt |
 | M8 Skin, Datenschutz, Barrierefreiheit, Übersetzung, Doku, Release-ZIP | ✔ umgesetzt (manuelle Abnahmepunkte offen, siehe unten) |
-| M9 Ausbau (Phase 2) | offen |
+| M9 Ausbau (Phase 2) | ✔ weitgehend umgesetzt – offen: Gutenberg-Seitenleiste (siehe unten) |
 
 ## M0 – Abnahme (Spec `09`)
 
@@ -190,7 +190,30 @@ Stand der Tests: 78 Unit, 290 Integration, 60 E2E – lokal grün; phpcs und PHP
 - Das Skin nutzt `prefers-color-scheme` bewusst nicht als Rückfall: ob das Theme ihm folgt, ist unbekannt. Dunkel gilt über Theme-Variablen oder `data-theme="dark"`.
 - Übersetzung neu erzeugen: `.pot` mit `wp i18n make-pot`, danach `python bin/de_DE_translations.py`, `wp i18n make-mo` und `wp i18n make-json --no-purge` (siehe `DEVELOPER_GUIDE.md`).
 
+## M9 – Abnahme (Phase 2, Spec `01`/`08`)
+
+| Punkt | Ergebnis |
+|---|---|
+| Touren: Eingabe, Liste, „Weitere Termine dieser Tour“, Filter, Stapel | ✔ `TourTest`, `EventBulkTest` |
+| Orte aufräumen: Zähler, Dubletten, ohne Termine, Zusammenführen | ✔ `VenueCleanupTest` (Zähler gab es seit M2) |
+| Stapelaktionen Kategorie/Ort setzen, Ort entfernen (mit Zahl der Termine) | ✔ `EventBulkTest` |
+| Atom/RSS-Feed nach Termindatum | ✔ `EventFeedTest`, am laufenden System geprüft (`/termine/feed/`, `/termine/feed/atom/`) |
+| Weiterleitungen alter Adressen (Option) | ✔ `EventFeedTest` (Zuordnung, Standard aus); Abruf im echten System nicht gesondert geprüft |
+| Klick-Karte mit selbst gehostetem Leaflet | ✔ `ClickMapTest`, E2E `map.spec.ts` (kein Fremdzugriff vor dem Klick; danach nur nominatim/tile.openstreetmap.org, per Test beantwortet) |
+| `price_amount` + `offers` im JSON-LD | ✔ `OffersTest`; Rich-Results-Test noch manuell |
+| Handbuch als Admin-Seite (Planpunkt 10) | ✔ `HandbookTest` |
+| Konverter Alt-Termine 2016–2025 | ✔ gegen alle zwölf echten Seiten gelaufen: 489 Termine, 171 Orte, 4 Hinweise (Anmeldung nur per Telefon, bleibt in der Beschreibung); Dry-Run und Import in die Dev-Instanz fehlerfrei. **Inhaltlich noch nicht redaktionell geprüft** |
+| Gutenberg-Seitenleiste statt Metaboxen | ✗ nicht umgesetzt: bräuchte einen JS-Build (`@wordpress/scripts`) und ersetzt eine funktionierende Eingabe; „reine Komfortverbesserung“ laut Spec. Vorschlag: nur auf Wunsch |
+
+Stand der Tests: 78 Unit, 362 Integration, 67 E2E – lokal grün; phpcs und PHPStan sauber.
+
+**Hinweise**
+
+- Klick-Karte: Die Adresssuche nutzt den öffentlichen Nominatim-Dienst (Nutzungsrichtlinie: wenige Anfragen, nur auf Klick). Bei hohem Verkehr Koordinatenfelder am Ort ergänzen.
+- Der Konverter setzt keine Kategorien; Vereinsveranstaltungen erkennt er am Logo vor dem Titel.
+
 ## Nächste Schritte
 
-1. M9 (Phase 2, nur nach Rückfrage): Touren, Orte aufräumen, Stapelaktionen Ort/Kategorie, Gutenberg-Seitenleiste, Klick-Karte, Atom-Feed, Altadressen-Weiterleitungen, Konverter Alt-Termine, `offers` im JSON-LD, Handbuch als Admin-Seite.
-2. Offene manuelle Prüfungen: Skin im echten Schallwende-Theme, Laien-Test, ICS-Validator/Kalender-App, Rich-Results-Test.
+1. Offene manuelle Prüfungen: Skin im echten Schallwende-Theme, Laien-Test, ICS-Validator/Kalender-App, Rich-Results-Test (inkl. `offers`), Alt-Termine redaktionell prüfen, bevor sie importiert werden.
+2. Entscheidung: Gutenberg-Seitenleiste ja/nein.
+3. Release 1.0.0: Version anheben, ZIP bauen (`php build-package.php`), SHA-256 notieren.

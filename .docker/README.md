@@ -76,3 +76,5 @@ docker compose -f .docker/docker-compose.yml run --rm -T wpcli wp eval-file /rep
 ```
 
 Vor den E2E-Tests entfernen (sie erwarten eine leere Datenbank): alle `dinkycal_event`/`dinkycal_venue`-Beiträge inkl. Papierkorb löschen.
+
+Das Handbuch (`.doc/USER_GUIDE.md`) ist per Bind-Mount als `docs/redaktion.md` im Plugin sichtbar; dabei legt Docker auf dem Host eine leere Platzhalter-Datei `dinkycal-wp/docs/redaktion.md` an (ignoriert in `.gitignore`, vom Release-Build übersprungen). Nach dem Neuanlegen des WordPress-Containers die Testbibliothek neu installieren (siehe oben).

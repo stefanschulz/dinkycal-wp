@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.10.0 – unreleased (M9: phase 2)
+
+- Tours: pick or start a tour in the event form (with the other dates listed), filter the event list by tour, bulk "Put into a tour…", and a "More dates of this tour" section on the detail page.
+- Venues: filter "Check venues" (without events, possible duplicates) and bulk action "Merge venues…" with a confirmation page; the events move to the venue that stays, the others are deleted, the message names them.
+- Bulk actions "Set category…", "Set venue…", "Remove venue…", "Put into a tour…" and "Remove from tour…" with a confirmation page that names the number of events.
+- RSS/Atom feed of the event list (`/termine/feed/`, `/termine/feed/atom/`) ordered by event date, with the date in the title. Optional redirects of the old website addresses (`/news/Termine.html`, `/news/Termine<year>.html`, `/atom/Termine.xml`).
+- Map after a click (Settings > Map): privacy notice and "Show map" button; Leaflet is shipped with the plugin, OpenStreetMap is contacted only after the click.
+- Optional numeric admission amount; with it the structured data contain an `offers` entry (currency filter `dinkycal_currency`).
+- Editors' handbook under Events > Handbook.
+- `bin/convert-legacy-events.py`: converts the old schallwende "Termine" pages (2016–2026) into an import file (checked with all pages: 489 events, 171 venues).
+
 ## 0.9.0 – unreleased (M8: skin, privacy, translation, documentation)
 
 - Optional skin "Schallwende" (Settings > Design > Appearance, filter `dinkycal_skin`): look of the club website for list, cards, hero card and detail page, light and dark. Colours come from the theme variables (`--panel`, `--line`, `--text`, `--cyan-l`, `--yellow`, ...) with fallbacks; dark fallbacks apply with `data-theme="dark"`. Loaded after the basic styles; no fonts or images.

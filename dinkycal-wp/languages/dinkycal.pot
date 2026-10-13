@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: DinkyCal WP 0.8.0\n"
+"Project-Id-Version: DinkyCal WP 0.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dinkycal-wp\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-13T16:51:41+00:00\n"
+"POT-Creation-Date: 2026-10-13T17:30:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: dinkycal\n"
@@ -34,7 +34,7 @@ msgid "Concerts & Festivals"
 msgstr ""
 
 #: src/Activator.php:56
-#: src/Admin/EventList.php:59
+#: src/Admin/EventList.php:61
 #: src/Frontend/EventView.php:83
 msgid "Club"
 msgstr ""
@@ -51,25 +51,73 @@ msgstr ""
 msgid "Copy saved as a draft. Please check the data and publish it."
 msgstr ""
 
-#: src/Admin/EventList.php:55
-#: src/Admin/ImportExportPage.php:591
-#: src/Transfer/Report.php:120
-msgid "Title"
+#: src/Admin/EventBulk.php:56
+msgid "Set category…"
 msgstr ""
 
-#: src/Admin/EventList.php:56
-#: templates/event-single.php:63
-msgid "Date"
+#: src/Admin/EventBulk.php:57
+msgid "Set venue…"
 msgstr ""
 
-#: src/Admin/EventList.php:57
-#: src/Admin/VenuePicker.php:83
-#: templates/event-single.php:76
-msgid "Venue"
+#: src/Admin/EventBulk.php:58
+msgid "Remove venue…"
 msgstr ""
 
-#: src/Admin/EventList.php:58
-#: src/Admin/EventMetabox.php:277
+#: src/Admin/EventBulk.php:59
+msgid "Put into a tour…"
+msgstr ""
+
+#: src/Admin/EventBulk.php:60
+msgid "Remove from tour…"
+msgstr ""
+
+#: src/Admin/EventBulk.php:93
+#: src/Admin/EventBulk.php:173
+msgid "Change events"
+msgstr ""
+
+#: src/Admin/EventBulk.php:125
+msgid "Set category"
+msgstr ""
+
+#: src/Admin/EventBulk.php:126
+msgid "Set venue"
+msgstr ""
+
+#: src/Admin/EventBulk.php:127
+msgid "Remove venue"
+msgstr ""
+
+#: src/Admin/EventBulk.php:128
+msgid "Put into a tour"
+msgstr ""
+
+#: src/Admin/EventBulk.php:129
+msgid "Remove from tour"
+msgstr ""
+
+#: src/Admin/EventBulk.php:143
+#: src/Admin/EventBulk.php:237
+msgid "Nothing to change: select events first."
+msgstr ""
+
+#. translators: %d: number of events
+#: src/Admin/EventBulk.php:152
+#, php-format
+msgid "%d event will be changed."
+msgid_plural "%d events will be changed."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/EventBulk.php:174
+#: src/Admin/VenueMerge.php:123
+#: src/Admin/VenueTrash.php:194
+msgid "Cancel"
+msgstr ""
+
+#: src/Admin/EventBulk.php:192
+#: src/Admin/EventList.php:60
+#: src/Admin/EventMetabox.php:282
 #: src/Admin/ImportExportPage.php:444
 #: templates/events-filter.php:28
 #: blocks/events/edit.js:61
@@ -77,47 +125,87 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: src/Admin/EventList.php:60
-#: src/Admin/VenueList.php:52
+#: src/Admin/EventBulk.php:192
+#: src/Admin/EventMetabox.php:284
+msgid "— none —"
+msgstr ""
+
+#: src/Admin/EventBulk.php:201
+#: src/Admin/EventList.php:59
+#: src/Admin/VenuePicker.php:83
+#: templates/event-single.php:78
+msgid "Venue"
+msgstr ""
+
+#: src/Admin/EventBulk.php:210
+msgid "The venue is removed from the events. Its name and address stay in each event as free text."
+msgstr ""
+
+#: src/Admin/EventBulk.php:213
+#: src/Admin/EventMetabox.php:349
+msgid "Tour"
+msgstr ""
+
+#: src/Admin/EventBulk.php:213
+msgid "A new tour with these events"
+msgstr ""
+
+#: src/Admin/EventBulk.php:222
+msgid "The events leave their tour. The other dates of the tour stay together."
+msgstr ""
+
+#: src/Admin/EventList.php:57
+#: src/Admin/ImportExportPage.php:591
+#: src/Transfer/Report.php:120
+msgid "Title"
+msgstr ""
+
+#: src/Admin/EventList.php:58
+#: templates/event-single.php:65
+msgid "Date"
+msgstr ""
+
+#: src/Admin/EventList.php:62
+#: src/Admin/VenueList.php:138
 msgid "Status"
 msgstr ""
 
-#: src/Admin/EventList.php:92
-#: src/Admin/EventMetabox.php:298
+#: src/Admin/EventList.php:94
+#: src/Admin/EventMetabox.php:303
 msgid "Club event"
 msgstr ""
 
-#: src/Admin/EventList.php:111
+#: src/Admin/EventList.php:113
 msgid "No date"
 msgstr ""
 
-#: src/Admin/EventList.php:200
+#: src/Admin/EventList.php:202
 #: src/Frontend/Renderer.php:336
 msgid "Upcoming"
 msgstr ""
 
-#: src/Admin/EventList.php:201
+#: src/Admin/EventList.php:203
 #: src/Frontend/Renderer.php:362
 msgid "Archive"
 msgstr ""
 
-#: src/Admin/EventList.php:202
+#: src/Admin/EventList.php:204
 msgid "All"
 msgstr ""
 
-#: src/Admin/EventList.php:203
+#: src/Admin/EventList.php:205
 msgid "Drafts"
 msgstr ""
 
-#: src/Admin/EventList.php:204
+#: src/Admin/EventList.php:206
 msgid "Trash"
 msgstr ""
 
-#: src/Admin/EventList.php:371
+#: src/Admin/EventList.php:375
 msgid "Filter by category"
 msgstr ""
 
-#: src/Admin/EventList.php:372
+#: src/Admin/EventList.php:376
 #: src/Admin/ImportExportPage.php:444
 #: templates/events-filter.php:30
 #: blocks/events/edit.js:28
@@ -125,55 +213,64 @@ msgstr ""
 msgid "All categories"
 msgstr ""
 
-#: src/Admin/EventList.php:393
+#: src/Admin/EventList.php:397
 msgid "Filter by venue"
 msgstr ""
 
-#: src/Admin/EventList.php:394
+#: src/Admin/EventList.php:398
+#: src/Admin/VenueList.php:59
 msgid "All venues"
 msgstr ""
 
-#: src/Admin/EventList.php:402
+#: src/Admin/EventList.php:409
+msgid "Filter by tour"
+msgstr ""
+
+#: src/Admin/EventList.php:410
+msgid "All tours"
+msgstr ""
+
+#: src/Admin/EventList.php:419
 msgid "Filter by notice"
 msgstr ""
 
-#: src/Admin/EventList.php:403
+#: src/Admin/EventList.php:420
 msgid "Any notice"
 msgstr ""
 
-#: src/Admin/EventList.php:414
+#: src/Admin/EventList.php:431
 #: blocks/events/edit.js:66
 #: blocks/next-event/edit.js:67
 msgid "Club events only"
 msgstr ""
 
-#: src/Admin/EventList.php:419
+#: src/Admin/EventList.php:436
 #: templates/events-filter.php:38
 msgid "From"
 msgstr ""
 
-#: src/Admin/EventList.php:421
+#: src/Admin/EventList.php:438
 msgid "to"
 msgstr ""
 
-#: src/Admin/EventList.php:433
+#: src/Admin/EventList.php:450
 msgid "Publish"
 msgstr ""
 
-#: src/Admin/EventList.php:434
+#: src/Admin/EventList.php:451
 msgid "Set to draft"
 msgstr ""
 
-#: src/Admin/EventList.php:435
+#: src/Admin/EventList.php:452
 msgid "Mark as club event"
 msgstr ""
 
-#: src/Admin/EventList.php:436
+#: src/Admin/EventList.php:453
 msgid "Remove club event mark"
 msgstr ""
 
 #. translators: %d: number of events
-#: src/Admin/EventList.php:521
+#: src/Admin/EventList.php:538
 #, php-format
 msgid "%d event changed."
 msgid_plural "%d events changed."
@@ -181,7 +278,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of events
-#: src/Admin/EventList.php:528
+#: src/Admin/EventList.php:545
 #, php-format
 msgid "%d event was skipped (missing date or permission)."
 msgid_plural "%d events were skipped (missing date or permission)."
@@ -189,191 +286,231 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: event title
-#: src/Admin/EventList.php:552
+#: src/Admin/EventList.php:569
 #, php-format
 msgid "Duplicate \"%s\" as a draft"
 msgstr ""
 
-#: src/Admin/EventList.php:553
+#: src/Admin/EventList.php:570
 msgid "Duplicate"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:44
+#: src/Admin/EventMetabox.php:46
 #: blocks/event-single/edit.js:17
 msgid "Event details"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:76
+#: src/Admin/EventMetabox.php:78
 #: src/Admin/VenuePicker.php:85
 msgid "— none (use the free text below) —"
 msgstr ""
 
 #. translators: %d: number of venues
-#: src/Admin/EventMetabox.php:78
+#: src/Admin/EventMetabox.php:80
 #, php-format
 msgid "%d venues found"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:79
+#: src/Admin/EventMetabox.php:81
 msgid "1 venue found"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:80
+#: src/Admin/EventMetabox.php:82
 msgid "No venue found"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:81
+#: src/Admin/EventMetabox.php:83
 msgid "The venue could not be saved. Please try again."
 msgstr ""
 
-#: src/Admin/EventMetabox.php:82
+#: src/Admin/EventMetabox.php:84
 #: src/Admin/VenuePicker.php:135
 msgid "Please enter a name for the venue."
 msgstr ""
 
-#: src/Admin/EventMetabox.php:92
+#: src/Admin/EventMetabox.php:94
 msgid "The event stays visible and is marked as cancelled."
 msgstr ""
 
-#: src/Admin/EventMetabox.php:119
+#: src/Admin/EventMetabox.php:121
 msgid "The publication date in the sidebar is not the date of the event. Enter the date of the event here."
 msgstr ""
 
-#: src/Admin/EventMetabox.php:138
+#: src/Admin/EventMetabox.php:141
 msgid "When"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:140
+#: src/Admin/EventMetabox.php:143
 msgid "Date from *"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:141
+#: src/Admin/EventMetabox.php:144
 msgid "Date to"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:142
+#: src/Admin/EventMetabox.php:145
 msgid "Start"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:143
+#: src/Admin/EventMetabox.php:146
 msgid "End"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:145
+#: src/Admin/EventMetabox.php:148
 msgid "Date to only for multi-day events. Leave the times empty if they are not known yet."
 msgstr ""
 
-#: src/Admin/EventMetabox.php:155
+#: src/Admin/EventMetabox.php:158
 msgid "Where"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:160
+#: src/Admin/EventMetabox.php:163
 msgid "Venue name (free text)"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:161
+#: src/Admin/EventMetabox.php:164
 msgid "Address (free text)"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:163
+#: src/Admin/EventMetabox.php:166
 msgid "Use as venue"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:164
+#: src/Admin/EventMetabox.php:167
 msgid "Reusing venues saves typing and avoids duplicates. The free text is only used if no venue is selected."
 msgstr ""
 
-#: src/Admin/EventMetabox.php:174
+#: src/Admin/EventMetabox.php:177
 msgid "Who"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:175
+#: src/Admin/EventMetabox.php:178
 msgid "Performers"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:176
+#: src/Admin/EventMetabox.php:179
 msgid "Artists or bands, separated by commas."
 msgstr ""
 
-#: src/Admin/EventMetabox.php:186
+#: src/Admin/EventMetabox.php:189
 msgid "Admission and tickets"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:187
-#: templates/event-single.php:88
+#: src/Admin/EventMetabox.php:190
+#: templates/event-single.php:90
 msgid "Admission"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:189
-msgid "Main button label"
-msgstr ""
-
-#: src/Admin/EventMetabox.php:190
-msgid "Main button link"
+#: src/Admin/EventMetabox.php:191
+msgid "Admission amount (optional)"
 msgstr ""
 
 #: src/Admin/EventMetabox.php:192
+msgid "A number such as 15 or 15,50 (0 = free). Visitors read the text above; the amount is only for search engines."
+msgstr ""
+
+#: src/Admin/EventMetabox.php:194
+msgid "Main button label"
+msgstr ""
+
+#: src/Admin/EventMetabox.php:195
+msgid "Main button link"
+msgstr ""
+
+#: src/Admin/EventMetabox.php:197
 msgid "For example \"Tickets\" with a link, or \"Registration\" with mailto:name@example.org"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:216
+#: src/Admin/EventMetabox.php:221
 msgid "More links"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:227
+#: src/Admin/EventMetabox.php:232
 msgid "Add another link"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:228
+#: src/Admin/EventMetabox.php:233
 msgid "Organizer, artists, programme. Only http:// and https:// addresses."
 msgstr ""
 
-#: src/Admin/EventMetabox.php:245
+#: src/Admin/EventMetabox.php:250
 msgid "Link label"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:251
+#: src/Admin/EventMetabox.php:256
 msgid "Link address"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:255
+#: src/Admin/EventMetabox.php:260
 msgid "Remove"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:275
+#: src/Admin/EventMetabox.php:280
 msgid "Classification"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:279
-msgid "— none —"
-msgstr ""
-
-#: src/Admin/EventMetabox.php:300
+#: src/Admin/EventMetabox.php:305
 msgid "Club events are marked with a club label."
 msgstr ""
 
-#: src/Admin/EventMetabox.php:310
+#: src/Admin/EventMetabox.php:315
 msgid "Notice"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:312
+#: src/Admin/EventMetabox.php:317
 msgid "Notice for visitors"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:314
+#: src/Admin/EventMetabox.php:319
 msgid "No notice"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:328
+#: src/Admin/EventMetabox.php:333
 msgid "Own notice text (optional)"
 msgstr ""
 
-#: src/Admin/EventMetabox.php:330
+#: src/Admin/EventMetabox.php:335
 msgid "The event stays visible, with a coloured notice."
 msgstr ""
 
-#: src/Admin/EventMetabox.php:402
+#: src/Admin/EventMetabox.php:351
+msgid "Part of a tour"
+msgstr ""
+
+#: src/Admin/EventMetabox.php:353
+msgid "Not part of a tour"
+msgstr ""
+
+#: src/Admin/EventMetabox.php:356
+msgid "Start a new tour with this event"
+msgstr ""
+
+#: src/Admin/EventMetabox.php:364
+msgid "A tour groups the same programme on several dates, for example in different cities. The detail page then lists the other dates. To leave a tour, choose \"Not part of a tour\"."
+msgstr ""
+
+#: src/Admin/EventMetabox.php:385
+msgid "Other dates of this tour"
+msgstr ""
+
+#: src/Admin/EventMetabox.php:479
 msgid "Please enter a date. The event was saved as a draft."
+msgstr ""
+
+#: src/Admin/Handbook.php:36
+#: src/Admin/Handbook.php:37
+#: src/Admin/Handbook.php:71
+msgid "Handbook"
+msgstr ""
+
+#: src/Admin/Handbook.php:62
+#: src/Admin/ImportExportPage.php:71
+#: src/Admin/ImportExportPage.php:386
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: src/Admin/Handbook.php:71
+msgid "The handbook file is missing from this installation."
 msgstr ""
 
 #: src/Admin/Help.php:45
@@ -436,11 +573,6 @@ msgstr ""
 #: src/Admin/ImportExportPage.php:48
 #: src/Admin/ImportExportPage.php:394
 msgid "Import / Export"
-msgstr ""
-
-#: src/Admin/ImportExportPage.php:71
-#: src/Admin/ImportExportPage.php:386
-msgid "You are not allowed to do this."
 msgstr ""
 
 #. translators: %s: file name
@@ -615,7 +747,7 @@ msgid "Created"
 msgstr ""
 
 #: src/Admin/ImportExportPage.php:506
-#: templates/event-single.php:110
+#: templates/event-single.php:125
 msgid "Actions"
 msgstr ""
 
@@ -730,7 +862,7 @@ msgid "Design"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:64
-#: src/Admin/SettingsPage.php:104
+#: src/Admin/SettingsPage.php:105
 msgid "Map"
 msgstr ""
 
@@ -809,91 +941,157 @@ msgstr ""
 msgid "The iCalendar file below the event list address, for example feed.ics."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:93
+#: src/Admin/SettingsPage.php:90
+msgid "Redirect old addresses"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:90
+msgid "Send visitors of the old website addresses (/news/Termine.html, /news/Termine2024.html, /atom/Termine.xml) to the new event list, archive and feed."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:94
 msgid "Appearance"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:95
+#: src/Admin/SettingsPage.php:96
 msgid "The basic style only arranges the content. \"Schallwende\" adds the look of the club website (light and dark); it uses the colours of the theme when the theme defines them."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:97
+#: src/Admin/SettingsPage.php:98
 msgid "Basic (layout only)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:98
+#: src/Admin/SettingsPage.php:99
 msgid "Schallwende"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:106
-msgid "Nothing is loaded from a map service: the event page only links to OpenStreetMap."
-msgstr ""
-
-#: src/Admin/SettingsPage.php:108
-msgid "Link to OpenStreetMap"
+#: src/Admin/SettingsPage.php:107
+msgid "The event page links to OpenStreetMap, or shows a map after a click on \"Show map\" (then the browser contacts OpenStreetMap, which the visitor is told beforehand). Nothing is loaded before that."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:109
+msgid "Link to OpenStreetMap"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:110
+msgid "Map after a click"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:111
 msgid "No map link"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:112
+#: src/Admin/SettingsPage.php:114
 msgid "Label for club events"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:112
+#: src/Admin/SettingsPage.php:114
 msgid "Shown on events marked as club events. Leave empty for the default text."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:113
+#: src/Admin/SettingsPage.php:115
 msgid "Club category"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:113
+#: src/Admin/SettingsPage.php:115
 msgid "Address (slug) of the category that marks club events when importing. Leave empty to turn this off."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:114
+#: src/Admin/SettingsPage.php:116
 msgid "Delete data when uninstalling"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:114
+#: src/Admin/SettingsPage.php:116
 msgid "When the plugin is deleted, also delete all events, venues and categories. Off by default; use an export as a backup first."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:162
+#: src/Admin/SettingsPage.php:164
 msgid "Yes"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:189
+#: src/Admin/SettingsPage.php:191
 msgid "You are not allowed to change these settings."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:192
+#: src/Admin/SettingsPage.php:194
 msgid "Event settings"
 msgstr ""
 
 #. translators: 1: address, 2: page title
-#: src/Admin/SettingsPage.php:223
+#: src/Admin/SettingsPage.php:225
 #, php-format
 msgid "A page \"%2$s\" already uses the address /%1$s/. The event list takes that address, so the page can no longer be reached. Rename the page address or choose another address for the event list."
 msgstr ""
 
-#: src/Admin/VenueList.php:49
+#: src/Admin/VenueList.php:57
+msgid "Check venues"
+msgstr ""
+
+#: src/Admin/VenueList.php:60
+msgid "Without events"
+msgstr ""
+
+#: src/Admin/VenueList.php:61
+msgid "Possible duplicates"
+msgstr ""
+
+#: src/Admin/VenueList.php:100
+msgid "Merge venues…"
+msgstr ""
+
+#: src/Admin/VenueList.php:118
+#: src/Admin/VenueMerge.php:90
+#: src/Admin/VenueMerge.php:138
+msgid "Select at least two venues to merge."
+msgstr ""
+
+#: src/Admin/VenueList.php:135
+#: src/Admin/VenueMerge.php:108
 msgid "Name"
 msgstr ""
 
-#: src/Admin/VenueList.php:50
+#: src/Admin/VenueList.php:136
+#: src/Admin/VenueMerge.php:108
 #: src/Admin/VenueMetabox.php:85
 msgid "Address"
 msgstr ""
 
-#: src/Admin/VenueList.php:51
+#: src/Admin/VenueList.php:137
+#: src/Admin/VenueMerge.php:108
 #: src/functions.php:30
 #: templates/events-list.php:27
 #: blocks/events/edit.js:50
 msgid "Events"
 msgstr ""
+
+#: src/Admin/VenueMerge.php:53
+#: src/Admin/VenueMerge.php:102
+msgid "Merge venues"
+msgstr ""
+
+#: src/Admin/VenueMerge.php:103
+msgid "Choose the venue that stays. The events of the other venues move to it, and the other venues are deleted permanently."
+msgstr ""
+
+#: src/Admin/VenueMerge.php:108
+msgid "Venue that stays"
+msgstr ""
+
+#: src/Admin/VenueMerge.php:108
+msgid "Stays"
+msgstr ""
+
+#: src/Admin/VenueMerge.php:122
+msgid "Merge venues and delete the others"
+msgstr ""
+
+#. translators: 1: venue that stays, 2: list of deleted venues, 3: number of events moved
+#: src/Admin/VenueMerge.php:151
+#, php-format
+msgid "Merged into \"%1$s\". Deleted: %2$s. %3$d event was moved."
+msgid_plural "Merged into \"%1$s\". Deleted: %2$s. %3$d events were moved."
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/Admin/VenueMetabox.php:74
 msgid "Venue details"
@@ -967,10 +1165,6 @@ msgstr[1] ""
 msgid "Keep name and address in the events and move the venue to the Trash"
 msgstr ""
 
-#: src/Admin/VenueTrash.php:194
-msgid "Cancel"
-msgstr ""
-
 #. translators: 1: venue name, 2: number of events
 #: src/Admin/VenueTrash.php:221
 #, php-format
@@ -1027,27 +1221,27 @@ msgstr ""
 msgid "Shows one event with date, venue, tickets and description."
 msgstr ""
 
-#: src/Frontend/SingleRenderer.php:115
+#: src/Frontend/SingleRenderer.php:118
 msgid "Register by email"
 msgstr ""
 
-#: src/Frontend/SingleRenderer.php:115
+#: src/Frontend/SingleRenderer.php:118
 msgid "Tickets"
 msgstr ""
 
-#: src/Frontend/SingleRenderer.php:168
+#: src/Frontend/SingleRenderer.php:171
 msgid "This event is cancelled."
 msgstr ""
 
-#: src/Frontend/SingleRenderer.php:169
+#: src/Frontend/SingleRenderer.php:172
 msgid "This event is sold out."
 msgstr ""
 
-#: src/Frontend/SingleRenderer.php:170
+#: src/Frontend/SingleRenderer.php:173
 msgid "The programme of this event has changed."
 msgstr ""
 
-#: src/Frontend/SingleRenderer.php:171
+#: src/Frontend/SingleRenderer.php:174
 msgid "This event has been postponed."
 msgstr ""
 
@@ -1109,6 +1303,10 @@ msgstr ""
 
 #: src/Meta/Validation.php:153
 msgid "Some info links were removed: only http:// and https:// addresses are allowed (at most 8 links)."
+msgstr ""
+
+#: src/Meta/Validation.php:162
+msgid "The admission amount is not a number such as 15 or 15,50 and was removed."
 msgstr ""
 
 #: src/PostTypes/CategoryTaxonomy.php:30
@@ -1257,6 +1455,14 @@ msgstr ""
 msgid "No venues found in Trash."
 msgstr ""
 
+#. translators: 1: title of the first event of the tour, 2: number of dates, 3: date span (", 2026-10-07 – 2026-11-18" or empty)
+#: src/Tours/Tours.php:65
+#, php-format
+msgid "%1$s (%2$d date%3$s)"
+msgid_plural "%1$s (%2$d dates%3$s)"
+msgstr[0] ""
+msgstr[1] ""
+
 #: src/Transfer/ArchiveReader.php:80
 #: src/Transfer/ArchiveReader.php:195
 #: src/Transfer/ArchiveReader.php:210
@@ -1312,13 +1518,13 @@ msgid "The file %s could not be written."
 msgstr ""
 
 #. translators: %s: file name
-#: src/Transfer/Exporter.php:385
+#: src/Transfer/Exporter.php:389
 #, php-format
 msgid "The archive %s could not be created."
 msgstr ""
 
 #. translators: %s: file name
-#: src/Transfer/Exporter.php:403
+#: src/Transfer/Exporter.php:407
 #, php-format
 msgid "The archive %s could not be written."
 msgstr ""
@@ -1347,23 +1553,23 @@ msgstr ""
 msgid "Website"
 msgstr ""
 
-#: src/Transfer/Importer.php:731
+#: src/Transfer/Importer.php:732
 msgid "unreadable or too large"
 msgstr ""
 
-#: src/Transfer/Importer.php:737
+#: src/Transfer/Importer.php:738
 msgid "checksum mismatch"
 msgstr ""
 
-#: src/Transfer/Importer.php:743
+#: src/Transfer/Importer.php:744
 msgid "not a valid image"
 msgstr ""
 
-#: src/Transfer/Importer.php:775
+#: src/Transfer/Importer.php:776
 msgid "unusable file name"
 msgstr ""
 
-#: src/Transfer/Importer.php:800
+#: src/Transfer/Importer.php:801
 msgid "name collision"
 msgstr ""
 
@@ -1503,35 +1709,56 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-#: templates/event-single.php:72
+#: templates/event-single.php:74
 msgid "Time"
 msgstr ""
 
-#: templates/event-single.php:84
+#: templates/event-single.php:86
 msgid "With"
 msgstr ""
 
-#: templates/event-single.php:92
+#: templates/event-single.php:94
 msgid "Info"
 msgstr ""
 
-#: templates/event-single.php:106
-msgid "Find the venue on a map (OpenStreetMap)"
-msgstr ""
-
-#: templates/event-single.php:111
-msgid "Join in"
+#: templates/event-single.php:112
+msgid "Loading the map…"
 msgstr ""
 
 #: templates/event-single.php:113
-msgid "Add to calendar"
+msgid "The map could not be loaded."
+msgstr ""
+
+#: templates/event-single.php:114
+msgid "The map is loaded from OpenStreetMap only when you click the button. Your browser then connects to OpenStreetMap servers, which can see your IP address."
+msgstr ""
+
+#: templates/event-single.php:115
+msgid "Show map"
 msgstr ""
 
 #: templates/event-single.php:118
+#: templates/event-single.php:121
+msgid "Find the venue on a map (OpenStreetMap)"
+msgstr ""
+
+#: templates/event-single.php:126
+msgid "Join in"
+msgstr ""
+
+#: templates/event-single.php:128
+msgid "Add to calendar"
+msgstr ""
+
+#: templates/event-single.php:133
 msgid "← All events"
 msgstr ""
 
-#: templates/event-single.php:124
+#: templates/event-single.php:139
+msgid "More dates of this tour"
+msgstr ""
+
+#: templates/event-single.php:152
 msgid "More events"
 msgstr ""
 

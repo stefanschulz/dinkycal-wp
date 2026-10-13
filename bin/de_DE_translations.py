@@ -425,6 +425,62 @@ CTX = {
     ("block keyword", "highlight"): "Hervorhebung",
 }
 
+# --- M9 -----------------------------------------------------------------------------------------------------------
+T.update({
+    "Set category…": "Kategorie setzen …",
+    "Set venue…": "Ort setzen …",
+    "Remove venue…": "Ort entfernen …",
+    "Put into a tour…": "In eine Tour aufnehmen …",
+    "Remove from tour…": "Aus der Tour entfernen …",
+    "Change events": "Termine ändern",
+    "Set category": "Kategorie setzen",
+    "Set venue": "Ort setzen",
+    "Remove venue": "Ort entfernen",
+    "Put into a tour": "In eine Tour aufnehmen",
+    "Remove from tour": "Aus der Tour entfernen",
+    "Nothing to change: select events first.": "Nichts zu ändern: Wähle zuerst Termine aus.",
+    "The venue is removed from the events. Its name and address stay in each event as free text.": "Der Ort wird bei den Terminen entfernt. Name und Adresse bleiben in jedem Termin als Freitext erhalten.",
+    "Tour": "Tour",
+    "A new tour with these events": "Eine neue Tour mit diesen Terminen",
+    "The events leave their tour. The other dates of the tour stay together.": "Die Termine verlassen ihre Tour. Die übrigen Termine der Tour bleiben zusammen.",
+    "Filter by tour": "Nach Tour filtern",
+    "All tours": "Alle Touren",
+    "Admission amount (optional)": "Eintrittsbetrag (optional)",
+    "A number such as 15 or 15,50 (0 = free). Visitors read the text above; the amount is only for search engines.": "Eine Zahl wie 15 oder 15,50 (0 = frei). Besucher lesen den Text oben; der Betrag dient nur den Suchmaschinen.",
+    "Part of a tour": "Teil einer Tour",
+    "Not part of a tour": "Nicht Teil einer Tour",
+    "Start a new tour with this event": "Neue Tour mit diesem Termin beginnen",
+    "A tour groups the same programme on several dates, for example in different cities. The detail page then lists the other dates. To leave a tour, choose \"Not part of a tour\".": "Eine Tour fasst dasselbe Programm an mehreren Terminen zusammen, zum Beispiel in verschiedenen Städten. Die Detailseite listet dann die weiteren Termine. Um eine Tour zu verlassen, wähle „Nicht Teil einer Tour“.",
+    "Other dates of this tour": "Weitere Termine dieser Tour",
+    "More dates of this tour": "Weitere Termine dieser Tour",
+    "Handbook": "Handbuch",
+    "The handbook file is missing from this installation.": "Die Handbuch-Datei fehlt in dieser Installation.",
+    "Redirect old addresses": "Alte Adressen weiterleiten",
+    "Send visitors of the old website addresses (/news/Termine.html, /news/Termine2024.html, /atom/Termine.xml) to the new event list, archive and feed.": "Besucher der alten Website-Adressen (/news/Termine.html, /news/Termine2024.html, /atom/Termine.xml) zur neuen Terminliste, zum Archiv und zum Feed weiterleiten.",
+    "The event page links to OpenStreetMap, or shows a map after a click on \"Show map\" (then the browser contacts OpenStreetMap, which the visitor is told beforehand). Nothing is loaded before that.": "Die Terminseite verlinkt auf OpenStreetMap oder zeigt nach einem Klick auf „Karte anzeigen“ eine Karte (dann verbindet sich der Browser mit OpenStreetMap; die Besucher werden vorher darauf hingewiesen). Vorher wird nichts geladen.",
+    "Map after a click": "Karte nach einem Klick",
+    "Check venues": "Orte prüfen",
+    "Without events": "Ohne Termine",
+    "Possible duplicates": "Mögliche Dubletten",
+    "Merge venues…": "Orte zusammenführen …",
+    "Select at least two venues to merge.": "Wähle mindestens zwei Orte zum Zusammenführen aus.",
+    "Merge venues": "Orte zusammenführen",
+    "Choose the venue that stays. The events of the other venues move to it, and the other venues are deleted permanently.": "Wähle den Ort, der bleibt. Die Termine der anderen Orte wandern zu ihm, die anderen Orte werden endgültig gelöscht.",
+    "Venue that stays": "Ort, der bleibt",
+    "Stays": "Bleibt",
+    "Merge venues and delete the others": "Orte zusammenführen und die anderen löschen",
+    "The admission amount is not a number such as 15 or 15,50 and was removed.": "Der Eintrittsbetrag ist keine Zahl wie 15 oder 15,50 und wurde entfernt.",
+    "Loading the map…": "Karte wird geladen …",
+    "The map could not be loaded.": "Die Karte konnte nicht geladen werden.",
+    "The map is loaded from OpenStreetMap only when you click the button. Your browser then connects to OpenStreetMap servers, which can see your IP address.": "Die Karte wird erst geladen, wenn du auf den Button klickst. Dein Browser verbindet sich dann mit Servern von OpenStreetMap, die deine IP-Adresse sehen können.",
+    "Show map": "Karte anzeigen",
+})
+FMT.update({
+    "%d event will be changed.": ["%d Termin wird geändert.", "%d Termine werden geändert."],
+    "Merged into \"%1$s\". Deleted: %2$s. %3$d event was moved.": ["Mit „%1$s“ zusammengeführt. Gelöscht: %2$s. %3$d Termin wurde verschoben.", "Mit „%1$s“ zusammengeführt. Gelöscht: %2$s. %3$d Termine wurden verschoben."],
+    "%1$s (%2$d date%3$s)": ["%1$s (%2$d Termin%3$s)", "%1$s (%2$d Termine%3$s)"],
+})
+
 
 def main() -> None:
     pot = polib.pofile("dinkycal-wp/languages/dinkycal.pot")

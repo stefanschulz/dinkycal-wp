@@ -43,6 +43,8 @@ Block-Themes können außerdem die registrierten Block-Vorlagen `archive-dinkyca
 | `.nextbox` | `.dinkycal-next` |
 | Detail: `.facts-dl`, `.aside-card`, `.alert` | `.dinkycal-facts`, `.dinkycal-event-actions`, `.dinkycal-alert` |
 
+Weitere Klassen der Detailseite: `.dinkycal-tour` (Abschnitt „Weitere Termine dieser Tour“, Karten wie `.dinkycal-related`), `.dinkycal-map` (Klick-Karte: `.dinkycal-map-notice`, `.dinkycal-map-status`, `.dinkycal-map-canvas`; Button `[data-dinkycal-map-load]`).
+
 Modifier an `.dinkycal-event`: `--club`, `--cancelled`, `--soldout`, `--changed`, `--postponed`. Hinweise sind immer **sichtbarer Text** (nicht nur Farbe oder Durchstreichung); nutze beim Gestalten keine reine Deckkraft, um Kontrast ≥ 4,5 : 1 zu halten.
 
 ## 4. Hooks
@@ -59,6 +61,7 @@ Modifier an `.dinkycal-event`: `--club`, `--cancelled`, `--soldout`, `--changed`
 | `dinkycal_jsonld` | Filter | schema.org-Daten der Detailseite |
 | `dinkycal_open_graph` | Filter | Open-Graph-Metadaten ein/aus |
 | `dinkycal_ics_description` | Filter | Beschreibung im Kalender |
+| `dinkycal_currency` | Filter | Währung des Eintrittsbetrags im JSON-LD (Standard `EUR`) |
 | `dinkycal_cache_ttl` | Filter | Sekunden bis zur nächsten Änderung der Anzeige (Mitternacht) |
 | `dinkycal_date_dependent_output` | Action | meldet datumsabhängige Ausgabe (Seiten-Cache) |
 | `dinkycal_after_import` | Action | nach einem echten Import |
@@ -66,8 +69,11 @@ Modifier an `.dinkycal-event`: `--club`, `--cancelled`, `--soldout`, `--changed`
 ## 5. Blöcke und Shortcodes
 Blöcke `dinkycal/events`, `dinkycal/next-event`, `dinkycal/event`, `dinkycal/event-single`; Shortcodes `[dinkycal_events]` (`scope`, `category`, `club`, `limit`, `filter`, `search`, `pagination`, `month`, `details`, `image`, `performers`, `layout`), `[dinkycal_next_event]` und `[dinkycal_event id=…]` (`label`, `category`, `club`, `performers`, `details`, `image`, `heading`).
 
-## 6. Brotkrumen und Seitenkopf
+## 6. Feeds
+`/termine/feed.ics` (iCalendar), `/termine/feed/` und `/termine/feed/atom/` (RSS/Atom, kommende Termine nach Termindatum, Datum im Titel). Themes sollten den RSS-Link der Terminliste mit `<link rel="alternate">` anbieten, wenn sie das wünschen.
+
+## 7. Brotkrumen und Seitenkopf
 Das Plugin gibt keinen Seitenkopf aus. `dinkycal_breadcrumb_items()` liefert Startseite › Termine › Termin als Array; das Theme entscheidet, ob und wie es sie zeigt.
 
-## 7. Datenschutz und Leistung
-Keine externen Anfragen, keine Cookies, kein `localStorage`. Seiten mit „Nächster Termin“ ändern sich um Mitternacht (Website-Zeitzone): Seiten-Caches sollten sie höchstens bis dahin halten; der Hook `dinkycal_date_dependent_output` meldet die Restzeit.
+## 8. Datenschutz und Leistung
+Keine externen Anfragen beim Seitenaufruf, keine Cookies, kein `localStorage`. Die Klick-Karte (Einstellung „Karte nach einem Klick“) lädt Leaflet vom eigenen Server (`assets/vendor/leaflet`) und fragt OpenStreetMap erst nach dem Klick. Seiten mit „Nächster Termin“ ändern sich um Mitternacht (Website-Zeitzone): Seiten-Caches sollten sie höchstens bis dahin halten; der Hook `dinkycal_date_dependent_output` meldet die Restzeit.

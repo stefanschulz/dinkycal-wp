@@ -95,6 +95,17 @@ Transient je Benutzer. Der Block-Editor speichert Meta-Boxen per POST, der auf e
 - **Admin**: `Admin/ImportExportPage` (Untermenü, `manage_options`, `admin-post`-Aktionen mit Nonce) und `Admin/SettingsPage` (Settings API; `Settings::sanitize()`; setzt `FLUSH_FLAG`, `Plugin::maybe_flush_rewrite_rules()` erneuert die Regeln auf `init`).
 - **WP-CLI** (`Cli/Commands`): `wp dinkycal export|import|seed|check-venues`; `seed` importiert `samples/beispieldaten-schallwende.json`.
 
+## Phase 2 (M9)
+
+- **Touren** (`Tours/Tours`): kein eigener Datensatz, nur der Schlüssel `_dinkycal_tour` (16 Hex) an den Terminen; `options()` gruppiert per SQL (feste Meta-Schlüssel, nichts Nutzerseitiges), `EventQuery` kennt den Parameter `tour`. Metabox-Feld `tour_choice` (`''`, `new` oder Schlüssel; fehlt das Feld, bleibt die Tour unverändert), Detailseite `SingleRenderer::tour()`.
+- **Orte aufräumen**: `VenueRepository::duplicate_groups()` (Union-Find über normalisierten Namen und Adresse, Ketten ergeben eine Gruppe), `without_events()`, `merge()` (Termine umhängen, dann endgültig löschen; `before_delete_post` findet nichts mehr zu entkoppeln). Filter und Stapelaktion in `Admin/VenueList`, Bestätigungsseite `Admin/VenueMerge`.
+- **Stapelaktionen mit Wert** (`Admin/EventBulk`): Aktionen der Liste führen auf eine versteckte Bestätigungsseite (Anzahl, Wertfeld, Nonce); `EventBulk::apply()` prüft Kategorie/Ort/Tour-Schlüssel und ändert nur Termine, die der Nutzer bearbeiten darf.
+- **Feeds**: `Feeds/EventFeed` ordnet den WordPress-Feed des Archivs (`pre_get_posts`, nur Feed + Beitragstyp) nach Termindatum, Titel mit Datum, Datum/Ort vor dem Text. `Frontend/LegacyRedirects` (Einstellung, Standard aus) leitet alte Adressen nur bei 404 um.
+- **Klick-Karte**: `map_mode=click`; Platzhalter im Template `event-single.php`, `assets/js/map.js` (ES5, `defer`) lädt erst nach dem Klick Leaflet (`assets/vendor/leaflet`, BSD-2) und fragt Nominatim; Kacheln von `tile.openstreetmap.org`; Marker als `circleMarker` (keine Bilddateien). Ohne JavaScript bleibt der OSM-Link (`<noscript>`).
+- **Eintrittsbetrag** `price_amount` (Dezimalstring, `Validation::amount()`), im Austauschformat unter `ext.price_amount`, im JSON-LD als `offers` (Währung per Filter, Verfügbarkeit aus dem Hinweis).
+- **Handbuch** (`Admin/Handbook`, `Support/MiniMarkdown`): `docs/redaktion.md` (der Build kopiert `.doc/USER_GUIDE.md` hinein; im Entwicklungs-Checkout wird das Original gelesen). Der Konverter versteht nur die im Handbuch verwendeten Markdown-Elemente und maskiert alles andere.
+- **Alt-Termine**: `bin/convert-legacy-events.py` (einmalig, außerhalb des Plugins).
+
 ## Tests
 
 `tests/Integration/IntegrationTestCase` registriert Beitragstypen und Meta vor jedem Test neu und legt vor jeder Testklasse die Standardkategorien an – `WP_UnitTestCase` entfernt beides nach jedem Test bzw. jeder Klasse. E2E-Tests (`tests/e2e/editor-tasks.spec.ts`) bilden die Redakteursaufgaben im echten Block-Editor ab und räumen über WP-CLI im Docker-Stack auf (nur lokal).
