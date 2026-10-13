@@ -1,6 +1,6 @@
 <?php
 /**
- * Category screen: the list alone with an "Add New Category" button; the form on its own page (like events and venues).
+ * Category and tag screens: the list alone with an "Add New …" button; the form on its own page (like events and venues).
  *
  * @package Dinkycal\WP
  */
@@ -9,6 +9,7 @@ namespace Dinkycal\WP\Admin;
 
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
 use Dinkycal\WP\PostTypes\EventPostType;
+use Dinkycal\WP\PostTypes\TagTaxonomy;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -28,12 +29,23 @@ final class CategoryScreen {
 	}
 
 	/**
-	 * Whether the current screen is the category list/add screen.
+	 * The taxonomy of the current list/add screen (categories or tags), or an empty string.
 	 */
-	private function on_screen(): bool {
+	private function taxonomy(): string {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 
-		return null !== $screen && 'edit-tags' === $screen->base && CategoryTaxonomy::NAME === $screen->taxonomy;
+		if ( null === $screen || 'edit-tags' !== $screen->base || ! in_array( $screen->taxonomy, array( CategoryTaxonomy::NAME, TagTaxonomy::NAME ), true ) ) {
+			return '';
+		}
+
+		return $screen->taxonomy;
+	}
+
+	/**
+	 * Whether the current screen is the list/add screen of categories or tags.
+	 */
+	private function on_screen(): bool {
+		return '' !== $this->taxonomy();
 	}
 
 	/**
@@ -64,7 +76,8 @@ final class CategoryScreen {
 			return;
 		}
 
-		$taxonomy = get_taxonomy( CategoryTaxonomy::NAME );
+		$name     = $this->taxonomy();
+		$taxonomy = get_taxonomy( $name );
 
 		if ( false === $taxonomy ) {
 			return;
@@ -75,7 +88,7 @@ final class CategoryScreen {
 
 		$list_url = add_query_arg(
 			array(
-				'taxonomy'  => CategoryTaxonomy::NAME,
+				'taxonomy'  => $name,
 				'post_type' => EventPostType::NAME,
 			),
 			admin_url( 'edit-tags.php' )
@@ -89,7 +102,7 @@ final class CategoryScreen {
 				'title'   => $taxonomy->labels->add_new_item,
 				'addUrl'  => add_query_arg( 'dinkycal_add', '1', $list_url ),
 				'listUrl' => $list_url,
-				'back'    => __( '← All categories', 'dinkycal' ),
+				'back'    => TagTaxonomy::NAME === $name ? __( '← All tags', 'dinkycal' ) : __( '← All categories', 'dinkycal' ),
 			)
 		);
 	}

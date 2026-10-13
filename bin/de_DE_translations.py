@@ -487,6 +487,7 @@ FMT.update({
 
 # --- tags ---------------------------------------------------------------------------------------------------------
 T.update({
+    "← All tags": "← Alle Tags",
     "Tags": "Tags",
     "Add the club tag": "Club-Tag hinzufügen",
     "Remove the club tag": "Club-Tag entfernen",

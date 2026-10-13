@@ -7,6 +7,7 @@
 - The exchange file gets an optional section `tags` and a list `tag_ids` per event (format version stays 1, older readers ignore it, older files import as before); see `.doc/AUSTAUSCHFORMAT.md`.
 - Event list: the "Club events only" list also offers "Non-club events only"; bulk "Add/Remove the club tag"; the Tags column replaces the Club column.
 - Duplicating an event copies its tags.
+- Tags: like categories, the list shows only an "Add New Tag" button and the form opens on a page of its own.
 
 ## 0.10.0 – unreleased (M9: phase 2)
 

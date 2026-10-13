@@ -37,7 +37,11 @@ msgstr "Konzerte & Festivals"
 msgid "Club"
 msgstr "Verein"
 
-#: src/Admin/CategoryScreen.php:92
+#: src/Admin/CategoryScreen.php:105
+msgid "← All tags"
+msgstr "← Alle Tags"
+
+#: src/Admin/CategoryScreen.php:105
 msgid "← All categories"
 msgstr "← Alle Kategorien"
 
