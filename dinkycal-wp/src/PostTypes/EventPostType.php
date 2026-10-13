@@ -57,7 +57,7 @@ final class EventPostType {
 					'slug'       => $slug,
 					'with_front' => false,
 				),
-				'supports'            => array( 'title', 'editor', 'thumbnail', 'excerpt', 'revisions', 'author' ),
+				'supports'            => array( 'title', 'editor', 'thumbnail', 'excerpt', 'revisions', 'author', 'custom-fields' ),
 				'capability_type'     => array( 'dinkycal_event', 'dinkycal_events' ),
 				'map_meta_cap'        => true,
 				'taxonomies'          => array( CategoryTaxonomy::NAME ),

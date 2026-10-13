@@ -24,6 +24,23 @@
     <config name="testVersion" value="8.2-"/>
     <rule ref="PHPCompatibilityWP"/>
 
+    <rule ref="WordPress.WP.PostsPerPage">
+        <properties>
+            <property name="posts_per_page" value="500"/>
+        </properties>
+    </rule>
+
+    <rule ref="WordPress.WP.Capabilities">
+        <properties>
+            <property name="custom_capabilities" type="array">
+                <element value="edit_dinkycal_events"/>
+                <element value="edit_dinkycal_venues"/>
+                <element value="publish_dinkycal_events"/>
+                <element value="manage_dinkycal_categories"/>
+            </property>
+        </properties>
+    </rule>
+
     <rule ref="WordPress.WP.I18n">
         <properties>
             <property name="text_domain" type="array">

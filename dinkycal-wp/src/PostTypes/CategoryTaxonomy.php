@@ -40,6 +40,7 @@ final class CategoryTaxonomy {
 				'hierarchical'      => false,
 				'show_ui'           => true,
 				'show_admin_column' => true,
+				'meta_box_cb'       => false,
 				'show_in_rest'      => true,
 				'rest_base'         => 'dinkycal-categories',
 				'rewrite'           => array(

@@ -7,9 +7,17 @@
 
 namespace Dinkycal\WP;
 
+use Dinkycal\WP\Admin\DuplicateAction;
+use Dinkycal\WP\Admin\EventList;
+use Dinkycal\WP\Admin\EventMetabox;
+use Dinkycal\WP\Admin\Help;
+use Dinkycal\WP\Admin\Notices;
+use Dinkycal\WP\Admin\PublishGuard;
+use Dinkycal\WP\Meta\EventMeta;
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
 use Dinkycal\WP\PostTypes\EventPostType;
 use Dinkycal\WP\PostTypes\VenuePostType;
+use Dinkycal\WP\Query\Search;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -35,6 +43,18 @@ final class Plugin {
 		add_action( 'init', array( $this, 'load_textdomain' ), 0 );
 		add_action( 'init', array( self::class, 'register_content_types' ) );
 		add_action( 'init', array( $this, 'maybe_upgrade' ), 20 );
+
+		add_action( 'init', array( new EventMeta(), 'register' ) );
+		( new Search() )->register();
+		( new PublishGuard() )->register();
+
+		if ( is_admin() ) {
+			( new Notices() )->register();
+			( new EventMetabox() )->register();
+			( new EventList() )->register();
+			( new DuplicateAction() )->register();
+			( new Help() )->register();
+		}
 	}
 
 	/**

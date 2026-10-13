@@ -9,11 +9,12 @@ WordPress-Plugin zur Terminverwaltung für den schallwende e. V.; Konzept und Au
 | [PLAN.md](PLAN.md) | **Umsetzungsplan**: Festlegungen/Abweichungen von der Spec, Projektstruktur, Architektur, Meilensteine M0–M9, Risiken, offene Entscheidungen |
 
 | [PROJECT_STATUS.md](PROJECT_STATUS.md) | Stand der Meilensteine, Abnahmeergebnisse, nächste Schritte |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Umgesetzte Verträge und Bauentscheidungen (Datenmodell, Speichern, Suche, Block-Editor) |
 | [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md) | Einrichtung, Befehle, Konventionen |
 | [../.docker/README.md](../.docker/README.md) | Docker-Entwicklungsumgebung, Integrationstests |
 | [../CHANGELOG.md](../CHANGELOG.md) | Änderungen je Version |
 
-Weitere Dateien (`ARCHITECTURE.md`, `TESTING.md`, `USER_GUIDE.md`, `THEME_GUIDE.md`) entstehen mit den Meilensteinen, siehe PLAN §7.
+Weitere Dateien (`TESTING.md`, `USER_GUIDE.md`, `THEME_GUIDE.md`) entstehen mit den Meilensteinen, siehe PLAN §7.
 
 ## Quellen (nur lesen)
 
