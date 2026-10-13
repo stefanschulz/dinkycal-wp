@@ -275,6 +275,7 @@ final class EventList {
 			'category'        => isset( $_GET['dinkycal_cat'] ) ? sanitize_title( wp_unslash( $_GET['dinkycal_cat'] ) ) : '',
 			'venue'           => isset( $_GET['dinkycal_venue'] ) ? absint( $_GET['dinkycal_venue'] ) : 0,
 			'club'            => isset( $_GET['dinkycal_club'] ) && '1' === $_GET['dinkycal_club'],
+			'non_club'        => isset( $_GET['dinkycal_club'] ) && '0' === $_GET['dinkycal_club'],
 			'tour'            => isset( $_GET['dinkycal_tour'] ) ? Validation::tour( sanitize_text_field( wp_unslash( $_GET['dinkycal_tour'] ) ) ) : '',
 			'notice'          => isset( $_GET['dinkycal_notice'] ) ? sanitize_key( wp_unslash( $_GET['dinkycal_notice'] ) ) : '',
 			'from'            => isset( $_GET['dinkycal_from'] ) ? sanitize_text_field( wp_unslash( $_GET['dinkycal_from'] ) ) : '',
@@ -373,7 +374,7 @@ final class EventList {
 		$current_cat    = isset( $_GET['dinkycal_cat'] ) ? sanitize_title( wp_unslash( $_GET['dinkycal_cat'] ) ) : '';
 		$current_venue  = isset( $_GET['dinkycal_venue'] ) ? absint( $_GET['dinkycal_venue'] ) : 0;
 		$current_tour   = isset( $_GET['dinkycal_tour'] ) ? Validation::tour( sanitize_text_field( wp_unslash( $_GET['dinkycal_tour'] ) ) ) : '';
-		$current_club   = isset( $_GET['dinkycal_club'] ) && '1' === $_GET['dinkycal_club'];
+		$current_club   = isset( $_GET['dinkycal_club'] ) && in_array( $_GET['dinkycal_club'], array( '0', '1' ), true ) ? (string) $_GET['dinkycal_club'] : '';
 		$current_notice = isset( $_GET['dinkycal_notice'] ) ? sanitize_key( wp_unslash( $_GET['dinkycal_notice'] ) ) : '';
 		$current_from   = isset( $_GET['dinkycal_from'] ) ? sanitize_text_field( wp_unslash( $_GET['dinkycal_from'] ) ) : '';
 		$current_to     = isset( $_GET['dinkycal_to'] ) ? sanitize_text_field( wp_unslash( $_GET['dinkycal_to'] ) ) : '';
@@ -439,11 +440,12 @@ final class EventList {
 
 		echo '</select>';
 
-		printf(
-			'<label for="dinkycal-filter-club" class="dinkycal-filter-club"><input type="checkbox" name="dinkycal_club" id="dinkycal-filter-club" value="1"%1$s> %2$s</label> ',
-			checked( $current_club, true, false ),
-			esc_html__( 'Club events only', 'dinkycal' )
-		);
+		echo '<label class="screen-reader-text" for="dinkycal-filter-club">' . esc_html__( 'Filter by club events', 'dinkycal' ) . '</label>';
+		echo '<select name="dinkycal_club" id="dinkycal-filter-club">';
+		printf( '<option value="">%s</option>', esc_html__( 'All events', 'dinkycal' ) );
+		printf( '<option value="1"%1$s>%2$s</option>', selected( $current_club, '1', false ), esc_html__( 'Club events only', 'dinkycal' ) );
+		printf( '<option value="0"%1$s>%2$s</option>', selected( $current_club, '0', false ), esc_html__( 'Non-club events only', 'dinkycal' ) );
+		echo '</select>';
 
 		// One unit that never breaks apart: "From [date] to [date]".
 		printf(

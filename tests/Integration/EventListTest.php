@@ -130,6 +130,8 @@ final class EventListTest extends IntegrationTestCase
 
         $this->assertSame(['A'], $this->listTitles(['dinkycal_venue' => (string) $venue]));
         $this->assertSame(['A'], $this->listTitles(['dinkycal_club' => '1']));
+        $this->assertSame(['B'], $this->listTitles(['dinkycal_club' => '0']), 'non-club events only');
+        $this->assertSame(['A', 'B'], $this->listTitles(['dinkycal_club' => '']));
         $this->assertSame(['A'], $this->listTitles(['dinkycal_notice' => 'soldout']));
         $this->assertSame(['A'], $this->listTitles(['dinkycal_cat' => 'verein']));
         $this->assertSame(['B'], $this->listTitles(['dinkycal_from' => '2026-12-06', 'dinkycal_to' => '2026-12-31']));

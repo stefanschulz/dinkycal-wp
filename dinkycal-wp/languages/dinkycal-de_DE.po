@@ -33,7 +33,7 @@ msgstr "Stefan Schulz"
 msgid "Concerts & Festivals"
 msgstr "Konzerte & Festivals"
 
-#: src/Activator.php:56 src/Admin/EventList.php:61
+#: src/Activator.php:56 src/Admin/EventList.php:62
 #: src/Frontend/EventView.php:83
 msgid "Club"
 msgstr "Verein"
@@ -116,7 +116,7 @@ msgstr[1] "%d Termine werden geändert."
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: src/Admin/EventBulk.php:192 src/Admin/EventList.php:60
+#: src/Admin/EventBulk.php:192 src/Admin/EventList.php:61
 #: src/Admin/EventMetabox.php:291 src/Admin/ImportExportPage.php:444
 #: templates/events-filter.php:28 blocks/events/edit.js:61
 #: blocks/next-event/edit.js:62
@@ -127,7 +127,7 @@ msgstr "Kategorie"
 msgid "— none —"
 msgstr "— keine —"
 
-#: src/Admin/EventBulk.php:201 src/Admin/EventList.php:59
+#: src/Admin/EventBulk.php:201 src/Admin/EventList.php:60
 #: src/Admin/VenuePicker.php:83 templates/event-single.php:78
 msgid "Venue"
 msgstr "Ort"
@@ -155,130 +155,142 @@ msgstr ""
 "Die Termine verlassen ihre Tour. Die übrigen Termine der Tour bleiben "
 "zusammen."
 
-#: src/Admin/EventList.php:57 src/Admin/ImportExportPage.php:591
+#: src/Admin/EventList.php:58 src/Admin/ImportExportPage.php:591
 #: src/Transfer/Report.php:120
 msgid "Title"
 msgstr "Titel"
 
-#: src/Admin/EventList.php:58 templates/event-single.php:65
+#: src/Admin/EventList.php:59 templates/event-single.php:65
 msgid "Date"
 msgstr "Datum"
 
-#: src/Admin/EventList.php:62 src/Admin/VenueList.php:138
+#: src/Admin/EventList.php:63 src/Admin/VenueList.php:138
 msgid "Status"
 msgstr "Status"
 
-#: src/Admin/EventList.php:94 src/Admin/EventMetabox.php:312
+#: src/Admin/EventList.php:95 src/Admin/EventMetabox.php:312
 msgid "Club event"
 msgstr "Vereinsveranstaltung"
 
-#: src/Admin/EventList.php:113
+#: src/Admin/EventList.php:114
 msgid "No date"
 msgstr "Kein Datum"
 
-#: src/Admin/EventList.php:202 src/Frontend/Renderer.php:336
+#: src/Admin/EventList.php:203 src/Frontend/Renderer.php:336
 msgid "Upcoming"
 msgstr "Kommende"
 
-#: src/Admin/EventList.php:203 src/Frontend/Renderer.php:362
+#: src/Admin/EventList.php:204 src/Frontend/Renderer.php:362
 msgid "Archive"
 msgstr "Archiv"
 
-#: src/Admin/EventList.php:204
+#: src/Admin/EventList.php:205
 msgid "All"
 msgstr "Alle"
 
-#: src/Admin/EventList.php:205
+#: src/Admin/EventList.php:206
 msgid "Drafts"
 msgstr "Entwürfe"
 
-#: src/Admin/EventList.php:206
+#: src/Admin/EventList.php:207
 msgid "Trash"
 msgstr "Papierkorb"
 
-#: src/Admin/EventList.php:375
+#: src/Admin/EventList.php:390
 msgid "Filter by category"
 msgstr "Nach Kategorie filtern"
 
-#: src/Admin/EventList.php:376 src/Admin/ImportExportPage.php:444
+#: src/Admin/EventList.php:391 src/Admin/ImportExportPage.php:444
 #: templates/events-filter.php:30 blocks/events/edit.js:28
 #: blocks/next-event/edit.js:28
 msgid "All categories"
 msgstr "Alle Kategorien"
 
-#: src/Admin/EventList.php:397
+#: src/Admin/EventList.php:412
 msgid "Filter by venue"
 msgstr "Nach Ort filtern"
 
-#: src/Admin/EventList.php:398 src/Admin/VenueList.php:59
+#: src/Admin/EventList.php:413 src/Admin/VenueList.php:59
 msgid "All venues"
 msgstr "Alle Orte"
 
-#: src/Admin/EventList.php:409
+#: src/Admin/EventList.php:424
 msgid "Filter by tour"
 msgstr "Nach Tour filtern"
 
-#: src/Admin/EventList.php:410
+#: src/Admin/EventList.php:425
 msgid "All tours"
 msgstr "Alle Touren"
 
-#: src/Admin/EventList.php:419
+#: src/Admin/EventList.php:434
 msgid "Filter by notice"
 msgstr "Nach Hinweis filtern"
 
-#: src/Admin/EventList.php:420
+#: src/Admin/EventList.php:435
 msgid "Any notice"
 msgstr "Jeder Hinweis"
 
-#: src/Admin/EventList.php:431 blocks/events/edit.js:66
+#: src/Admin/EventList.php:443
+msgid "Filter by club events"
+msgstr "Nach Vereinsveranstaltungen filtern"
+
+#: src/Admin/EventList.php:445
+msgid "All events"
+msgstr "Alle Termine"
+
+#: src/Admin/EventList.php:446 blocks/events/edit.js:66
 #: blocks/next-event/edit.js:67
 msgid "Club events only"
 msgstr "Nur Vereinsveranstaltungen"
 
-#: src/Admin/EventList.php:436 templates/events-filter.php:38
+#: src/Admin/EventList.php:447
+msgid "Non-club events only"
+msgstr "Nur Veranstaltungen ohne Vereinsbezug"
+
+#: src/Admin/EventList.php:453 templates/events-filter.php:38
 msgid "From"
 msgstr "Von"
 
-#: src/Admin/EventList.php:438
+#: src/Admin/EventList.php:455
 msgid "to"
 msgstr "bis"
 
-#: src/Admin/EventList.php:450
+#: src/Admin/EventList.php:467
 msgid "Publish"
 msgstr "Veröffentlichen"
 
-#: src/Admin/EventList.php:451
+#: src/Admin/EventList.php:468
 msgid "Set to draft"
 msgstr "Auf Entwurf setzen"
 
-#: src/Admin/EventList.php:452
+#: src/Admin/EventList.php:469
 msgid "Mark as club event"
 msgstr "Als Vereinsveranstaltung markieren"
 
-#: src/Admin/EventList.php:453
+#: src/Admin/EventList.php:470
 msgid "Remove club event mark"
 msgstr "Vereinsmarkierung entfernen"
 
 #. translators: %d: number of events
-#: src/Admin/EventList.php:538
+#: src/Admin/EventList.php:555
 msgid "%d event changed."
 msgid_plural "%d events changed."
 msgstr[0] "%d Termin geändert."
 msgstr[1] "%d Termine geändert."
 
 #. translators: %d: number of events
-#: src/Admin/EventList.php:545
+#: src/Admin/EventList.php:562
 msgid "%d event was skipped (missing date or permission)."
 msgid_plural "%d events were skipped (missing date or permission)."
 msgstr[0] "%d Termin wurde übersprungen (Datum oder Berechtigung fehlt)."
 msgstr[1] "%d Termine wurden übersprungen (Datum oder Berechtigung fehlt)."
 
 #. translators: %s: event title
-#: src/Admin/EventList.php:569
+#: src/Admin/EventList.php:586
 msgid "Duplicate \"%s\" as a draft"
 msgstr "„%s“ als Entwurf duplizieren"
 
-#: src/Admin/EventList.php:570
+#: src/Admin/EventList.php:587
 msgid "Duplicate"
 msgstr "Duplizieren"
 

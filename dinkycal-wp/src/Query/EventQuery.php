@@ -30,7 +30,7 @@ final class EventQuery {
 	 * Build `WP_Query` arguments.
 	 *
 	 * Supported `$params`: `scope` (upcoming|past|all), `from`/`to` (YYYY-MM-DD, only narrow the scope),
-	 * `search`, `category` (slug), `venue` (ID), `club` (bool), `notice` (type), `tour` (16-character key), `include_undated` (bool, admin), `hide_cancelled` (bool),
+	 * `search`, `category` (slug), `venue` (ID), `club` (bool), `non_club` (bool), `notice` (type), `tour` (16-character key), `include_undated` (bool, admin), `hide_cancelled` (bool),
 	 * `limit`, `paged`, `post_status`.
 	 *
 	 * @param array<string, mixed> $params Query parameters.
@@ -91,6 +91,21 @@ final class EventQuery {
 			$meta_query[] = array(
 				'key'   => Fields::key( 'club_event' ),
 				'value' => '1',
+			);
+		}
+
+		if ( ! empty( $params['non_club'] ) ) {
+			$meta_query[] = array(
+				'relation' => 'OR',
+				array(
+					'key'     => Fields::key( 'club_event' ),
+					'compare' => 'NOT EXISTS',
+				),
+				array(
+					'key'     => Fields::key( 'club_event' ),
+					'value'   => '1',
+					'compare' => '!=',
+				),
 			);
 		}
 

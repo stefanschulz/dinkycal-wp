@@ -427,6 +427,9 @@ CTX = {
 
 # --- M9 -----------------------------------------------------------------------------------------------------------
 T.update({
+    "Filter by club events": "Nach Vereinsveranstaltungen filtern",
+    "All events": "Alle Termine",
+    "Non-club events only": "Nur Veranstaltungen ohne Vereinsbezug",
     "← All categories": "← Alle Kategorien",
     "Set category…": "Kategorie setzen …",
     "Set venue…": "Ort setzen …",
