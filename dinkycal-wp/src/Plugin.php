@@ -39,6 +39,7 @@ use Dinkycal\WP\Frontend\Single;
 use Dinkycal\WP\Frontend\Slugs;
 use Dinkycal\WP\Meta\EventMeta;
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
+use Dinkycal\WP\PostTypes\TagTaxonomy;
 use Dinkycal\WP\PostTypes\EventPostType;
 use Dinkycal\WP\PostTypes\VenuePostType;
 use Dinkycal\WP\Query\Search;
@@ -127,6 +128,7 @@ final class Plugin {
 	 */
 	public static function register_content_types(): void {
 		( new CategoryTaxonomy() )->register();
+		( new TagTaxonomy() )->register();
 		( new EventPostType() )->register();
 		( new VenuePostType() )->register();
 	}
@@ -152,7 +154,14 @@ final class Plugin {
 			return;
 		}
 
-		// Future migrations go here, keyed by version (the meta model rarely needs them).
+		// New capabilities (for example for tags) come with an update; granting is idempotent.
+		Capabilities::grant();
+
+		// 0.11.0: the club flag became the club tag.
+		if ( false === $installed || version_compare( (string) $installed, '0.11.0', '<' ) ) {
+			Migration::club_flag_to_tag();
+		}
+
 		update_option( self::DB_VERSION_OPTION, DINKYCAL_VERSION, false );
 	}
 }

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { loginAsAdmin } from './helpers/login';
-import { cleanupEvents, clickPublish, ensureVenue, listRow, openNewEvent, PREFIX, publish, setTitle, update } from './helpers/events';
+import { cleanupEvents, clickPublish, ensureVenue, listRow, openNewEvent, PREFIX, publish, setTitle, update, wp } from './helpers/events';
 
 // M1 acceptance: the editor tasks from the test script (specification 09), as far as M1 covers them.
 test.describe.configure({ mode: 'serial' });
@@ -101,6 +101,13 @@ test('6. an event without a date cannot be published', async ({ page }) => {
 });
 
 test('the list shows archive, upcoming and search results', async ({ page }) => {
+    // The hint can be dismissed for good; make the test independent of earlier clicks.
+    try {
+        wp('user meta delete admin dinkycal_welcome_dismissed');
+    } catch {
+        // never dismissed
+    }
+
     await page.goto('/wp-admin/edit.php?post_type=dinkycal_event');
     await expect(page.locator('.subsubsub')).toContainText('Upcoming');
     await expect(page.locator('.subsubsub')).toContainText('Archive');

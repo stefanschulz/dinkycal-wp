@@ -23,6 +23,7 @@ final class NextEventBlock {
 		'label'           => 'label',
 		'category'        => 'category',
 		'clubOnly'        => 'club',
+		'tag'             => 'tag',
 		'showPerformers'  => 'show_performers',
 		'showDetailsLink' => 'show_details_link',
 		'headingLevel'    => 'heading_level',

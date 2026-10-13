@@ -25,13 +25,14 @@ final class Cards {
 	/**
 	 * Defaults of a card.
 	 *
-	 * @return array{label: string, category: string, club: bool, show_performers: bool, show_details_link: bool, show_image: bool, heading_level: int}
+	 * @return array{label: string, category: string, club: bool, tag: string, show_performers: bool, show_details_link: bool, show_image: bool, heading_level: int}
 	 */
 	public static function defaults(): array {
 		return array(
 			'label'             => '',
 			'category'          => '',
 			'club'              => false,
+			'tag'               => '',
 			'show_performers'   => true,
 			'show_details_link' => true,
 			'show_image'        => false,
@@ -43,7 +44,7 @@ final class Cards {
 	 * Merge and validate card configuration.
 	 *
 	 * @param array<string, mixed> $atts Values (snake_case keys of {@see Cards::defaults()}).
-	 * @return array{label: string, category: string, club: bool, show_performers: bool, show_details_link: bool, show_image: bool, heading_level: int}
+	 * @return array{label: string, category: string, club: bool, tag: string, show_performers: bool, show_details_link: bool, show_image: bool, heading_level: int}
 	 */
 	public static function normalize( array $atts ): array {
 		$config   = array_merge( self::defaults(), array_intersect_key( $atts, self::defaults() ) );
@@ -53,6 +54,7 @@ final class Cards {
 			'label'             => is_scalar( $config['label'] ) ? sanitize_text_field( (string) $config['label'] ) : '',
 			'category'          => 1 === preg_match( '/^[a-z0-9_-]{1,100}$/', $category ) ? $category : '',
 			'club'              => Validation::bool( $config['club'] ),
+			'tag'               => is_scalar( $config['tag'] ) && 1 === preg_match( '/^[a-z0-9_-]{1,100}$/', strtolower( trim( (string) $config['tag'] ) ) ) ? strtolower( trim( (string) $config['tag'] ) ) : '',
 			'show_performers'   => Validation::bool( $config['show_performers'] ),
 			'show_details_link' => Validation::bool( $config['show_details_link'] ),
 			'show_image'        => Validation::bool( $config['show_image'] ),
@@ -78,6 +80,7 @@ final class Cards {
 				'scope'          => EventQuery::SCOPE_UPCOMING,
 				'category'       => $config['category'],
 				'club'           => $config['club'],
+				'tag'            => $config['tag'],
 				'limit'          => 1,
 				'hide_cancelled' => true,
 			)

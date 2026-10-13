@@ -165,11 +165,7 @@ final class Validation {
 			$values['price_amount'] = $amount;
 		}
 
-		// Flags and enums.
-		if ( array_key_exists( 'club_event', $raw ) ) {
-			$values['club_event'] = self::bool( $raw['club_event'] );
-		}
-
+		// Enums.
 		if ( array_key_exists( 'notice', $raw ) ) {
 			$notice           = self::to_string( $raw['notice'] );
 			$values['notice'] = Notice::is_valid( $notice ) ? $notice : '';
@@ -190,9 +186,9 @@ final class Validation {
 	 *
 	 * @param string $field Field name without prefix.
 	 * @param mixed  $value Raw value.
-	 * @return string|int|bool Sanitized value in its storage form (links as JSON string).
+	 * @return string|int Sanitized value in its storage form (links as JSON string).
 	 */
-	public static function sanitize_single( string $field, mixed $value ): string|int|bool {
+	public static function sanitize_single( string $field, mixed $value ): string|int {
 		switch ( $field ) {
 			case 'date_from':
 			case 'date_to':
@@ -207,8 +203,6 @@ final class Validation {
 			case 'links':
 				$dropped = false;
 				return self::encode_links( self::links( self::decode_links( $value ), $dropped ) );
-			case 'club_event':
-				return self::bool( $value );
 			case 'notice':
 				return Notice::is_valid( $value ) ? (string) $value : '';
 			case 'tour':

@@ -10,6 +10,7 @@ use Dinkycal\WP\Settings\Settings;
 use Dinkycal\WP\Transfer\Posts;
 use Dinkycal\WP\Transfer\Service;
 use Dinkycal\WP\Venues\VenueRepository;
+use Dinkycal\WP\Tags;
 
 /**
  * M7: import rules (specification 06) - the sample data, DinkyCal files, idempotency, validation.
@@ -344,7 +345,7 @@ final class ImportTest extends IntegrationTestCase
         $this->assertSame('changed', $meta['notice']);
         $this->assertSame('New hall', $meta['notice_text']);
         $this->assertSame('', $meta['performers']);
-        $this->assertFalse($meta['club_event']);
+        $this->assertFalse(Tags::is_club($this->eventByTitle('From Joomla')->ID));
     }
 
     public function testExtensionFieldsAreUsedWhenPresent(): void
@@ -372,7 +373,7 @@ final class ImportTest extends IntegrationTestCase
         $this->assertSame('mailto:info@example.org', $meta['ticket_url']);
         $this->assertSame('Register', $meta['ticket_label']);
         $this->assertSame([['label' => 'Own', 'url' => 'https://example.org/own']], $meta['links'], 'the list wins over the old single link');
-        $this->assertTrue($meta['club_event']);
+        $this->assertTrue(Tags::is_club($this->eventByTitle('Plugin export')->ID));
         $this->assertSame('postponed', $meta['notice'], 'the original type wins over the Joomla-compatible one');
     }
 
@@ -390,14 +391,14 @@ final class ImportTest extends IntegrationTestCase
             $categories
         ));
 
-        $this->assertTrue(EventMeta::get($this->eventByTitle('By category')->ID)['club_event']);
-        $this->assertFalse(EventMeta::get($this->eventByTitle('Explicit no')->ID)['club_event']);
-        $this->assertFalse(EventMeta::get($this->eventByTitle('No category')->ID)['club_event']);
+        $this->assertTrue(Tags::is_club($this->eventByTitle('By category')->ID));
+        $this->assertFalse(Tags::is_club($this->eventByTitle('Explicit no')->ID));
+        $this->assertFalse(Tags::is_club($this->eventByTitle('No category')->ID));
 
         update_option(Settings::OPTION, array_merge(Settings::defaults(), ['map_category_to_club' => '']));
         $this->import_document($this->export_document([$this->export_event(9, ['title' => 'Mapping off', 'category_id' => 2])], [], $categories));
 
-        $this->assertFalse(EventMeta::get($this->eventByTitle('Mapping off')->ID)['club_event']);
+        $this->assertFalse(Tags::is_club($this->eventByTitle('Mapping off')->ID));
     }
 
     public function testAliasDatesAndSourceAreKept(): void

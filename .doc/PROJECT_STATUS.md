@@ -1,6 +1,6 @@
 # DinkyCal WP – Projektstatus
 
-**Version**: 0.10.0 (M9, ohne Gutenberg-Seitenleiste) · **Stand**: 2026-10-13
+**Version**: 0.11.0 (Tags statt Club-Flag) · **Stand**: 2026-10-13
 
 ## Meilensteine
 
@@ -211,6 +211,12 @@ Stand der Tests: 78 Unit, 362 Integration, 67 E2E – lokal grün; phpcs und PHP
 
 - Klick-Karte: Die Adresssuche nutzt den öffentlichen Nominatim-Dienst (Nutzungsrichtlinie: wenige Anfragen, nur auf Klick). Bei hohem Verkehr Koordinatenfelder am Ort ergänzen.
 - Der Konverter setzt keine Kategorien; Vereinsveranstaltungen erkennt er am Logo vor dem Titel.
+
+## Tags statt Club-Flag (0.11.0)
+
+Entscheidung des Auftraggebers (2026-10-13): Das Schallwende-spezifische Club-Flag wird durch frei vergebbare Tags ersetzt; „Club“ ist ein Tag. Alle Tests (Integration, E2E) auf das neue Modell umgestellt, neue Tests `TagTest` und `tags.spec.ts` (Tag im echten Block-Editor setzen, Pille auf der Website). Migration und Capabilities beim Update geprüft. Das Austauschformat ist in `.doc/AUSTAUSCHFORMAT.md` für die Joomla-Seite beschrieben.
+
+Offen: gleiche Umsetzung in DinkyCal (Joomla) – bis dahin ignoriert Joomla `tags`/`tag_ids` und liest die Club-Kategorie (Kompatibilitätsmodus).
 
 ## Nächste Schritte
 

@@ -6,6 +6,7 @@ use Dinkycal\WP\Admin\DuplicateAction;
 use Dinkycal\WP\Admin\EventList;
 use Dinkycal\WP\Meta\EventMeta;
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
+use Dinkycal\WP\Tags;
 
 /**
  * Admin list: columns, views, filters, search, bulk actions, duplicate.
@@ -66,7 +67,7 @@ final class EventListTest extends IntegrationTestCase
         $columns = $this->list->columns(['cb' => '<input>', 'title' => 'Title', 'author' => 'Author', 'date' => 'Date']);
 
         $this->assertSame(
-            ['cb', 'title', 'dinkycal_date', 'dinkycal_venue', 'taxonomy-dinkycal_category', 'dinkycal_club', 'dinkycal_status'],
+            ['cb', 'title', 'dinkycal_date', 'dinkycal_venue', 'taxonomy-dinkycal_category', 'taxonomy-dinkycal_tag', 'dinkycal_status'],
             array_keys($columns)
         );
     }
@@ -191,10 +192,10 @@ final class EventListTest extends IntegrationTestCase
         $this->assertStringContainsString('dinkycal_bulk_skipped=1', $url);
 
         $this->list->handle_bulk_actions('http://example.org/', 'dinkycal_club_on', [$draft]);
-        $this->assertTrue(EventMeta::get($draft)['club_event']);
+        $this->assertTrue(Tags::is_club($draft));
 
         $this->list->handle_bulk_actions('http://example.org/', 'dinkycal_club_off', [$draft]);
-        $this->assertFalse(EventMeta::get($draft)['club_event']);
+        $this->assertFalse(Tags::is_club($draft));
 
         $this->list->handle_bulk_actions('http://example.org/', 'dinkycal_draft', [$draft]);
         $this->assertSame('draft', get_post_status($draft));
@@ -243,7 +244,7 @@ final class EventListTest extends IntegrationTestCase
         $this->assertSame('10:30', $meta['time_from']);
         $this->assertSame($venue, $meta['venue_id']);
         $this->assertSame('Lunaar', $meta['performers']);
-        $this->assertTrue($meta['club_event']);
+        $this->assertTrue(Tags::is_club($copy), 'tags are copied');
         $this->assertCount(1, $meta['links']);
         $this->assertSame('', $meta['source_id'], 'the import source id is not copied');
         $this->assertSame([(int) $term], array_map('intval', wp_get_object_terms($copy, CategoryTaxonomy::NAME, ['fields' => 'ids'])));

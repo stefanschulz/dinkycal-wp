@@ -485,6 +485,33 @@ FMT.update({
     "%1$s (%2$d date%3$s)": ["%1$s (%2$d Termin%3$s)", "%1$s (%2$d Termine%3$s)"],
 })
 
+# --- tags ---------------------------------------------------------------------------------------------------------
+T.update({
+    "Tags": "Tags",
+    "Add the club tag": "Club-Tag hinzufügen",
+    "Remove the club tag": "Club-Tag entfernen",
+    "Tags (for example \"Club\" or \"Open air\") are entered in the \"Tags\" box next to the editor.": "Tags (zum Beispiel „Club“ oder „Open Air“) trägst du im Feld „Tags“ neben dem Editor ein.",
+    "Club tag": "Club-Tag",
+    "Address (slug) of the tag that stands for club events: the filter \"Club events\", the organizer in the structured data and the club category of exported files. Default: verein.": "Adresse (Slug) des Tags, das für Vereinsveranstaltungen steht: für den Filter „Vereinsveranstaltungen“, den Veranstalter in den strukturierten Daten und die Vereinskategorie exportierter Dateien. Standard: verein.",
+    "All Tags": "Alle Tags",
+    "Edit Tag": "Tag bearbeiten",
+    "Add New Tag": "Neues Tag hinzufügen",
+    "Search Tags": "Tags suchen",
+    "No tags found.": "Keine Tags gefunden.",
+    "Separate tags with commas": "Tags mit Kommas trennen",
+    "Choose from the most used tags": "Aus den häufigsten Tags wählen",
+    "Add or remove tags": "Tags hinzufügen oder entfernen",
+    "Tag without a name skipped": "Tag ohne Namen übersprungen",
+    "Tags created": "Tags angelegt",
+    "Tags already there": "Tags bereits vorhanden",
+    "Tag (address)": "Tag (Adresse)",
+    "Only events with this tag, for example open-air.": "Nur Termine mit diesem Tag, zum Beispiel open-air.",
+})
+CTX.update({
+    ("taxonomy general name", "Tags"): "Tags",
+    ("taxonomy singular name", "Tag"): "Tag",
+})
+
 
 def main() -> None:
     pot = polib.pofile("dinkycal-wp/languages/dinkycal.pot")

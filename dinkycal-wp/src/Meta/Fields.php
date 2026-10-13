@@ -35,7 +35,6 @@ final class Fields {
 		'ticket_label',
 		'ticket_url',
 		'links',
-		'club_event',
 		'notice',
 		'notice_text',
 		'tour',

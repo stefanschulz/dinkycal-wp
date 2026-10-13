@@ -14,6 +14,8 @@ use Dinkycal\WP\Meta\EventMeta;
 use Dinkycal\WP\Meta\Notice;
 use Dinkycal\WP\Meta\Validation;
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
+use Dinkycal\WP\PostTypes\TagTaxonomy;
+use Dinkycal\WP\Tags;
 use Dinkycal\WP\PostTypes\EventPostType;
 use Dinkycal\WP\PostTypes\VenuePostType;
 use Dinkycal\WP\Settings\Settings;
@@ -91,6 +93,8 @@ final class Importer {
 			),
 			'categories_created' => 0,
 			'categories_reused'  => 0,
+			'tags_created'       => 0,
+			'tags_reused'        => 0,
 			'venues_created'     => 0,
 			'venues_reused'      => 0,
 			'venues_as_text'     => 0,
@@ -110,6 +114,7 @@ final class Importer {
 		$this->source     = 'dinkycal:' . substr( sha1( (string) ( $data['exported_at'] ?? '' ) . '|' . (string) ( $data['component_version'] ?? '' ) ), 0, 8 );
 
 		$category_ids       = $this->import_categories( $data['categories'], $dry_run, $result );
+		$tag_slugs          = $this->import_tags( isset( $data['tags'] ) && is_array( $data['tags'] ) ? $data['tags'] : array(), $dry_run, $result );
 		$venue_ids          = $this->import_venues( $data['venues'], $dry_run, $result );
 		$known              = $this->load_event_keys();
 		$club_alias         = (string) Settings::get( 'map_category_to_club' );
@@ -124,7 +129,7 @@ final class Importer {
 					throw new \RuntimeException( __( 'Not an event record.', 'dinkycal' ) );
 				}
 
-				$this->import_event( $row, $category_ids, $venue_ids, $category_by_export, $club_alias, $known, $archive, $dry_run, $result );
+				$this->import_event( $row, $category_ids, $venue_ids, $tag_slugs, $category_by_export, $club_alias, $known, $archive, $dry_run, $result );
 			} catch ( \Throwable $e ) {
 				$result['errors'][] = array(
 					'id'     => $id,
@@ -144,6 +149,68 @@ final class Importer {
 		}
 
 		return $result;
+	}
+
+	/**
+	 * Tags: same alias = same tag; returns the slug of every tag of the file by its export ID.
+	 *
+	 * @param array<int|string, mixed> $rows    Tag records (section `tags`, optional).
+	 * @param bool                     $dry_run Dry run.
+	 * @param array<string, mixed>     $result  Result (by reference).
+	 * @return array<int, string>
+	 */
+	private function import_tags( array $rows, bool $dry_run, array &$result ): array {
+		$slugs   = array();
+		$planned = array();
+
+		foreach ( $rows as $row ) {
+			if ( ! is_array( $row ) ) {
+				continue;
+			}
+
+			$export_id = $this->int( $row['id'] ?? 0 );
+			$title     = mb_substr( trim( sanitize_text_field( $this->str( $row['title'] ?? '' ) ) ), 0, 100 );
+			$alias     = '' !== trim( $this->str( $row['alias'] ?? '' ) ) ? $this->str( $row['alias'] ) : $title;
+			$slug      = mb_substr( sanitize_title( $alias ), 0, 190 );
+
+			if ( '' === $slug ) {
+				$this->warn( $result, 'tag_skipped', $export_id, $title, '' );
+
+				continue;
+			}
+
+			$slugs[ $export_id ] = $slug;
+
+			if ( isset( $planned[ $slug ] ) || null !== term_exists( $slug, TagTaxonomy::NAME ) ) {
+				if ( ! isset( $planned[ $slug ] ) ) {
+					++$result['tags_reused'];
+				}
+
+				$planned[ $slug ] = true;
+
+				continue;
+			}
+
+			$planned[ $slug ] = true;
+			++$result['tags_created'];
+
+			if ( $dry_run ) {
+				continue;
+			}
+
+			$term = wp_insert_term( '' !== $title ? $title : $slug, TagTaxonomy::NAME, array( 'slug' => $slug ) );
+
+			if ( is_wp_error( $term ) ) {
+				--$result['tags_created'];
+				$result['errors'][] = array(
+					'id'     => $export_id,
+					'title'  => $title,
+					'detail' => $term->get_error_message(),
+				);
+			}
+		}
+
+		return $slugs;
 	}
 
 	/**
@@ -365,6 +432,7 @@ final class Importer {
 	 * @param array<string, mixed>     $row                Event record.
 	 * @param array<int, int>          $category_ids       Export category ID => local ID.
 	 * @param array<int, int|string>   $venue_ids          Export venue ID => local ID or free-text name.
+	 * @param array<int, string>       $tag_slugs          Export tag ID => slug.
 	 * @param array<int, string>       $category_aliases   Export category ID => alias.
 	 * @param string                   $club_alias         Alias of the club category.
 	 * @param array<string, true>      $known              Keys of known events (by reference).
@@ -373,7 +441,7 @@ final class Importer {
 	 * @param array<string, mixed>     $result             Result (by reference).
 	 * @throws \RuntimeException If the event cannot be imported.
 	 */
-	private function import_event( array $row, array $category_ids, array $venue_ids, array $category_aliases, string $club_alias, array &$known, ArchiveReader $archive, bool $dry_run, array &$result ): void {
+	private function import_event( array $row, array $category_ids, array $venue_ids, array $tag_slugs, array $category_aliases, string $club_alias, array &$known, ArchiveReader $archive, bool $dry_run, array &$result ): void {
 		$id    = $this->int( $row['id'] ?? 0 );
 		$title = mb_substr( trim( sanitize_text_field( $this->str( $row['title'] ?? '' ) ) ), 0, 255 );
 
@@ -505,6 +573,21 @@ final class Importer {
 		// Club flag: explicit in the extension, otherwise derived from the club category.
 		$club = isset( $ext['club_event'] ) ? Validation::bool( $ext['club_event'] ) : ( '' !== $club_alias && $category_alias === $club_alias );
 
+		// Tags: the section `tags` of the file, plus the club tag from the older ways to say "club event".
+		$event_tags = array();
+
+		foreach ( isset( $row['tag_ids'] ) && is_array( $row['tag_ids'] ) ? $row['tag_ids'] : array() as $tag_id ) {
+			if ( isset( $tag_slugs[ $this->int( $tag_id ) ] ) ) {
+				$event_tags[] = $tag_slugs[ $this->int( $tag_id ) ];
+			}
+		}
+
+		if ( $club ) {
+			$event_tags[] = Tags::club_slug();
+		}
+
+		$event_tags = array_values( array_unique( $event_tags ) );
+
 		$tour = Validation::tour( $this->str( $row['tour'] ?? '' ) );
 
 		if ( '' === $tour && '' !== trim( $this->str( $row['tour'] ?? '' ) ) ) {
@@ -526,7 +609,6 @@ final class Importer {
 			'ticket_label' => $ticket_label,
 			'ticket_url'   => $ticket_url,
 			'links'        => $links,
-			'club_event'   => $club,
 			'notice'       => $notice,
 			'notice_text'  => $notice_text,
 			'tour'         => $tour,
@@ -536,7 +618,7 @@ final class Importer {
 		$image = $this->plan_image( $this->str( $row['image'] ?? '' ), $id, $title, $archive, $dry_run, $result );
 
 		if ( ! $dry_run ) {
-			$this->create_event( $row, $title, $state, $values, $category_id, $image );
+			$this->create_event( $row, $title, $state, $values, $category_id, $event_tags, $image );
 		}
 
 		$known[ $key ] = true;
@@ -551,10 +633,11 @@ final class Importer {
 	 * @param string                                            $state       Post status.
 	 * @param array<string, mixed>                              $values      Meta values.
 	 * @param int|null                                          $category_id Local category ID.
+	 * @param list<string>                                      $tags        Tag slugs.
 	 * @param array{attachment: int, tmp: string, path: string} $image Planned image.
 	 * @throws \RuntimeException On failure (the half-created event is removed).
 	 */
-	private function create_event( array $row, string $title, string $state, array $values, ?int $category_id, array $image ): void {
+	private function create_event( array $row, string $title, string $state, array $values, ?int $category_id, array $tags, array $image ): void {
 		$post = array(
 			'post_type'    => EventPostType::NAME,
 			'post_status'  => $state,
@@ -582,6 +665,14 @@ final class Importer {
 
 			if ( null !== $category_id && $category_id > 0 ) {
 				wp_set_object_terms( $post_id, array( $category_id ), CategoryTaxonomy::NAME );
+			}
+
+			if ( array() !== $tags ) {
+				if ( in_array( Tags::club_slug(), $tags, true ) ) {
+					Tags::ensure_club_tag();
+				}
+
+				wp_set_object_terms( $post_id, $tags, TagTaxonomy::NAME );
 			}
 
 			$attachment = $this->materialize_image( $image, $post_id );

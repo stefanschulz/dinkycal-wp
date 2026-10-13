@@ -11,6 +11,7 @@ use Dinkycal\WP\Meta\EventMeta;
 use Dinkycal\WP\Meta\Notice;
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
 use Dinkycal\WP\Settings\Settings;
+use Dinkycal\WP\Tags;
 use Dinkycal\WP\Time;
 use Dinkycal\WP\Venues\VenueRepository;
 
@@ -41,16 +42,17 @@ final class EventView {
 			$venue_address = $meta['address'];
 		}
 
-		$terms      = get_the_terms( $post, CategoryTaxonomy::NAME );
-		$category   = is_array( $terms ) && isset( $terms[0] ) ? $terms[0] : null;
-		$notice     = Notice::is_valid( $meta['notice'] ) ? $meta['notice'] : '';
-		$date_from  = $meta['date_from'];
-		$date_to    = '' !== $meta['date_to'] ? $meta['date_to'] : $date_from;
-		$multi_day  = '' !== $date_from && $date_to > $date_from;
-		$long       = 'l, ' . (string) get_option( 'date_format', 'F j, Y' );
-		$time_from  = $meta['time_from'];
-		$time_to    = $meta['time_to'];
-		$club_label = (string) Settings::get( 'club_event_label' );
+		$terms     = get_the_terms( $post, CategoryTaxonomy::NAME );
+		$category  = is_array( $terms ) && isset( $terms[0] ) ? $terms[0] : null;
+		$notice    = Notice::is_valid( $meta['notice'] ) ? $meta['notice'] : '';
+		$date_from = $meta['date_from'];
+		$date_to   = '' !== $meta['date_to'] ? $meta['date_to'] : $date_from;
+		$multi_day = '' !== $date_from && $date_to > $date_from;
+		$long      = 'l, ' . (string) get_option( 'date_format', 'F j, Y' );
+		$time_from = $meta['time_from'];
+		$time_to   = $meta['time_to'];
+		$tags      = Tags::of_event( $post->ID );
+		$club_tag  = array_values( array_filter( $tags, static fn ( array $tag ): bool => $tag['club'] ) );
 
 		return array(
 			'id'            => $post->ID,
@@ -79,8 +81,9 @@ final class EventView {
 			'price'         => $meta['price'],
 			'category'      => null !== $category ? $category->name : '',
 			'category_slug' => null !== $category ? $category->slug : '',
-			'club'          => $meta['club_event'],
-			'club_label'    => '' !== $club_label ? $club_label : __( 'Club', 'dinkycal' ),
+			'club'          => array() !== $club_tag,
+			'club_label'    => array() !== $club_tag ? $club_tag[0]['name'] : __( 'Club', 'dinkycal' ),
+			'tags'          => $tags,
 			'notice'        => $notice,
 			'notice_text'   => Notice::badge_text( $notice, $meta['notice_text'] ),
 			'meta'          => $meta,

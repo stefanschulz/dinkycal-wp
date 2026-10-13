@@ -45,6 +45,8 @@ Block-Themes können außerdem die registrierten Block-Vorlagen `archive-dinkyca
 
 Weitere Klassen der Detailseite: `.dinkycal-tour` (Abschnitt „Weitere Termine dieser Tour“, Karten wie `.dinkycal-related`), `.dinkycal-map` (Klick-Karte: `.dinkycal-map-notice`, `.dinkycal-map-status`, `.dinkycal-map-canvas`; Button `[data-dinkycal-map-load]`).
 
+Tags: jedes Tag ist eine Pille `.dinkycal-badge.dinkycal-badge--tag.dinkycal-badge--tag-<slug>`; das Club-Tag trägt zusätzlich `.dinkycal-badge--club`. Listen zeigen höchstens drei (Club zuerst, dann alphabetisch), die Terminseite alle (`.dinkycal-tags`). `.dinkycal-event--club` bleibt als Modifier der Zeile für Club-Termine.
+
 Modifier an `.dinkycal-event`: `--club`, `--cancelled`, `--soldout`, `--changed`, `--postponed`. Hinweise sind immer **sichtbarer Text** (nicht nur Farbe oder Durchstreichung); nutze beim Gestalten keine reine Deckkraft, um Kontrast ≥ 4,5 : 1 zu halten.
 
 ## 4. Hooks
@@ -67,7 +69,7 @@ Modifier an `.dinkycal-event`: `--club`, `--cancelled`, `--soldout`, `--changed`
 | `dinkycal_after_import` | Action | nach einem echten Import |
 
 ## 5. Blöcke und Shortcodes
-Blöcke `dinkycal/events`, `dinkycal/next-event`, `dinkycal/event`, `dinkycal/event-single`; Shortcodes `[dinkycal_events]` (`scope`, `category`, `club`, `limit`, `filter`, `search`, `pagination`, `month`, `details`, `image`, `performers`, `layout`), `[dinkycal_next_event]` und `[dinkycal_event id=…]` (`label`, `category`, `club`, `performers`, `details`, `image`, `heading`).
+Blöcke `dinkycal/events`, `dinkycal/next-event`, `dinkycal/event`, `dinkycal/event-single`; Shortcodes `[dinkycal_events]` (`scope`, `category`, `club`, `tag`, `limit`, `filter`, `search`, `pagination`, `month`, `details`, `image`, `performers`, `layout`), `[dinkycal_next_event]` und `[dinkycal_event id=…]` (`label`, `category`, `club`, `tag` (nur Liste und Nächster Termin), `performers`, `details`, `image`, `heading`).
 
 ## 6. Feeds
 `/termine/feed.ics` (iCalendar), `/termine/feed/` und `/termine/feed/atom/` (RSS/Atom, kommende Termine nach Termindatum, Datum im Titel). Themes sollten den RSS-Link der Terminliste mit `<link rel="alternate">` anbieten, wenn sie das wünschen.

@@ -125,7 +125,7 @@ final class EventMetabox {
 		$this->render_who( $meta );
 		$this->render_tickets( $meta );
 		$this->render_links( $meta );
-		$this->render_classification( $post, $meta );
+		$this->render_classification( $post );
 		$this->render_notice( $meta );
 		$this->render_tour( $post, $meta );
 
@@ -273,10 +273,9 @@ final class EventMetabox {
 	/**
 	 * Section "Classification".
 	 *
-	 * @param \WP_Post             $post Event.
-	 * @param array<string, mixed> $meta Event meta.
+	 * @param \WP_Post $post Event.
 	 */
-	private function render_classification( \WP_Post $post, array $meta ): void {
+	private function render_classification( \WP_Post $post ): void {
 		$terms    = get_terms(
 			array(
 				'taxonomy'   => CategoryTaxonomy::NAME,
@@ -305,13 +304,7 @@ final class EventMetabox {
 
 		echo '</select></p>';
 
-		printf(
-			'<p class="dinkycal-field"><label><input type="checkbox" name="%1$s[club_event]" value="1"%2$s aria-describedby="dinkycal-help-club"> %3$s</label></p>',
-			esc_attr( self::FORM_KEY ),
-			checked( (bool) $meta['club_event'], true, false ),
-			esc_html__( 'Club event', 'dinkycal' )
-		);
-		$this->help( 'club', __( 'Club events are marked with a club label.', 'dinkycal' ) );
+		$this->help( 'tags', __( 'Tags (for example "Club" or "Open air") are entered in the "Tags" box next to the editor.', 'dinkycal' ) );
 		$this->section_end();
 	}
 
@@ -441,8 +434,6 @@ final class EventMetabox {
 		foreach ( array( 'date_from', 'date_to', 'time_from', 'time_to', 'venue_id', 'location', 'address', 'performers', 'price', 'price_amount', 'ticket_label', 'ticket_url', 'links', 'notice', 'notice_text' ) as $field ) {
 			$raw[ $field ] = $form[ $field ] ?? ( 'links' === $field ? array() : '' );
 		}
-
-		$raw['club_event'] = isset( $form['club_event'] );
 
 		if ( isset( $form['tour_choice'] ) && is_string( $form['tour_choice'] ) ) {
 			$choice      = $form['tour_choice'];

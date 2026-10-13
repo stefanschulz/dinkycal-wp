@@ -31,8 +31,10 @@ Unter **Eintritt und Tickets** steht neben dem Text „Eintritt“ (den Besucher
 ### Ticket- oder Anmelde-Link ergänzen
 Unter **Eintritt und Tickets**: bei **Beschriftung des Hauptbuttons** z. B. „Tickets“ oder „Anmeldung“, bei **Link des Hauptbuttons** die Adresse (`https://…`) oder eine E-Mail-Adresse als `mailto:name@example.org`. Auf der Termin-Seite erscheint ein auffälliger Button.
 
-### Vereinsveranstaltung markieren
-Unter **Einordnung** das Häkchen **Vereinsveranstaltung** setzen. In Liste und Detailseite erscheint die Pille „Verein“; der Filter „Vereinsveranstaltungen“ findet den Termin.
+### Tags vergeben (zum Beispiel „Club“)
+Neben der Kategorie (genau eine: Konzert, Party, Messe …) kann ein Termin beliebig viele **Tags** tragen: zusätzliche Eigenschaften wie „Club“, „Open Air“ oder „Familie“. Im Editor trägst du sie im Feld **Tags** in der rechten Seitenleiste ein (Tippen, Vorschlag wählen oder Neues mit Enter anlegen). Auf der Website erscheinen die Tags als Pillen (in Listen höchstens drei, auf der Terminseite alle; „Club“ steht vorn). Tags verwaltest du unter **Termine → Tags**.
+
+Das Tag, das für **Vereinsveranstaltungen** steht, legt die Einstellung **Club-Tag** fest (Standard: „Club“ mit der Adresse `verein`). Es steuert den Filter „Vereinsveranstaltungen“ in der Terminliste der Website, den Veranstalter in den Daten für Suchmaschinen und die Zuordnung beim Export/Import. Die Aufgabe „Markiere das Grillfest als Vereinsveranstaltung“ heißt jetzt: dem Termin das Tag „Club“ geben.
 
 ## 2. Orte
 Orte werden einmal angelegt (**Termine → Orte**) und bei vielen Terminen wiederverwendet. Im Termin tippst du ein paar Buchstaben in **Ort** und wählst den Treffer. Wird ein Ort nicht gefunden, kannst du ihn direkt im Termin neu anlegen („Als Ort verwenden“). Ein Ort, der noch gebraucht wird, wird beim Löschen nicht stillschweigend entfernt: Du entscheidest, ob Name und Adresse als Freitext in den Terminen bleiben.
@@ -44,7 +46,7 @@ In der Ortsliste zeigt die Spalte **Termine**, wie oft ein Ort verwendet wird. D
 
 ### Mehrere Termine auf einmal ändern
 In der Terminliste Termine ankreuzen und unter **Mehrfachaktionen** wählen:
-- **Veröffentlichen**, **Auf Entwurf setzen**, **Als Vereinsveranstaltung markieren** / **Markierung entfernen** wirken sofort.
+- **Veröffentlichen**, **Auf Entwurf setzen**, **Club-Tag hinzufügen** / **Club-Tag entfernen** wirken sofort.
 - **Kategorie setzen …**, **Ort setzen …**, **Ort entfernen …**, **In eine Tour aufnehmen …**, **Aus der Tour entfernen …** führen zuerst auf eine Bestätigungsseite. Dort steht, **wie viele Termine** geändert werden; erst „Termine ändern“ führt die Änderung aus. Beim Entfernen eines Ortes bleiben Name und Adresse als Freitext im Termin.
 
 ### Touren
@@ -55,13 +57,14 @@ Eine **Tour** ist dasselbe Programm an mehreren Terminen, etwa in verschiedenen 
 - **Block „Termine“** in jede Seite einfügen (Optionen in der Seitenleiste: Anzahl, Kategorie, Liste oder Karten …).
 - **Block „Nächster Termin“** (z. B. Startseite): zeigt den nächsten nicht abgesagten Termin; gibt es keinen, bleibt die Stelle leer.
 - **Block „Einzelner Termin“**: ein ausgesuchter Termin als Karte.
+- **Nach Tag filtern:** Block-Einstellung „Tag (Adresse)“ oder Shortcode `[dinkycal_events tag="open-air"]` (auch bei „Nächster Termin“); `club="1"` ist die Kurzform für das Club-Tag.
 - **Shortcodes** für Seiten ohne Block-Editor: `[dinkycal_events limit="6" category="konzerte"]`, `[dinkycal_next_event label="Nächstes Konzert"]`, `[dinkycal_event id="12"]`.
 - **Kalender-Abo:** `/termine/feed.ics` – diese Adresse kann in Outlook, Apple Kalender oder Google Kalender abonniert werden.
 - **Nachrichten-Feed (RSS/Atom):** `/termine/feed/` bzw. `/termine/feed/atom/` – kommende Termine, früheste zuerst, mit dem Datum im Titel („17.10. – Awakenings All-Dayer“).
 - **Karte:** Standard ist ein Link zu OpenStreetMap. Unter *Einstellungen → Karte* kann stattdessen „Karte nach einem Klick“ gewählt werden: Auf der Terminseite steht ein Hinweis zum Datenschutz und ein Button „Karte anzeigen“; erst nach dem Klick lädt der Browser die Karte (Kartenbibliothek vom eigenen Server, Adresssuche und Kacheln von OpenStreetMap). Hat ein Termin keinen Ort, gibt es keine Karte.
 
 ## 4. Einstellungen
-**Termine → Einstellungen** (nur Administratoren): Termine pro Seite, Gruppierung nach Monat, Suchfeld, Adresse der Liste und des Feeds (nach dem Speichern sofort gültig; gibt es schon eine Seite mit dieser Adresse, erscheint eine Warnung), Kartenlink, Beschriftung „Verein“, **Alte Adressen weiterleiten** (leitet `/news/Termine.html`, `/news/Termine2024.html` und `/atom/Termine.xml` der alten Website auf die neuen Seiten um), Erscheinungsbild („Schallwende“ gibt der Terminliste das Aussehen der Vereinswebsite) und das Löschen der Daten beim Deinstallieren.
+**Termine → Einstellungen** (nur Administratoren): Termine pro Seite, Gruppierung nach Monat, Suchfeld, Adresse der Liste und des Feeds (nach dem Speichern sofort gültig; gibt es schon eine Seite mit dieser Adresse, erscheint eine Warnung), Kartenlink, **Club-Tag**, **Alte Adressen weiterleiten** (leitet `/news/Termine.html`, `/news/Termine2024.html` und `/atom/Termine.xml` der alten Website auf die neuen Seiten um), Erscheinungsbild („Schallwende“ gibt der Terminliste das Aussehen der Vereinswebsite) und das Löschen der Daten beim Deinstallieren.
 
 ## 5. Sichern und Umziehen: Import / Export
 **Termine → Import / Export** (nur Administratoren).

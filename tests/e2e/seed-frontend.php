@@ -42,7 +42,7 @@ foreach ( $dinkycal_events as $dinkycal_event ) {
 	}
 
 	if ( $dinkycal_club ) {
-		update_post_meta( $dinkycal_id, '_dinkycal_club_event', '1' );
+		\Dinkycal\WP\Tags::set_club( $dinkycal_id, true );
 	}
 
 	wp_set_object_terms( $dinkycal_id, array( $dinkycal_category ), 'dinkycal_category' );

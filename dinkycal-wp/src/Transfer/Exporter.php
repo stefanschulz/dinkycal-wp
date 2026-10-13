@@ -11,6 +11,8 @@ namespace Dinkycal\WP\Transfer;
 
 use Dinkycal\WP\Meta\EventMeta;
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
+use Dinkycal\WP\PostTypes\TagTaxonomy;
+use Dinkycal\WP\Tags;
 use Dinkycal\WP\PostTypes\EventPostType;
 use Dinkycal\WP\PostTypes\VenuePostType;
 use Dinkycal\WP\Settings\Settings;
@@ -190,6 +192,25 @@ final class Exporter {
 			}
 		}
 
+		$tags      = array();
+		$tag_terms = get_terms(
+			array(
+				'taxonomy'   => TagTaxonomy::NAME,
+				'hide_empty' => false,
+				'orderby'    => 'term_id',
+				'order'      => 'ASC',
+			)
+		);
+
+		foreach ( is_array( $tag_terms ) ? $tag_terms : array() as $term ) {
+			$tags[] = array(
+				'id'          => (int) $term->term_id,
+				'title'       => self::plain( $term->name ),
+				'alias'       => $term->slug,
+				'description' => $term->description,
+			);
+		}
+
 		$venues = array();
 
 		foreach ( Posts::all( VenuePostType::NAME ) as $index => $venue ) {
@@ -218,6 +239,7 @@ final class Exporter {
 			'component_version' => DINKYCAL_VERSION,
 			'exported_at'       => gmdate( 'Y-m-d\TH:i:s\Z' ),
 			'categories'        => $categories,
+			'tags'              => $tags,
 			'venues'            => $venues,
 			'events'            => $events,
 		);
@@ -231,12 +253,14 @@ final class Exporter {
 	 * @return array<string, mixed>
 	 */
 	private function event_row( \WP_Post $event, ?int $club_id ): array {
-		$meta  = EventMeta::get( $event->ID );
-		$terms = wp_get_object_terms( $event->ID, CategoryTaxonomy::NAME, array( 'fields' => 'ids' ) );
-		$cat   = is_array( $terms ) && isset( $terms[0] ) ? (int) $terms[0] : null;
+		$meta    = EventMeta::get( $event->ID );
+		$club    = Tags::is_club( $event->ID );
+		$terms   = wp_get_object_terms( $event->ID, CategoryTaxonomy::NAME, array( 'fields' => 'ids' ) );
+		$tag_ids = wp_get_object_terms( $event->ID, TagTaxonomy::NAME, array( 'fields' => 'ids' ) );
+		$cat     = is_array( $terms ) && isset( $terms[0] ) ? (int) $terms[0] : null;
 
 		// Joomla has no "club" flag: club events live in the club category there.
-		if ( $this->compat && $meta['club_event'] && null === $cat && null !== $club_id ) {
+		if ( $this->compat && $club && null === $cat && null !== $club_id ) {
 			$cat = $club_id;
 		}
 
@@ -264,7 +288,7 @@ final class Exporter {
 			'price'      => $meta['price'],
 			'ticket'     => $ticket,
 			'links'      => $links,
-			'club_event' => $meta['club_event'],
+			'club_event' => $club,
 		);
 
 		if ( '' !== $ext_notice ) {
@@ -296,6 +320,7 @@ final class Exporter {
 			'notice'      => $notice,
 			'notice_text' => $notice_text,
 			'tour'        => $meta['tour'],
+			'tag_ids'     => is_array( $tag_ids ) ? array_map( 'intval', $tag_ids ) : array(),
 			'published'   => self::state( $event->post_status ),
 			'ordering'    => 0,
 			'created'     => self::stamp( $event->post_date_gmt ),

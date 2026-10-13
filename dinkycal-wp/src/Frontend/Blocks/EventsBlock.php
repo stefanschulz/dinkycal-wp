@@ -23,6 +23,7 @@ final class EventsBlock {
 		'scope'           => 'scope',
 		'category'        => 'category',
 		'clubOnly'        => 'club',
+		'tag'             => 'tag',
 		'limit'           => 'limit',
 		'showFilter'      => 'show_filter',
 		'showSearch'      => 'show_search',

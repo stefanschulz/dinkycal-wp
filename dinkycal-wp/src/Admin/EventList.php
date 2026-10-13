@@ -13,8 +13,10 @@ use Dinkycal\WP\Meta\Notice;
 use Dinkycal\WP\Meta\Validation;
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
 use Dinkycal\WP\PostTypes\EventPostType;
+use Dinkycal\WP\PostTypes\TagTaxonomy;
 use Dinkycal\WP\PostTypes\VenuePostType;
 use Dinkycal\WP\Query\EventQuery;
+use Dinkycal\WP\Tags;
 use Dinkycal\WP\Tours\Tours;
 
 defined( 'ABSPATH' ) || exit;
@@ -47,7 +49,7 @@ final class EventList {
 	}
 
 	/**
-	 * Columns: Title, Date, Venue, Category, Club, Status.
+	 * Columns: Title, Date, Venue, Category, Tags, Status.
 	 *
 	 * @param array<string, string> $columns Default columns.
 	 * @return array<string, string>
@@ -59,7 +61,7 @@ final class EventList {
 			'dinkycal_date'                      => __( 'Date', 'dinkycal' ),
 			'dinkycal_venue'                     => __( 'Venue', 'dinkycal' ),
 			'taxonomy-' . CategoryTaxonomy::NAME => __( 'Category', 'dinkycal' ),
-			'dinkycal_club'                      => __( 'Club', 'dinkycal' ),
+			'taxonomy-' . TagTaxonomy::NAME      => __( 'Tags', 'dinkycal' ),
 			'dinkycal_status'                    => __( 'Status', 'dinkycal' ),
 		);
 	}
@@ -89,11 +91,6 @@ final class EventList {
 				break;
 			case 'dinkycal_venue':
 				$this->render_venue( EventMeta::get( $post_id ) );
-				break;
-			case 'dinkycal_club':
-				if ( EventMeta::get( $post_id )['club_event'] ) {
-					echo '<span aria-hidden="true">✓</span><span class="screen-reader-text">' . esc_html__( 'Club event', 'dinkycal' ) . '</span>';
-				}
 				break;
 			case 'dinkycal_status':
 				$status = get_post_status_object( (string) get_post_status( $post_id ) );
@@ -466,8 +463,8 @@ final class EventList {
 	public function bulk_actions( array $actions ): array {
 		$actions['dinkycal_publish']  = __( 'Publish', 'dinkycal' );
 		$actions['dinkycal_draft']    = __( 'Set to draft', 'dinkycal' );
-		$actions['dinkycal_club_on']  = __( 'Mark as club event', 'dinkycal' );
-		$actions['dinkycal_club_off'] = __( 'Remove club event mark', 'dinkycal' );
+		$actions['dinkycal_club_on']  = __( 'Add the club tag', 'dinkycal' );
+		$actions['dinkycal_club_off'] = __( 'Remove the club tag', 'dinkycal' );
 
 		return $actions;
 	}
@@ -517,10 +514,10 @@ final class EventList {
 					);
 					break;
 				case 'dinkycal_club_on':
-					update_post_meta( $post_id, Fields::key( 'club_event' ), '1' );
+					Tags::set_club( $post_id, true );
 					break;
 				case 'dinkycal_club_off':
-					delete_post_meta( $post_id, Fields::key( 'club_event' ) );
+					Tags::set_club( $post_id, false );
 					break;
 			}
 

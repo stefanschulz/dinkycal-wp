@@ -51,7 +51,7 @@ final class ExportTest extends IntegrationTestCase
         $this->assertSame(1, $data['format_version']);
         $this->assertSame(DINKYCAL_VERSION, $data['component_version']);
         $this->assertMatchesRegularExpression('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/', $data['exported_at']);
-        $this->assertSame(['format', 'format_version', 'component_version', 'exported_at', 'categories', 'venues', 'events'], array_keys($data));
+        $this->assertSame(['format', 'format_version', 'component_version', 'exported_at', 'categories', 'tags', 'venues', 'events'], array_keys($data));
     }
 
     public function testEveryEventKeyOfTheDinkyCalFormatIsWritten(): void

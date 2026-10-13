@@ -12,6 +12,7 @@
     var useBlockProps = blockEditor.useBlockProps;
     var PanelBody = components.PanelBody;
     var SelectControl = components.SelectControl;
+    var TextControl = components.TextControl;
     var ToggleControl = components.ToggleControl;
     var RangeControl = components.RangeControl;
 
@@ -64,6 +65,12 @@
                         onChange: function (value) { setAttributes({ category: value }); }
                     }),
                     toggle('clubOnly', __('Club events only', 'dinkycal')),
+                    el(TextControl, {
+                        label: __('Tag (address)', 'dinkycal'),
+                        help: __('Only events with this tag, for example open-air.', 'dinkycal'),
+                        value: attributes.tag,
+                        onChange: function (value) { setAttributes({ tag: value }); }
+                    }),
                     el(RangeControl, {
                         label: __('Number of events', 'dinkycal'),
                         value: attributes.limit,

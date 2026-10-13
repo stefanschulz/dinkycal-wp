@@ -179,7 +179,7 @@ final class TransferAdminTest extends IntegrationTestCase
             'archive_slug'      => 'Events & More!',
             'feed_slug'         => '../Evil Feed.ICS',
             'map_mode'          => 'satellite',
-            'club_event_label'  => '<b>Verein</b> ' . str_repeat('x', 100),
+            'club_tag'          => 'Club Tag!',
             'map_category_to_club' => 'Club Events',
             'unknown'           => 'dropped',
         ]);
@@ -189,8 +189,7 @@ final class TransferAdminTest extends IntegrationTestCase
         $this->assertSame('events-more', $clean['archive_slug']);
         $this->assertSame('feed.ics', $clean['feed_slug'], 'a name starting with a dot is refused');
         $this->assertSame('link', $clean['map_mode']);
-        $this->assertSame(30, mb_strlen($clean['club_event_label']));
-        $this->assertStringNotContainsString('<b>', $clean['club_event_label']);
+        $this->assertSame('club-tag', $clean['club_tag']);
         $this->assertSame('club-events', $clean['map_category_to_club']);
         $this->assertArrayNotHasKey('unknown', $clean);
         $this->assertFalse($clean['group_by_month'], 'a missing checkbox means off');
@@ -203,7 +202,7 @@ final class TransferAdminTest extends IntegrationTestCase
         $clean = Settings::sanitize([
             'default_scope' => 'past', 'per_page' => '12', 'group_by_month' => '1', 'show_search' => '1',
             'show_cancelled_in_lists' => '1', 'uninstall_delete_data' => '1', 'archive_slug' => 'konzerte',
-            'feed_slug' => 'kalender.ics', 'map_mode' => 'off', 'club_event_label' => 'Verein', 'map_category_to_club' => '',
+            'feed_slug' => 'kalender.ics', 'map_mode' => 'off', 'club_tag' => 'verein', 'map_category_to_club' => '',
         ]);
 
         $this->assertSame('past', $clean['default_scope']);

@@ -29,6 +29,7 @@ final class Report {
 			'link_dropped'      => __( 'Link removed (only http:// and https:// addresses are allowed)', 'dinkycal' ),
 			'notice_dropped'    => __( 'Unknown notice removed', 'dinkycal' ),
 			'time_dropped'      => __( 'Invalid or unusable time removed', 'dinkycal' ),
+			'tag_skipped'       => __( 'Tag without a name skipped', 'dinkycal' ),
 			'tour_dropped'      => __( 'Tour key removed (it is not a 16-character hexadecimal key)', 'dinkycal' ),
 			'image_dropped'     => __( 'Image not imported', 'dinkycal' ),
 			'image_renamed'     => __( 'A different image was already there: the new one got a name with a checksum', 'dinkycal' ),
@@ -46,6 +47,8 @@ final class Report {
 		$rows = array(
 			__( 'Categories created', 'dinkycal' )       => 'categories_created',
 			__( 'Categories already there', 'dinkycal' ) => 'categories_reused',
+			__( 'Tags created', 'dinkycal' )             => 'tags_created',
+			__( 'Tags already there', 'dinkycal' )       => 'tags_reused',
 			__( 'Venues created', 'dinkycal' )           => 'venues_created',
 			__( 'Venues already there', 'dinkycal' )     => 'venues_reused',
 			__( 'Venues turned into free text (placeholder or no address)', 'dinkycal' ) => 'venues_as_text',

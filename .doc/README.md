@@ -13,6 +13,7 @@ WordPress-Plugin zur Terminverwaltung für den schallwende e. V.; Konzept und Au
 | [../.docker/README.md](../.docker/README.md) | Docker-Entwicklungsumgebung, Integrationstests |
 | [../CHANGELOG.md](../CHANGELOG.md) | Änderungen je Version |
 | [USER_GUIDE.md](USER_GUIDE.md) | Handbuch für die Redaktion (inkl. Testdrehbuch) |
+| [AUSTAUSCHFORMAT.md](AUSTAUSCHFORMAT.md) | Format `dinkycal-export` für beide Implementierungen (WordPress, Joomla), Regeln der Weiterentwicklung |
 | [THEME_GUIDE.md](THEME_GUIDE.md) | Markup-Vertrag, Overrides, Hooks, Skin für Theme-Autoren |
 
 Weitere Dateien (`TESTING.md`) entstehen bei Bedarf, siehe PLAN §7.

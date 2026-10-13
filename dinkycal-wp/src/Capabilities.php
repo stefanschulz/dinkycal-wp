@@ -49,6 +49,10 @@ final class Capabilities {
 				'edit_dinkycal_categories',
 				'delete_dinkycal_categories',
 				'assign_dinkycal_categories',
+				'manage_dinkycal_tags',
+				'edit_dinkycal_tags',
+				'delete_dinkycal_tags',
+				'assign_dinkycal_tags',
 			)
 		);
 	}

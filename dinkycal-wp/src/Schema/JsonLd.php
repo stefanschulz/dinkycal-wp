@@ -8,6 +8,7 @@
 namespace Dinkycal\WP\Schema;
 
 use Dinkycal\WP\Feeds\IcalWriter;
+use Dinkycal\WP\Tags;
 use Dinkycal\WP\Meta\EventMeta;
 use Dinkycal\WP\PostTypes\EventPostType;
 use Dinkycal\WP\Venues\VenueRepository;
@@ -106,7 +107,7 @@ final class JsonLd {
 
 		$data['description'] = self::description( $post );
 
-		if ( $meta['club_event'] ) {
+		if ( Tags::is_club( $post->ID ) ) {
 			$data['organizer'] = array(
 				'@type' => 'Organization',
 				'name'  => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),

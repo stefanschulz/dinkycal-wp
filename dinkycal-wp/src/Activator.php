@@ -8,6 +8,7 @@
 namespace Dinkycal\WP;
 
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
+use Dinkycal\WP\PostTypes\TagTaxonomy;
 use Dinkycal\WP\PostTypes\EventPostType;
 use Dinkycal\WP\PostTypes\VenuePostType;
 use Dinkycal\WP\Settings\Settings;
@@ -27,6 +28,7 @@ final class Activator {
 		Rewrite::add_rules();
 		Capabilities::grant();
 		self::seed_terms();
+		Tags::ensure_club_tag();
 
 		add_option( Settings::OPTION, Settings::defaults(), '', false );
 		update_option( Plugin::DB_VERSION_OPTION, DINKYCAL_VERSION, false );
@@ -43,6 +45,7 @@ final class Activator {
 		unregister_post_type( EventPostType::NAME );
 		unregister_post_type( VenuePostType::NAME );
 		unregister_taxonomy( CategoryTaxonomy::NAME );
+		unregister_taxonomy( TagTaxonomy::NAME );
 
 		flush_rewrite_rules();
 	}

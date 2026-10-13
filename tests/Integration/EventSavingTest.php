@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Dinkycal\WP\Admin\EventMetabox;
 use Dinkycal\WP\Meta\EventMeta;
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
+use Dinkycal\WP\Tags;
 
 /**
  * Metabox saving, publish protection and the publish-date rule (M1 acceptance).
@@ -87,12 +88,12 @@ final class EventSavingTest extends IntegrationTestCase
         $this->assertSame($venue, $meta['venue_id']);
         $this->assertSame('mailto:info@example.org', $meta['ticket_url']);
         $this->assertSame([['label' => 'Venue', 'url' => 'https://example.org']], $meta['links']);
-        $this->assertTrue($meta['club_event']);
+        $this->assertFalse(Tags::is_club($post_id), 'the club tag is not a form field: the tag box handles it');
         $this->assertSame('postponed', $meta['notice']);
         $this->assertSame([(int) $category], array_map('intval', wp_get_object_terms($post_id, CategoryTaxonomy::NAME, ['fields' => 'ids'])));
     }
 
-    public function testClearingAFieldRemovesItAndUncheckedClubEventIsRemoved(): void
+    public function testClearingAFieldRemovesIt(): void
     {
         $post_id = $this->create_event(['performers' => 'Someone', 'club_event' => true]);
 
@@ -100,7 +101,6 @@ final class EventSavingTest extends IntegrationTestCase
 
         $this->assertSame('', get_post_meta($post_id, '_dinkycal_performers', true));
         $this->assertSame([], get_post_meta($post_id, '_dinkycal_performers'), 'empty optional fields are not stored');
-        $this->assertFalse(EventMeta::get($post_id)['club_event']);
     }
 
     public function testSubmissionWithoutNonceIsIgnored(): void

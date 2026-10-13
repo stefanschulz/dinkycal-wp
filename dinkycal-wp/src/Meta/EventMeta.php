@@ -39,7 +39,7 @@ final class EventMeta {
 	 * Read all fields of an event with typed defaults.
 	 *
 	 * @param int $post_id Event ID.
-	 * @return array{date_from: string, date_to: string, time_from: string, time_to: string, venue_id: int, location: string, address: string, performers: string, price: string, price_amount: string, ticket_label: string, ticket_url: string, links: list<array{label: string, url: string}>, club_event: bool, notice: string, notice_text: string, tour: string, source_id: string}
+	 * @return array{date_from: string, date_to: string, time_from: string, time_to: string, venue_id: int, location: string, address: string, performers: string, price: string, price_amount: string, ticket_label: string, ticket_url: string, links: list<array{label: string, url: string}>, notice: string, notice_text: string, tour: string, source_id: string}
 	 */
 	public static function get( int $post_id ): array {
 		$all = get_post_meta( $post_id );
@@ -67,7 +67,6 @@ final class EventMeta {
 			'ticket_label' => $raw( 'ticket_label' ),
 			'ticket_url'   => $raw( 'ticket_url' ),
 			'links'        => Validation::links( Validation::decode_links( $raw( 'links' ) ), $dropped ),
-			'club_event'   => '1' === $raw( 'club_event' ),
 			'notice'       => $raw( 'notice' ),
 			'notice_text'  => $raw( 'notice_text' ),
 			'tour'         => $raw( 'tour' ),
@@ -91,8 +90,6 @@ final class EventMeta {
 
 			if ( 'links' === $field ) {
 				$value = is_array( $value ) ? Validation::encode_links( $value ) : $value;
-			} elseif ( 'club_event' === $field ) {
-				$value = $value ? '1' : '';
 			}
 
 			$empty = '' === $value || 0 === $value || false === $value || null === $value;
@@ -114,7 +111,6 @@ final class EventMeta {
 	private function type_of( string $field ): string {
 		return match ( $field ) {
 			'venue_id'   => 'integer',
-			'club_event' => 'boolean',
 			default      => 'string',
 		};
 	}

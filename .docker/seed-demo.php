@@ -120,10 +120,6 @@ foreach ( $dinkycal_events as $dinkycal_event ) {
 		$dinkycal_meta['notice'] = $dinkycal_notice;
 	}
 
-	if ( $dinkycal_club ) {
-		$dinkycal_meta['club_event'] = '1';
-	}
-
 	if ( $dinkycal_with_venue ) {
 		$dinkycal_meta['venue_id'] = (string) $dinkycal_venue;
 	} else {
@@ -143,6 +139,19 @@ foreach ( $dinkycal_events as $dinkycal_event ) {
 	}
 
 	wp_set_object_terms( $dinkycal_id, array( $dinkycal_category ), 'dinkycal_category' );
+
+	if ( $dinkycal_club ) {
+		\Dinkycal\WP\Tags::set_club( $dinkycal_id, true );
+	}
+
+	// A few extra tags to show several pills and the tag filter.
+	if ( str_contains( $dinkycal_title, 'Festival' ) ) {
+		wp_set_object_terms( $dinkycal_id, array( 'Open air', 'Familie' ), 'dinkycal_tag', true );
+	}
+
+	if ( str_contains( $dinkycal_title, 'Heute Abend' ) ) {
+		wp_set_object_terms( $dinkycal_id, array( 'Open air' ), 'dinkycal_tag', true );
+	}
 
 	if ( $dinkycal_with_image && $dinkycal_image > 0 ) {
 		set_post_thumbnail( $dinkycal_id, $dinkycal_image );
@@ -179,6 +188,7 @@ $dinkycal_pages = array(
 		. $dinkycal_heading( 'Mit „Info →“-Link, Bild und Monatsüberschriften', 3 ) . $dinkycal_block( 'events', array( 'limit' => 8, 'showDetailsLink' => true, 'showImage' => true, 'groupByMonth' => true ) )
 		. $dinkycal_heading( 'Ohne Mitwirkende', 3 ) . $dinkycal_block( 'events', array( 'limit' => 3, 'showPerformers' => false ) )
 		. $dinkycal_heading( 'Nur Vereinsveranstaltungen', 3 ) . $dinkycal_block( 'events', array( 'clubOnly' => true, 'limit' => 5 ) )
+		. $dinkycal_heading( 'Tag „open-air“', 3 ) . $dinkycal_block( 'events', array( 'tag' => 'open-air', 'limit' => 5 ) )
 		. $dinkycal_heading( 'Kategorie „Konzerte“', 3 ) . $dinkycal_block( 'events', array( 'category' => 'konzerte', 'limit' => 4 ) )
 		. $dinkycal_heading( 'Karten', 3 ) . $dinkycal_block( 'events', array( 'layout' => 'cards', 'limit' => 6, 'showImage' => true, 'showDetailsLink' => true ) )
 		. $dinkycal_heading( 'Archiv (vergangene Termine)', 3 ) . $dinkycal_block( 'events', array( 'scope' => 'past', 'limit' => 5 ) )
@@ -200,6 +210,7 @@ $dinkycal_pages = array(
 		. $dinkycal_code( '[dinkycal_events]' )
 		. $dinkycal_code( '[dinkycal_events limit="3" details="1"]' )
 		. $dinkycal_code( '[dinkycal_events club="1" limit="4" month="1"]' )
+		. $dinkycal_code( '[dinkycal_events tag="open-air" limit="4"]' )
 		. $dinkycal_code( '[dinkycal_events category="konzerte" limit="4" performers="0"]' )
 		. $dinkycal_code( '[dinkycal_events layout="cards" limit="6" image="1" details="1"]' )
 		. $dinkycal_code( '[dinkycal_events scope="past" limit="5"]' )

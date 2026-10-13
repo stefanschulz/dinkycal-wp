@@ -33,7 +33,7 @@ final class Settings {
 			'map_mode'                => 'link',
 			'legacy_redirects'        => false,
 			'skin'                    => 'none',
-			'club_event_label'        => '',
+			'club_tag'                => 'verein',
 			'uninstall_delete_data'   => false,
 			'map_category_to_club'    => 'verein',
 		);
@@ -113,7 +113,8 @@ final class Settings {
 		$skin          = isset( $input['skin'] ) && is_string( $input['skin'] ) ? $input['skin'] : '';
 		$clean['skin'] = in_array( $skin, array( 'none', 'schallwende' ), true ) ? $skin : (string) $defaults['skin'];
 
-		$clean['club_event_label']     = mb_substr( sanitize_text_field( isset( $input['club_event_label'] ) && is_scalar( $input['club_event_label'] ) ? (string) $input['club_event_label'] : '' ), 0, 30 );
+		$club_tag                      = sanitize_title( isset( $input['club_tag'] ) && is_scalar( $input['club_tag'] ) ? (string) $input['club_tag'] : '' );
+		$clean['club_tag']             = '' === $club_tag ? (string) $defaults['club_tag'] : $club_tag;
 		$club_alias                    = sanitize_title( isset( $input['map_category_to_club'] ) && is_scalar( $input['map_category_to_club'] ) ? (string) $input['map_category_to_club'] : '' );
 		$clean['map_category_to_club'] = '' === $club_alias ? '' : $club_alias;
 

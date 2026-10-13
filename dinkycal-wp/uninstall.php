@@ -12,6 +12,7 @@ require_once __DIR__ . '/src/autoload.php';
 use Dinkycal\WP\Capabilities;
 use Dinkycal\WP\Plugin;
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
+use Dinkycal\WP\PostTypes\TagTaxonomy;
 use Dinkycal\WP\PostTypes\EventPostType;
 use Dinkycal\WP\PostTypes\VenuePostType;
 use Dinkycal\WP\Settings\Settings;
@@ -33,17 +34,19 @@ if ( (bool) Settings::get( 'uninstall_delete_data' ) ) {
 		wp_delete_post( (int) $dinkycal_post_id, true );
 	}
 
-	$dinkycal_terms = get_terms(
-		array(
-			'taxonomy'   => CategoryTaxonomy::NAME,
-			'hide_empty' => false,
-			'fields'     => 'ids',
-		)
-	);
+	foreach ( array( CategoryTaxonomy::NAME, TagTaxonomy::NAME ) as $dinkycal_taxonomy ) {
+		$dinkycal_terms = get_terms(
+			array(
+				'taxonomy'   => $dinkycal_taxonomy,
+				'hide_empty' => false,
+				'fields'     => 'ids',
+			)
+		);
 
-	if ( is_array( $dinkycal_terms ) ) {
-		foreach ( $dinkycal_terms as $dinkycal_term_id ) {
-			wp_delete_term( (int) $dinkycal_term_id, CategoryTaxonomy::NAME );
+		if ( is_array( $dinkycal_terms ) ) {
+			foreach ( $dinkycal_terms as $dinkycal_term_id ) {
+				wp_delete_term( (int) $dinkycal_term_id, $dinkycal_taxonomy );
+			}
 		}
 	}
 }

@@ -9,6 +9,7 @@ namespace Dinkycal\WP\Admin;
 
 use Dinkycal\WP\Meta\Fields;
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
+use Dinkycal\WP\PostTypes\TagTaxonomy;
 use Dinkycal\WP\PostTypes\EventPostType;
 
 defined( 'ABSPATH' ) || exit;
@@ -122,6 +123,12 @@ final class DuplicateAction {
 
 		if ( is_array( $terms ) && array() !== $terms ) {
 			wp_set_object_terms( $copy_id, array_map( 'intval', $terms ), CategoryTaxonomy::NAME );
+		}
+
+		$tags = wp_get_object_terms( $post_id, TagTaxonomy::NAME, array( 'fields' => 'ids' ) );
+
+		if ( is_array( $tags ) && array() !== $tags ) {
+			wp_set_object_terms( $copy_id, array_map( 'intval', $tags ), TagTaxonomy::NAME );
 		}
 
 		return (int) $copy_id;

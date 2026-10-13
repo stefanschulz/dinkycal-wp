@@ -9,6 +9,7 @@ namespace Dinkycal\WP\Query;
 
 use Dinkycal\WP\Meta\Fields;
 use Dinkycal\WP\PostTypes\EventPostType;
+use Dinkycal\WP\Tags;
 use Dinkycal\WP\Time;
 
 defined( 'ABSPATH' ) || exit;
@@ -30,7 +31,7 @@ final class EventQuery {
 	 * Build `WP_Query` arguments.
 	 *
 	 * Supported `$params`: `scope` (upcoming|past|all), `from`/`to` (YYYY-MM-DD, only narrow the scope),
-	 * `search`, `category` (slug), `venue` (ID), `club` (bool), `non_club` (bool), `notice` (type), `tour` (16-character key), `include_undated` (bool, admin), `hide_cancelled` (bool),
+	 * `search`, `category` (slug), `venue` (ID), `club` (bool, the club tag), `non_club` (bool), `tag` (slug), `notice` (type), `tour` (16-character key), `include_undated` (bool, admin), `hide_cancelled` (bool),
 	 * `limit`, `paged`, `post_status`.
 	 *
 	 * @param array<string, mixed> $params Query parameters.
@@ -84,28 +85,6 @@ final class EventQuery {
 			$meta_query[] = array(
 				'key'   => Fields::key( 'tour' ),
 				'value' => $params['tour'],
-			);
-		}
-
-		if ( ! empty( $params['club'] ) ) {
-			$meta_query[] = array(
-				'key'   => Fields::key( 'club_event' ),
-				'value' => '1',
-			);
-		}
-
-		if ( ! empty( $params['non_club'] ) ) {
-			$meta_query[] = array(
-				'relation' => 'OR',
-				array(
-					'key'     => Fields::key( 'club_event' ),
-					'compare' => 'NOT EXISTS',
-				),
-				array(
-					'key'     => Fields::key( 'club_event' ),
-					'value'   => '1',
-					'compare' => '!=',
-				),
 			);
 		}
 
@@ -181,14 +160,43 @@ final class EventQuery {
 			$args['paged'] = max( 1, absint( $params['paged'] ) );
 		}
 
+		$tax_query = array( 'relation' => 'AND' );
+
 		if ( ! empty( $params['category'] ) && is_string( $params['category'] ) ) {
-			$args['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
-				array(
-					'taxonomy' => 'dinkycal_category',
-					'field'    => 'slug',
-					'terms'    => $params['category'],
-				),
+			$tax_query[] = array(
+				'taxonomy' => 'dinkycal_category',
+				'field'    => 'slug',
+				'terms'    => $params['category'],
 			);
+		}
+
+		if ( ! empty( $params['tag'] ) && is_string( $params['tag'] ) ) {
+			$tax_query[] = array(
+				'taxonomy' => 'dinkycal_tag',
+				'field'    => 'slug',
+				'terms'    => sanitize_title( $params['tag'] ),
+			);
+		}
+
+		if ( ! empty( $params['club'] ) ) {
+			$tax_query[] = array(
+				'taxonomy' => 'dinkycal_tag',
+				'field'    => 'slug',
+				'terms'    => Tags::club_slug(),
+			);
+		}
+
+		if ( ! empty( $params['non_club'] ) ) {
+			$tax_query[] = array(
+				'taxonomy' => 'dinkycal_tag',
+				'field'    => 'slug',
+				'terms'    => Tags::club_slug(),
+				'operator' => 'NOT IN',
+			);
+		}
+
+		if ( count( $tax_query ) > 1 ) {
+			$args['tax_query'] = $tax_query; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
 		}
 
 		if ( ! empty( $params['search'] ) && is_string( $params['search'] ) ) {

@@ -29,13 +29,14 @@ final class Renderer {
 	/**
 	 * Default configuration of a list.
 	 *
-	 * @return array{scope: string, category: string, club: bool, limit: int, show_filter: bool, show_search: bool, show_pagination: bool, group_by_month: bool, show_details_link: bool, show_image: bool, show_performers: bool, layout: string, archive: bool}
+	 * @return array{scope: string, category: string, club: bool, tag: string, limit: int, show_filter: bool, show_search: bool, show_pagination: bool, group_by_month: bool, show_details_link: bool, show_image: bool, show_performers: bool, layout: string, archive: bool}
 	 */
 	public static function defaults(): array {
 		return array(
 			'scope'             => 'past' === Settings::get( 'default_scope' ) ? 'past' : 'upcoming',
 			'category'          => '',
 			'club'              => false,
+			'tag'               => '',
 			'limit'             => 5,
 			'show_filter'       => false,
 			'show_search'       => false,
@@ -52,7 +53,7 @@ final class Renderer {
 	/**
 	 * Configuration of the archive page, from the settings.
 	 *
-	 * @return array{scope: string, category: string, club: bool, limit: int, show_filter: bool, show_search: bool, show_pagination: bool, group_by_month: bool, show_details_link: bool, show_image: bool, show_performers: bool, layout: string, archive: bool}
+	 * @return array{scope: string, category: string, club: bool, tag: string, limit: int, show_filter: bool, show_search: bool, show_pagination: bool, group_by_month: bool, show_details_link: bool, show_image: bool, show_performers: bool, layout: string, archive: bool}
 	 */
 	public static function archive_config(): array {
 		return array_merge(
@@ -72,7 +73,7 @@ final class Renderer {
 	 * Merge and validate configuration values (shortcode attributes, block attributes).
 	 *
 	 * @param array<string, mixed> $atts Values (snake_case keys of {@see Renderer::defaults()}).
-	 * @return array{scope: string, category: string, club: bool, limit: int, show_filter: bool, show_search: bool, show_pagination: bool, group_by_month: bool, show_details_link: bool, show_image: bool, show_performers: bool, layout: string, archive: bool}
+	 * @return array{scope: string, category: string, club: bool, tag: string, limit: int, show_filter: bool, show_search: bool, show_pagination: bool, group_by_month: bool, show_details_link: bool, show_image: bool, show_performers: bool, layout: string, archive: bool}
 	 */
 	public static function normalize( array $atts ): array {
 		$config = array_merge( self::defaults(), array_intersect_key( $atts, self::defaults() ) );
@@ -83,6 +84,7 @@ final class Renderer {
 			'scope'             => 'past' === $config['scope'] ? 'past' : 'upcoming',
 			'category'          => 1 === preg_match( '/^[a-z0-9_-]{1,100}$/', $category ) ? $category : '',
 			'club'              => Validation::bool( $config['club'] ),
+			'tag'               => self::slug( $config['tag'] ),
 			'limit'             => max( 1, min( 100, (int) $config['limit'] ) ),
 			'show_filter'       => Validation::bool( $config['show_filter'] ),
 			'show_search'       => Validation::bool( $config['show_search'] ),
@@ -94,6 +96,17 @@ final class Renderer {
 			'layout'            => in_array( $config['layout'], self::LAYOUTS, true ) ? (string) $config['layout'] : 'list',
 			'archive'           => Validation::bool( $config['archive'] ),
 		);
+	}
+
+	/**
+	 * A tag slug from a configuration value, or an empty string.
+	 *
+	 * @param mixed $value Value.
+	 */
+	private static function slug( mixed $value ): string {
+		$slug = is_scalar( $value ) ? strtolower( trim( (string) $value ) ) : '';
+
+		return 1 === preg_match( '/^[a-z0-9_-]{1,100}$/', $slug ) ? $slug : '';
 	}
 
 	/**
@@ -128,6 +141,7 @@ final class Renderer {
 					'scope'          => $params['scope'],
 					'category'       => $params['category'],
 					'club'           => $params['club'],
+					'tag'            => $config['tag'],
 					'search'         => $params['search'],
 					'from'           => $params['from'],
 					'to'             => $params['to'],

@@ -5,7 +5,9 @@ declare(strict_types=1);
 use Dinkycal\WP\Meta\EventMeta;
 use Dinkycal\WP\Meta\Validation;
 use Dinkycal\WP\PostTypes\EventPostType;
+use Dinkycal\WP\PostTypes\TagTaxonomy;
 use Dinkycal\WP\PostTypes\VenuePostType;
+use Dinkycal\WP\Tags;
 
 /**
  * Shared base for the Integration suite.
@@ -57,6 +59,10 @@ abstract class IntegrationTestCase extends WP_UnitTestCase
     protected function create_event(array $fields = [], array $post = []): int
     {
         $defaults = ['date_from' => '2027-01-15'];
+        // `club_event` and `tags` are not event meta any more (the club flag is a tag); keep the tests short.
+        $club = !empty($fields['club_event']);
+        $tags = $fields['tags'] ?? [];
+        unset($fields['club_event'], $fields['tags']);
         $result   = Validation::validate(array_merge($defaults, $fields));
 
         $id = wp_insert_post(
@@ -74,6 +80,14 @@ abstract class IntegrationTestCase extends WP_UnitTestCase
         $this->assertGreaterThan(0, $id);
 
         EventMeta::save($id, $result['values']);
+
+        if ([] !== $tags) {
+            wp_set_object_terms($id, $tags, TagTaxonomy::NAME);
+        }
+
+        if ($club) {
+            Tags::set_club($id, true);
+        }
 
         return $id;
     }

@@ -95,6 +95,14 @@ Transient je Benutzer. Der Block-Editor speichert Meta-Boxen per POST, der auf e
 - **Admin**: `Admin/ImportExportPage` (Untermenü, `manage_options`, `admin-post`-Aktionen mit Nonce) und `Admin/SettingsPage` (Settings API; `Settings::sanitize()`; setzt `FLUSH_FLAG`, `Plugin::maybe_flush_rewrite_rules()` erneuert die Regeln auf `init`).
 - **WP-CLI** (`Cli/Commands`): `wp dinkycal export|import|seed|check-venues`; `seed` importiert `samples/beispieldaten-schallwende.json`.
 
+## Tags statt Club-Flag (0.11.0)
+
+- **Taxonomie** `dinkycal_tag` (nicht hierarchisch, beliebig viele je Termin, REST, eigene Capabilities `*_dinkycal_tags`); die Eingabe nutzt das Standard-Tag-Feld des Block-Editors bzw. der klassischen Seitenleiste.
+- **Club-Tag**: `Tags::club_slug()` (Einstellung `club_tag`, Standard `verein`) ersetzt das frühere Meta `_dinkycal_club_event`. Alle Stellen, die „Club“ meinten (Filter `club`/`non_club` in `EventQuery`, Chip, Pille, `organizer` im JSON-LD, Export/Import-Zuordnung, Stapelaktion, Terminliste) fragen jetzt das Tag.
+- **Abfrage**: `EventQuery` baut ein `tax_query` mit `AND` aus Kategorie, `tag`, `club` und `non_club` (`NOT IN`).
+- **Migration** (`Migration::club_flag_to_tag()`, aus `Plugin::maybe_upgrade()` bei Versionen unter 0.11.0): setzt das Club-Tag bei Terminen mit Flag und löscht das Meta; idempotent. Das Hochstufen vergibt auch neue Capabilities (`Capabilities::grant()`).
+- **Austauschformat**: Version bleibt 1; neuer optionaler Abschnitt `tags` und je Termin `tag_ids`, Details in [AUSTAUSCHFORMAT.md](AUSTAUSCHFORMAT.md). `ext.club_event` bleibt für ältere Versionen.
+
 ## Phase 2 (M9)
 
 - **Touren** (`Tours/Tours`): kein eigener Datensatz, nur der Schlüssel `_dinkycal_tour` (16 Hex) an den Terminen; `options()` gruppiert per SQL (feste Meta-Schlüssel, nichts Nutzerseitiges), `EventQuery` kennt den Parameter `tour`. Metabox-Feld `tour_choice` (`''`, `new` oder Schlüssel; fehlt das Feld, bleibt die Tour unverändert), Detailseite `SingleRenderer::tour()`.

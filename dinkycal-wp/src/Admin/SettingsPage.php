@@ -111,7 +111,7 @@ final class SettingsPage {
 				'off'   => __( 'No map link', 'dinkycal' ),
 			)
 		);
-		$this->field( 'labels', 'club_event_label', __( 'Label for club events', 'dinkycal' ), 'text', __( 'Shown on events marked as club events. Leave empty for the default text.', 'dinkycal' ) );
+		$this->field( 'labels', 'club_tag', __( 'Club tag', 'dinkycal' ), 'text', __( 'Address (slug) of the tag that stands for club events: the filter "Club events", the organizer in the structured data and the club category of exported files. Default: verein.', 'dinkycal' ) );
 		$this->field( 'data', 'map_category_to_club', __( 'Club category', 'dinkycal' ), 'text', __( 'Address (slug) of the category that marks club events when importing. Leave empty to turn this off.', 'dinkycal' ) );
 		$this->field( 'data', 'uninstall_delete_data', __( 'Delete data when uninstalling', 'dinkycal' ), 'checkbox', __( 'When the plugin is deleted, also delete all events, venues and categories. Off by default; use an export as a backup first.', 'dinkycal' ) );
 	}
