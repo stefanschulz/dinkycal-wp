@@ -1,6 +1,6 @@
 # DinkyCal WP – Projektstatus
 
-**Version**: 0.8.0 (M7) · **Stand**: 2026-10-13
+**Version**: 0.9.0 (M8) · **Stand**: 2026-10-13
 
 ## Meilensteine
 
@@ -14,7 +14,7 @@
 | M5 Kalender & strukturierte Daten | ✔ umgesetzt (manuelle Abnahmepunkte offen, siehe unten) |
 | M6 „Nächster Termin“ und Einzeltermin-Karte | ✔ umgesetzt |
 | M7 Import/Export (+ Einstellungsseite, WP-CLI) | ✔ umgesetzt |
-| M8 Skin, Barrierefreiheit, Übersetzung, Doku, Release-ZIP | offen – als Nächstes |
+| M8 Skin, Datenschutz, Barrierefreiheit, Übersetzung, Doku, Release-ZIP | ✔ umgesetzt (manuelle Abnahmepunkte offen, siehe unten) |
 | M9 Ausbau (Phase 2) | offen |
 
 ## M0 – Abnahme (Spec `09`)
@@ -168,7 +168,29 @@ Stand der Tests: 78 Unit, 278 Integration, 53 E2E – lokal grün; phpcs und PHP
 - Der Transferordner liegt in `uploads/dinkycal-transfer` (`.htaccess`, `index.php`, zufällige Namen) oder – besser – außerhalb des Webroots über die Konstante `DINKYCAL_TRANSFER_DIR`.
 - Offene manuelle Punkte aus M5: ICS in Validatoren/Kalender-Apps prüfen, Rich-Results-Test.
 
+## M8 – Abnahme (Spec `09`)
+
+| Kriterium | Ergebnis |
+|---|---|
+| Skin `skin-schallwende.css` (Hell/Dunkel, Theme-Variablen mit Rückfallwerten) | ✔ Einstellung „Erscheinungsbild“, Filter `dinkycal_skin`; `SkinTest` (Ladereihenfolge, Filter, Validierung) |
+| Vergleich Live-Seite ↔ Click-Dummy per Screenshot, 360/768/1280 px, hell/dunkel | ◐ Screenshots erstellt (`test-results/skin/`, nicht im Repo) und gesichtet: gleiche Struktur und Formensprache (Datumsbox, Pillen, Chips, Karten, Faktenliste, Aktionskarte). Abweichungen sind inhaltlich: Seitenkopf/Menü/Fußzeile gehören zum Theme, die Zeilen zeigen volle Adresse und Kategorie, „Info →“ ist eine Option. Die endgültige Sichtprüfung im echten Schallwende-Theme steht aus |
+| Keine externen Requests | ✔ E2E (Skin-Test, Detailtest ohne JavaScript): Netzwerkanalyse leer außer eigener Domain |
+| Barrierefreiheit | ✔ axe (WCAG 2 A/AA, 2.1 AA) auf Liste und Detailseite mit Skin in Hell und Dunkel bei 360/768/1280 px, kein seitliches Scrollen. Dabei gefunden und behoben: Abgesagt-Darstellung per Deckkraft (Kontrast), Rot-Pille im Dunkelmodus (Kontrast), Panels ohne eigene Schriftfarbe im Dunkelmodus, überlange Titel. **Lighthouse ≥ 95** wurde nicht separat gemessen (axe ist dessen Prüfgrundlage) |
+| Datenschutzbausteine | ✔ Textvorschlag im WordPress-Datenschutz-Assistenten (`PrivacyTest`), Hinweis im Handbuch; keine Cookies/externen Anfragen |
+| de_DE komplett | ✔ 396 Einträge (Plural und Kontexte), `.pot`/`.po`/`.mo` plus JSON für die Block-Skripte; `TranslationTest` (vollständig, Platzhalter, `.mo` lädt) |
+| README, Redaktionshandbuch, Theme-Leitfaden | ✔ `README.md`, `.doc/USER_GUIDE.md` (inkl. Menüeintrag, Testdrehbuch), `.doc/THEME_GUIDE.md` |
+| Release-ZIP + SHA-256 | ✔ `php build-package.php` |
+| Laien-Test (Testdrehbuch) | offen – braucht eine Person ohne Vorkenntnisse; die sechs Aufgaben sind als E2E automatisiert |
+
+Stand der Tests: 78 Unit, 290 Integration, 60 E2E – lokal grün; phpcs und PHPStan sauber.
+
+**Hinweise**
+
+- Das Redaktionshandbuch als Admin-Seite im Plugin (Planpunkt 10) ist noch nicht umgesetzt; das Handbuch liegt als `.doc/USER_GUIDE.md` vor.
+- Das Skin nutzt `prefers-color-scheme` bewusst nicht als Rückfall: ob das Theme ihm folgt, ist unbekannt. Dunkel gilt über Theme-Variablen oder `data-theme="dark"`.
+- Übersetzung neu erzeugen: `.pot` mit `wp i18n make-pot`, danach `python bin/de_DE_translations.py`, `wp i18n make-mo` und `wp i18n make-json --no-purge` (siehe `DEVELOPER_GUIDE.md`).
+
 ## Nächste Schritte
 
-1. M8: Skin `skin-schallwende.css`, Datenschutztext, Barrierefreiheit, Übersetzung de_DE (.po/.mo), README/USER_GUIDE (inkl. Hinweis, wie man den Menüeintrag „Termine“ anlegt)/THEME_GUIDE, Release-ZIP.
-2. M9: Ausbau (Phase 2), u. a. Stapelaktionen Kategorie/Ort.
+1. M9 (Phase 2, nur nach Rückfrage): Touren, Orte aufräumen, Stapelaktionen Ort/Kategorie, Gutenberg-Seitenleiste, Klick-Karte, Atom-Feed, Altadressen-Weiterleitungen, Konverter Alt-Termine, `offers` im JSON-LD, Handbuch als Admin-Seite.
+2. Offene manuelle Prüfungen: Skin im echten Schallwende-Theme, Laien-Test, ICS-Validator/Kalender-App, Rich-Results-Test.

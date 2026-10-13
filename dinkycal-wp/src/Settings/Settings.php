@@ -31,6 +31,7 @@ final class Settings {
 			'archive_slug'            => 'termine',
 			'feed_slug'               => 'feed.ics',
 			'map_mode'                => 'link',
+			'skin'                    => 'none',
 			'club_event_label'        => '',
 			'uninstall_delete_data'   => false,
 			'map_category_to_club'    => 'verein',
@@ -105,6 +106,9 @@ final class Settings {
 
 		$map               = isset( $input['map_mode'] ) && is_string( $input['map_mode'] ) ? $input['map_mode'] : '';
 		$clean['map_mode'] = in_array( $map, array( 'off', 'link' ), true ) ? $map : (string) $defaults['map_mode'];
+
+		$skin          = isset( $input['skin'] ) && is_string( $input['skin'] ) ? $input['skin'] : '';
+		$clean['skin'] = in_array( $skin, array( 'none', 'schallwende' ), true ) ? $skin : (string) $defaults['skin'];
 
 		$clean['club_event_label']     = mb_substr( sanitize_text_field( isset( $input['club_event_label'] ) && is_scalar( $input['club_event_label'] ) ? (string) $input['club_event_label'] : '' ), 0, 30 );
 		$club_alias                    = sanitize_title( isset( $input['map_category_to_club'] ) && is_scalar( $input['map_category_to_club'] ) ? (string) $input['map_category_to_club'] : '' );

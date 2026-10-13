@@ -60,6 +60,7 @@ final class SettingsPage {
 		$sections = array(
 			'display'   => __( 'Display', 'dinkycal' ),
 			'addresses' => __( 'Addresses', 'dinkycal' ),
+			'design'    => __( 'Design', 'dinkycal' ),
 			'map'       => __( 'Map', 'dinkycal' ),
 			'labels'    => __( 'Labels', 'dinkycal' ),
 			'data'      => __( 'Data', 'dinkycal' ),
@@ -86,6 +87,17 @@ final class SettingsPage {
 		$this->field( 'display', 'show_cancelled_in_lists', __( 'Cancelled events in lists', 'dinkycal' ), 'checkbox', __( 'Keep cancelled events visible (with their notice). Switch off to hide them from lists; their own page and the calendar feed still show them.', 'dinkycal' ) );
 		$this->field( 'addresses', 'archive_slug', __( 'Address of the event list', 'dinkycal' ), 'text', __( 'For example "termine" gives /termine/. The addresses are updated when you save.', 'dinkycal' ) );
 		$this->field( 'addresses', 'feed_slug', __( 'Name of the calendar feed', 'dinkycal' ), 'text', __( 'The iCalendar file below the event list address, for example feed.ics.', 'dinkycal' ) );
+		$this->field(
+			'design',
+			'skin',
+			__( 'Appearance', 'dinkycal' ),
+			'select',
+			__( 'The basic style only arranges the content. "Schallwende" adds the look of the club website (light and dark); it uses the colours of the theme when the theme defines them.', 'dinkycal' ),
+			array(
+				'none'        => __( 'Basic (layout only)', 'dinkycal' ),
+				'schallwende' => __( 'Schallwende', 'dinkycal' ),
+			)
+		);
 		$this->field(
 			'map',
 			'map_mode',

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 – unreleased (M8: skin, privacy, translation, documentation)
+
+- Optional skin "Schallwende" (Settings > Design > Appearance, filter `dinkycal_skin`): look of the club website for list, cards, hero card and detail page, light and dark. Colours come from the theme variables (`--panel`, `--line`, `--text`, `--cyan-l`, `--yellow`, ...) with fallbacks; dark fallbacks apply with `data-theme="dark"`. Loaded after the basic styles; no fonts or images.
+- Long unbreakable titles no longer widen the page on small screens.
+- Suggested text for the privacy policy in *Settings > Privacy* (no third-party requests, no cookies, iCal subscription in the server log).
+- Complete German translation (de_DE: .po, .mo and JSON files for the block editor) and a `.pot` template; helper `bin/de_DE_translations.py`.
+- Documentation: editor handbook `.doc/USER_GUIDE.md`, theme guide `.doc/THEME_GUIDE.md`, new README.
+
 ## 0.8.0 – unreleased (M7: import/export, settings, WP-CLI)
 
 - Admin page "Import / Export": export as JSON, ZIP (with images) or iCalendar, as a download or saved in the protected transfer folder; import of JSON/ZIP with analysis first ("nothing is written"), then "Import now"; CSV report; file list with download and delete.

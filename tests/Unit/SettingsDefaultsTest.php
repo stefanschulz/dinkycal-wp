@@ -19,6 +19,7 @@ final class SettingsDefaultsTest extends TestCase
         $this->assertSame('feed.ics', $defaults['feed_slug']);
         $this->assertSame('link', $defaults['map_mode']);
         $this->assertFalse($defaults['uninstall_delete_data']);
+        $this->assertSame('none', $defaults['skin']);
         $this->assertSame('verein', $defaults['map_category_to_club']);
     }
 }

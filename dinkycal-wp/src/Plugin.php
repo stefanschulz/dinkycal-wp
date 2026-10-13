@@ -13,6 +13,7 @@ use Dinkycal\WP\Admin\EventMetabox;
 use Dinkycal\WP\Admin\Help;
 use Dinkycal\WP\Admin\ImportExportPage;
 use Dinkycal\WP\Admin\Notices;
+use Dinkycal\WP\Admin\Privacy;
 use Dinkycal\WP\Admin\PublishGuard;
 use Dinkycal\WP\Admin\SettingsPage;
 use Dinkycal\WP\Admin\VenueList;
@@ -96,6 +97,7 @@ final class Plugin {
 			( new VenueList() )->register();
 			( new VenuePicker() )->register();
 			( new Help() )->register();
+			( new Privacy() )->register();
 			( new ImportExportPage() )->register();
 			( new SettingsPage() )->register();
 		}

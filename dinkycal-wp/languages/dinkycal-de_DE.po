@@ -1,0 +1,1907 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: DinkyCal WP\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Domain: dinkycal\n"
+
+#. Plugin Name of the plugin
+#: dinkycal-wp.php
+msgid "DinkyCal WP"
+msgstr "DinkyCal WP"
+
+#. Description of the plugin
+#: dinkycal-wp.php
+msgid ""
+"Lean event management for WordPress: events, venues, list/detail output, "
+"blocks, iCal feed and schema.org data. No external requests."
+msgstr ""
+"Schlanke Terminverwaltung für WordPress: Termine, Orte, Liste und "
+"Detailseite, Blöcke, iCal-Feed und schema.org-Daten. Keine externen "
+"Anfragen."
+
+#. Author of the plugin
+#: dinkycal-wp.php
+msgid "Stefan Schulz"
+msgstr "Stefan Schulz"
+
+#: src/Activator.php:55
+msgid "Concerts & Festivals"
+msgstr "Konzerte & Festivals"
+
+#: src/Activator.php:56 src/Admin/EventList.php:59
+#: src/Frontend/EventView.php:83
+msgid "Club"
+msgstr "Verein"
+
+#: src/Admin/DuplicateAction.php:57
+msgid "You are not allowed to copy this event."
+msgstr "Du darfst diesen Termin nicht kopieren."
+
+#: src/Admin/DuplicateAction.php:63
+msgid "The event could not be copied."
+msgstr "Der Termin konnte nicht kopiert werden."
+
+#: src/Admin/DuplicateAction.php:66
+msgid "Copy saved as a draft. Please check the data and publish it."
+msgstr ""
+"Kopie als Entwurf gespeichert. Bitte prüfe die Angaben und veröffentliche "
+"sie."
+
+#: src/Admin/EventList.php:55 src/Admin/ImportExportPage.php:591
+#: src/Transfer/Report.php:120
+msgid "Title"
+msgstr "Titel"
+
+#: src/Admin/EventList.php:56 templates/event-single.php:63
+msgid "Date"
+msgstr "Datum"
+
+#: src/Admin/EventList.php:57 src/Admin/VenuePicker.php:83
+#: templates/event-single.php:76
+msgid "Venue"
+msgstr "Ort"
+
+#: src/Admin/EventList.php:58 src/Admin/EventMetabox.php:277
+#: src/Admin/ImportExportPage.php:444 templates/events-filter.php:28
+#: blocks/events/edit.js:61 blocks/next-event/edit.js:62
+msgid "Category"
+msgstr "Kategorie"
+
+#: src/Admin/EventList.php:60 src/Admin/VenueList.php:52
+msgid "Status"
+msgstr "Status"
+
+#: src/Admin/EventList.php:92 src/Admin/EventMetabox.php:298
+msgid "Club event"
+msgstr "Vereinsveranstaltung"
+
+#: src/Admin/EventList.php:111
+msgid "No date"
+msgstr "Kein Datum"
+
+#: src/Admin/EventList.php:200 src/Frontend/Renderer.php:336
+msgid "Upcoming"
+msgstr "Kommende"
+
+#: src/Admin/EventList.php:201 src/Frontend/Renderer.php:362
+msgid "Archive"
+msgstr "Archiv"
+
+#: src/Admin/EventList.php:202
+msgid "All"
+msgstr "Alle"
+
+#: src/Admin/EventList.php:203
+msgid "Drafts"
+msgstr "Entwürfe"
+
+#: src/Admin/EventList.php:204
+msgid "Trash"
+msgstr "Papierkorb"
+
+#: src/Admin/EventList.php:371
+msgid "Filter by category"
+msgstr "Nach Kategorie filtern"
+
+#: src/Admin/EventList.php:372 src/Admin/ImportExportPage.php:444
+#: templates/events-filter.php:30 blocks/events/edit.js:28
+#: blocks/next-event/edit.js:28
+msgid "All categories"
+msgstr "Alle Kategorien"
+
+#: src/Admin/EventList.php:393
+msgid "Filter by venue"
+msgstr "Nach Ort filtern"
+
+#: src/Admin/EventList.php:394
+msgid "All venues"
+msgstr "Alle Orte"
+
+#: src/Admin/EventList.php:402
+msgid "Filter by notice"
+msgstr "Nach Hinweis filtern"
+
+#: src/Admin/EventList.php:403
+msgid "Any notice"
+msgstr "Jeder Hinweis"
+
+#: src/Admin/EventList.php:414 blocks/events/edit.js:66
+#: blocks/next-event/edit.js:67
+msgid "Club events only"
+msgstr "Nur Vereinsveranstaltungen"
+
+#: src/Admin/EventList.php:419 templates/events-filter.php:38
+msgid "From"
+msgstr "Von"
+
+#: src/Admin/EventList.php:421
+msgid "to"
+msgstr "bis"
+
+#: src/Admin/EventList.php:433
+msgid "Publish"
+msgstr "Veröffentlichen"
+
+#: src/Admin/EventList.php:434
+msgid "Set to draft"
+msgstr "Auf Entwurf setzen"
+
+#: src/Admin/EventList.php:435
+msgid "Mark as club event"
+msgstr "Als Vereinsveranstaltung markieren"
+
+#: src/Admin/EventList.php:436
+msgid "Remove club event mark"
+msgstr "Vereinsmarkierung entfernen"
+
+#. translators: %d: number of events
+#: src/Admin/EventList.php:521
+msgid "%d event changed."
+msgid_plural "%d events changed."
+msgstr[0] "%d Termin geändert."
+msgstr[1] "%d Termine geändert."
+
+#. translators: %d: number of events
+#: src/Admin/EventList.php:528
+msgid "%d event was skipped (missing date or permission)."
+msgid_plural "%d events were skipped (missing date or permission)."
+msgstr[0] "%d Termin wurde übersprungen (Datum oder Berechtigung fehlt)."
+msgstr[1] "%d Termine wurden übersprungen (Datum oder Berechtigung fehlt)."
+
+#. translators: %s: event title
+#: src/Admin/EventList.php:552
+msgid "Duplicate \"%s\" as a draft"
+msgstr "„%s“ als Entwurf duplizieren"
+
+#: src/Admin/EventList.php:553
+msgid "Duplicate"
+msgstr "Duplizieren"
+
+#: src/Admin/EventMetabox.php:44 blocks/event-single/edit.js:17
+msgid "Event details"
+msgstr "Termindetails"
+
+#: src/Admin/EventMetabox.php:76 src/Admin/VenuePicker.php:85
+msgid "— none (use the free text below) —"
+msgstr "— keiner (Freitext unten verwenden) —"
+
+#. translators: %d: number of venues
+#: src/Admin/EventMetabox.php:78
+msgid "%d venues found"
+msgstr "%d Orte gefunden"
+
+#: src/Admin/EventMetabox.php:79
+msgid "1 venue found"
+msgstr "1 Ort gefunden"
+
+#: src/Admin/EventMetabox.php:80
+msgid "No venue found"
+msgstr "Kein Ort gefunden"
+
+#: src/Admin/EventMetabox.php:81
+msgid "The venue could not be saved. Please try again."
+msgstr "Der Ort konnte nicht gespeichert werden. Bitte versuche es erneut."
+
+#: src/Admin/EventMetabox.php:82 src/Admin/VenuePicker.php:135
+msgid "Please enter a name for the venue."
+msgstr "Bitte gib einen Namen für den Ort ein."
+
+#: src/Admin/EventMetabox.php:92
+msgid "The event stays visible and is marked as cancelled."
+msgstr "Der Termin bleibt sichtbar und wird als abgesagt gekennzeichnet."
+
+#: src/Admin/EventMetabox.php:119
+msgid ""
+"The publication date in the sidebar is not the date of the event. Enter the "
+"date of the event here."
+msgstr ""
+"Das Veröffentlichungsdatum in der Seitenleiste ist nicht das Datum des "
+"Termins. Trage das Datum des Termins hier ein."
+
+#: src/Admin/EventMetabox.php:138
+msgid "When"
+msgstr "Wann"
+
+#: src/Admin/EventMetabox.php:140
+msgid "Date from *"
+msgstr "Datum von *"
+
+#: src/Admin/EventMetabox.php:141
+msgid "Date to"
+msgstr "Datum bis"
+
+#: src/Admin/EventMetabox.php:142
+msgid "Start"
+msgstr "Beginn"
+
+#: src/Admin/EventMetabox.php:143
+msgid "End"
+msgstr "Ende"
+
+#: src/Admin/EventMetabox.php:145
+msgid ""
+"Date to only for multi-day events. Leave the times empty if they are not "
+"known yet."
+msgstr ""
+"„Datum bis“ nur bei mehrtägigen Terminen. Lass die Uhrzeiten leer, wenn sie "
+"noch nicht feststehen."
+
+#: src/Admin/EventMetabox.php:155
+msgid "Where"
+msgstr "Wo"
+
+#: src/Admin/EventMetabox.php:160
+msgid "Venue name (free text)"
+msgstr "Name des Ortes (Freitext)"
+
+#: src/Admin/EventMetabox.php:161
+msgid "Address (free text)"
+msgstr "Adresse (Freitext)"
+
+#: src/Admin/EventMetabox.php:163
+msgid "Use as venue"
+msgstr "Als Ort verwenden"
+
+#: src/Admin/EventMetabox.php:164
+msgid ""
+"Reusing venues saves typing and avoids duplicates. The free text is only "
+"used if no venue is selected."
+msgstr ""
+"Orte wiederzuverwenden spart Tipparbeit und vermeidet Dubletten. Der "
+"Freitext gilt nur, wenn kein Ort ausgewählt ist."
+
+#: src/Admin/EventMetabox.php:174
+msgid "Who"
+msgstr "Wer"
+
+#: src/Admin/EventMetabox.php:175
+msgid "Performers"
+msgstr "Mitwirkende"
+
+#: src/Admin/EventMetabox.php:176
+msgid "Artists or bands, separated by commas."
+msgstr "Künstler oder Bands, durch Kommas getrennt."
+
+#: src/Admin/EventMetabox.php:186
+msgid "Admission and tickets"
+msgstr "Eintritt und Tickets"
+
+#: src/Admin/EventMetabox.php:187 templates/event-single.php:88
+msgid "Admission"
+msgstr "Eintritt"
+
+#: src/Admin/EventMetabox.php:189
+msgid "Main button label"
+msgstr "Beschriftung des Hauptbuttons"
+
+#: src/Admin/EventMetabox.php:190
+msgid "Main button link"
+msgstr "Link des Hauptbuttons"
+
+#: src/Admin/EventMetabox.php:192
+msgid ""
+"For example \"Tickets\" with a link, or \"Registration\" with "
+"mailto:name@example.org"
+msgstr ""
+"Zum Beispiel „Tickets“ mit einem Link oder „Anmeldung“ mit "
+"mailto:name@example.org"
+
+#: src/Admin/EventMetabox.php:216
+msgid "More links"
+msgstr "Weitere Links"
+
+#: src/Admin/EventMetabox.php:227
+msgid "Add another link"
+msgstr "Weiteren Link hinzufügen"
+
+#: src/Admin/EventMetabox.php:228
+msgid "Organizer, artists, programme. Only http:// and https:// addresses."
+msgstr ""
+"Veranstalter, Künstler, Programm. Nur Adressen mit http:// und https://."
+
+#: src/Admin/EventMetabox.php:245
+msgid "Link label"
+msgstr "Linkbeschriftung"
+
+#: src/Admin/EventMetabox.php:251
+msgid "Link address"
+msgstr "Linkadresse"
+
+#: src/Admin/EventMetabox.php:255
+msgid "Remove"
+msgstr "Entfernen"
+
+#: src/Admin/EventMetabox.php:275
+msgid "Classification"
+msgstr "Einordnung"
+
+#: src/Admin/EventMetabox.php:279
+msgid "— none —"
+msgstr "— keine —"
+
+#: src/Admin/EventMetabox.php:300
+msgid "Club events are marked with a club label."
+msgstr "Vereinsveranstaltungen werden mit einem Vereinslabel gekennzeichnet."
+
+#: src/Admin/EventMetabox.php:310
+msgid "Notice"
+msgstr "Hinweis"
+
+#: src/Admin/EventMetabox.php:312
+msgid "Notice for visitors"
+msgstr "Hinweis für Besucher"
+
+#: src/Admin/EventMetabox.php:314
+msgid "No notice"
+msgstr "Kein Hinweis"
+
+#: src/Admin/EventMetabox.php:328
+msgid "Own notice text (optional)"
+msgstr "Eigener Hinweistext (optional)"
+
+#: src/Admin/EventMetabox.php:330
+msgid "The event stays visible, with a coloured notice."
+msgstr "Der Termin bleibt sichtbar, mit einem farbigen Hinweis."
+
+#: src/Admin/EventMetabox.php:402
+msgid "Please enter a date. The event was saved as a draft."
+msgstr "Bitte gib ein Datum ein. Der Termin wurde als Entwurf gespeichert."
+
+#: src/Admin/Help.php:45
+msgid "Event list"
+msgstr "Terminliste"
+
+#: src/Admin/Help.php:46
+msgid ""
+"The list shows upcoming events first. Use \"Archive\" for past events and "
+"\"All\" for everything. Events without a date appear at the top of "
+"\"Upcoming\" so they are not forgotten."
+msgstr ""
+"Die Liste zeigt zuerst kommende Termine. „Archiv“ zeigt vergangene Termine, "
+"„Alle“ alles. Termine ohne Datum stehen oben bei „Kommende“, damit sie nicht"
+" vergessen werden."
+
+#: src/Admin/Help.php:47
+msgid ""
+"Search finds words in the title, the description, the performers, the venue "
+"name and the free-text location. Type id:12 to find the event with the "
+"number 12."
+msgstr ""
+"Die Suche findet Wörter im Titel, in der Beschreibung, bei den Mitwirkenden,"
+" im Ortsnamen und im Freitext-Ort. Mit id:12 findest du den Termin mit der "
+"Nummer 12."
+
+#: src/Admin/Help.php:48
+msgid ""
+"\"Duplicate\" in the row actions creates a copy as a draft, for example for "
+"the same event next year."
+msgstr ""
+"„Duplizieren“ in den Zeilenaktionen legt eine Kopie als Entwurf an, zum "
+"Beispiel für dieselbe Veranstaltung im nächsten Jahr."
+
+#: src/Admin/Help.php:57
+msgid "Entering an event"
+msgstr "Termin erfassen"
+
+#: src/Admin/Help.php:58
+msgid "Enter a title and, if you like, a description."
+msgstr "Gib einen Titel und, wenn du magst, eine Beschreibung ein."
+
+#: src/Admin/Help.php:59
+msgid ""
+"Under \"Event details\", enter at least the date. Times, venue, performers "
+"and tickets are optional."
+msgstr ""
+"Trage unter „Termindetails“ mindestens das Datum ein. Uhrzeiten, Ort, "
+"Mitwirkende und Tickets sind optional."
+
+#: src/Admin/Help.php:60
+msgid "Click \"Publish\". An event without a date cannot be published."
+msgstr ""
+"Klicke auf „Veröffentlichen“. Ein Termin ohne Datum kann nicht "
+"veröffentlicht werden."
+
+#: src/Admin/Help.php:61
+msgid "The publication date in the sidebar is not the date of the event."
+msgstr ""
+"Das Veröffentlichungsdatum in der Seitenleiste ist nicht das Datum des "
+"Termins."
+
+#: src/Admin/Help.php:83
+msgid "How to add an event"
+msgstr "So legst du einen Termin an"
+
+#: src/Admin/Help.php:84
+msgid "Click \"Add New\" and enter the title."
+msgstr "Klicke auf „Neu hinzufügen“ und gib den Titel ein."
+
+#: src/Admin/Help.php:85
+msgid "Fill in the date and, if known, the venue under \"Event details\"."
+msgstr "Trage unter „Termindetails“ das Datum und, wenn bekannt, den Ort ein."
+
+#: src/Admin/Help.php:86
+msgid "Click \"Publish\" – the event is online right away."
+msgstr "Klicke auf „Veröffentlichen“ – der Termin ist sofort online."
+
+#: src/Admin/Help.php:87
+msgid "Got it, hide this hint"
+msgstr "Verstanden, Hinweis ausblenden"
+
+#: src/Admin/ImportExportPage.php:47 src/Admin/ImportExportPage.php:48
+#: src/Admin/ImportExportPage.php:394
+msgid "Import / Export"
+msgstr "Import / Export"
+
+#: src/Admin/ImportExportPage.php:71 src/Admin/ImportExportPage.php:386
+msgid "You are not allowed to do this."
+msgstr "Das darfst du nicht."
+
+#. translators: %s: file name
+#: src/Admin/ImportExportPage.php:124
+msgid "The export was saved on the server as %s."
+msgstr "Der Export wurde auf dem Server als %s gespeichert."
+
+#: src/Admin/ImportExportPage.php:134
+msgid "Some images were missing on the server and are not in the archive."
+msgstr "Einige Bilder fehlten auf dem Server und sind nicht im Archiv."
+
+#: src/Admin/ImportExportPage.php:190
+msgid "Please choose a .json or .zip file exported by DinkyCal."
+msgstr ""
+"Bitte wähle eine .json- oder .zip-Datei, die von DinkyCal exportiert wurde."
+
+#: src/Admin/ImportExportPage.php:202
+msgid "The uploaded file could not be saved."
+msgstr "Die hochgeladene Datei konnte nicht gespeichert werden."
+
+#: src/Admin/ImportExportPage.php:235 src/Admin/ImportExportPage.php:300
+msgid "That file is not in the transfer folder."
+msgstr "Diese Datei liegt nicht im Transferordner."
+
+#: src/Admin/ImportExportPage.php:281
+msgid "The file was deleted."
+msgstr "Die Datei wurde gelöscht."
+
+#: src/Admin/ImportExportPage.php:283
+msgid "The file could not be deleted."
+msgstr "Die Datei konnte nicht gelöscht werden."
+
+#: src/Admin/ImportExportPage.php:317
+msgid "The report is no longer available."
+msgstr "Der Bericht ist nicht mehr verfügbar."
+
+#. translators: %s: maximum upload size
+#: src/Admin/ImportExportPage.php:371
+msgid ""
+"The file is larger than the server allows (%s). Use \"Save on the server\" "
+"for the export, or ask your host to raise the limit."
+msgstr ""
+"Die Datei ist größer, als der Server erlaubt (%s). Nutze beim Export „Auf "
+"dem Server speichern“ oder bitte deinen Hoster, das Limit zu erhöhen."
+
+#: src/Admin/ImportExportPage.php:374
+msgid "Please choose a file first."
+msgstr "Bitte wähle zuerst eine Datei."
+
+#: src/Admin/ImportExportPage.php:375
+msgid "The file could not be uploaded."
+msgstr "Die Datei konnte nicht hochgeladen werden."
+
+#: src/Admin/ImportExportPage.php:395
+msgid "Import and export"
+msgstr "Import und Export"
+
+#: src/Admin/ImportExportPage.php:396
+msgid "Export"
+msgstr "Export"
+
+#: src/Admin/ImportExportPage.php:397
+msgid "Import"
+msgstr "Import"
+
+#: src/Admin/ImportExportPage.php:420
+msgid ""
+"The export always contains everything: categories, venues and all events "
+"(also drafts and the trash). Use it as a backup or to move the events to "
+"another website. The file format is the one of DinkyCal for Joomla, so the "
+"data can go back and forth."
+msgstr ""
+"Der Export enthält immer alles: Kategorien, Orte und alle Termine (auch "
+"Entwürfe und Papierkorb). Nutze ihn als Sicherung oder um die Termine auf "
+"eine andere Website zu übertragen. Das Dateiformat ist das von DinkyCal für "
+"Joomla, die Daten können also hin und her wandern."
+
+#: src/Admin/ImportExportPage.php:427
+msgid "Format"
+msgstr "Format"
+
+#: src/Admin/ImportExportPage.php:428
+msgid "JSON file (without images)"
+msgstr "JSON-Datei (ohne Bilder)"
+
+#: src/Admin/ImportExportPage.php:431
+msgid "ZIP archive (with the featured images)"
+msgstr "ZIP-Archiv (mit den Beitragsbildern)"
+
+#: src/Admin/ImportExportPage.php:433
+msgid ""
+"ZIP archives need the PHP zip extension, which this server does not provide."
+msgstr ""
+"ZIP-Archive benötigen die PHP-Erweiterung „zip“, die dieser Server nicht "
+"bereitstellt."
+
+#: src/Admin/ImportExportPage.php:436
+msgid "iCalendar file (.ics, published events only, for calendar apps)"
+msgstr ""
+"iCalendar-Datei (.ics, nur veröffentlichte Termine, für Kalender-Apps)"
+
+#: src/Admin/ImportExportPage.php:439
+msgid "For DinkyCal (Joomla)"
+msgstr "Für DinkyCal (Joomla)"
+
+#: src/Admin/ImportExportPage.php:439
+msgid "Compatibility mode"
+msgstr "Kompatibilitätsmodus"
+
+#: src/Admin/ImportExportPage.php:440
+msgid ""
+"Writes \"postponed\" as \"programme change\", the first info link as the "
+"single link, and gives club events the club category, because DinkyCal does "
+"not know these. Applies to JSON and ZIP."
+msgstr ""
+"Schreibt „verschoben“ als „Programmänderung“, den ersten Info-Link als "
+"einzigen Link und gibt Vereinsveranstaltungen die Vereinskategorie, weil "
+"DinkyCal diese Angaben nicht kennt. Gilt für JSON und ZIP."
+
+#: src/Admin/ImportExportPage.php:442
+msgid "Calendar file"
+msgstr "Kalenderdatei"
+
+#: src/Admin/ImportExportPage.php:443
+msgid "All published events"
+msgstr "Alle veröffentlichten Termine"
+
+#: src/Admin/ImportExportPage.php:443
+msgid "Upcoming events only"
+msgstr "Nur kommende Termine"
+
+#: src/Admin/ImportExportPage.php:450
+msgid "Only used for the iCalendar format."
+msgstr "Wird nur für das iCalendar-Format verwendet."
+
+#: src/Admin/ImportExportPage.php:452
+msgid "Where to put it"
+msgstr "Wohin damit"
+
+#: src/Admin/ImportExportPage.php:452
+msgid "Save on the server instead of downloading"
+msgstr "Auf dem Server speichern statt herunterzuladen"
+
+#: src/Admin/ImportExportPage.php:453
+msgid ""
+"The file lands in the protected transfer folder and can be downloaded or "
+"imported from the \"Import\" tab."
+msgstr ""
+"Die Datei landet im geschützten Transferordner und kann im Tab „Import“ "
+"heruntergeladen oder importiert werden."
+
+#: src/Admin/ImportExportPage.php:456
+msgid "Create export"
+msgstr "Export erstellen"
+
+#: src/Admin/ImportExportPage.php:471
+msgid "Import a file"
+msgstr "Datei importieren"
+
+#: src/Admin/ImportExportPage.php:472
+msgid ""
+"Import adds what is missing and never changes or deletes anything: events "
+"that are already here (same title, dates, start time and place) are left "
+"alone, so importing the same file twice creates nothing new. \"Analyse\" "
+"first shows what would happen and writes nothing."
+msgstr ""
+"Der Import ergänzt, was fehlt, und ändert oder löscht nie etwas: Termine, "
+"die schon da sind (gleicher Titel, gleiche Daten, gleicher Beginn und Ort), "
+"bleiben unberührt. Dieselbe Datei zweimal zu importieren legt also nichts "
+"Neues an. „Analysieren“ zeigt vorab, was passieren würde, und schreibt "
+"nichts."
+
+#: src/Admin/ImportExportPage.php:477
+msgid "DinkyCal file (.json or .zip)"
+msgstr "DinkyCal-Datei (.json oder .zip)"
+
+#. translators: %s: maximum upload size
+#: src/Admin/ImportExportPage.php:481
+msgid "The server accepts uploads up to %s."
+msgstr "Der Server akzeptiert Uploads bis %s."
+
+#: src/Admin/ImportExportPage.php:485
+msgid "Upload and analyse"
+msgstr "Hochladen und analysieren"
+
+#: src/Admin/ImportExportPage.php:498
+msgid "Files on the server"
+msgstr "Dateien auf dem Server"
+
+#: src/Admin/ImportExportPage.php:501
+msgid "There are no files in the transfer folder."
+msgstr "Im Transferordner liegen keine Dateien."
+
+#: src/Admin/ImportExportPage.php:506
+msgid "File"
+msgstr "Datei"
+
+#: src/Admin/ImportExportPage.php:506
+msgid "Size"
+msgstr "Größe"
+
+#: src/Admin/ImportExportPage.php:506
+msgid "Created"
+msgstr "Erstellt"
+
+#: src/Admin/ImportExportPage.php:506 templates/event-single.php:110
+msgid "Actions"
+msgstr "Aktionen"
+
+#: src/Admin/ImportExportPage.php:515
+msgid "Analyse"
+msgstr "Analysieren"
+
+#: src/Admin/ImportExportPage.php:517 src/Admin/ImportExportPage.php:603
+msgid "Import now"
+msgstr "Jetzt importieren"
+
+#: src/Admin/ImportExportPage.php:524
+msgid "Download"
+msgstr "Herunterladen"
+
+#: src/Admin/ImportExportPage.php:526
+msgid "Delete"
+msgstr "Löschen"
+
+#: src/Admin/ImportExportPage.php:563
+msgid "Analysis: nothing was written"
+msgstr "Analyse: Es wurde nichts geschrieben"
+
+#: src/Admin/ImportExportPage.php:563
+msgid "Import finished"
+msgstr "Import abgeschlossen"
+
+#. translators: 1: file name, 2: number of categories, 3: venues, 4: events
+#: src/Admin/ImportExportPage.php:570
+msgid "File %1$s: %2$d categories, %3$d venues, %4$d events."
+msgstr "Datei %1$s: %2$d Kategorien, %3$d Orte, %4$d Termine."
+
+#: src/Admin/ImportExportPage.php:579
+msgid "Summary"
+msgstr "Zusammenfassung"
+
+#: src/Admin/ImportExportPage.php:590
+msgid "Please check"
+msgstr "Bitte prüfen"
+
+#: src/Admin/ImportExportPage.php:591 src/Transfer/Report.php:120
+msgid "Type"
+msgstr "Art"
+
+#: src/Admin/ImportExportPage.php:591 src/Transfer/Report.php:120
+msgid "What"
+msgstr "Was"
+
+#: src/Admin/ImportExportPage.php:591 src/Transfer/Report.php:120
+msgid "Detail"
+msgstr "Detail"
+
+#: src/Admin/ImportExportPage.php:594
+msgid "Error"
+msgstr "Fehler"
+
+#: src/Admin/ImportExportPage.php:594
+msgid "Warning"
+msgstr "Warnung"
+
+#: src/Admin/ImportExportPage.php:610
+msgid "Download report (CSV)"
+msgstr "Bericht herunterladen (CSV)"
+
+#: src/Admin/Privacy.php:42
+msgid "Suggested text:"
+msgstr "Textvorschlag:"
+
+#: src/Admin/Privacy.php:42
+msgid "Event calendar"
+msgstr "Terminkalender"
+
+#: src/Admin/Privacy.php:43
+msgid ""
+"Our event calendar does not transmit any data to third parties when you "
+"visit the page: no external fonts, maps, analytics or other services are "
+"loaded, and the calendar does not set cookies. The link \"Find the venue on "
+"a map\" only opens OpenStreetMap when you click it."
+msgstr ""
+"Unser Terminkalender übermittelt beim Aufruf der Seite keine Daten an "
+"Dritte: Es werden keine externen Schriften, Karten, Statistik- oder "
+"sonstigen Dienste geladen, und der Kalender setzt keine Cookies. Der Link "
+"„Ort auf der Karte suchen“ öffnet OpenStreetMap erst, wenn du ihn anklickst."
+
+#: src/Admin/Privacy.php:44
+msgid ""
+"If you subscribe to the calendar (iCal) in your calendar app, your IP "
+"address and the name of your app are stored in the server log of our hoster,"
+" like with every request to this website. Names of performers in events are "
+"editorial content."
+msgstr ""
+"Wenn du den Kalender (iCal) in deiner Kalender-App abonnierst, werden deine "
+"IP-Adresse und der Name deiner App wie bei jeder Anfrage an diese Website im"
+" Server-Protokoll unseres Hosters gespeichert. Namen von Mitwirkenden in "
+"Terminen sind redaktionelle Inhalte."
+
+#. translators: %s: event title
+#: src/Admin/PublishGuard.php:59
+msgid ""
+"\"%s\" has no date and stays a draft. Please enter a date under \"Event "
+"details\" first."
+msgstr ""
+"„%s“ hat kein Datum und bleibt ein Entwurf. Bitte trage zuerst unter "
+"„Termindetails“ ein Datum ein."
+
+#: src/Admin/PublishGuard.php:80
+msgid ""
+"The date here is only the publication date. Enter the date of the event "
+"under \"Event details\"."
+msgstr ""
+"Das Datum hier ist nur das Veröffentlichungsdatum. Trage das Datum des "
+"Termins unter „Termindetails“ ein."
+
+#: src/Admin/SettingsPage.php:37 src/Admin/SettingsPage.php:38
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: src/Admin/SettingsPage.php:61 blocks/events/edit.js:77
+msgid "Display"
+msgstr "Anzeige"
+
+#: src/Admin/SettingsPage.php:62
+msgid "Addresses"
+msgstr "Adressen"
+
+#: src/Admin/SettingsPage.php:63
+msgid "Design"
+msgstr "Design"
+
+#: src/Admin/SettingsPage.php:64 src/Admin/SettingsPage.php:104
+msgid "Map"
+msgstr "Karte"
+
+#: src/Admin/SettingsPage.php:65
+msgid "Labels"
+msgstr "Beschriftungen"
+
+#: src/Admin/SettingsPage.php:66
+msgid "Data"
+msgstr "Daten"
+
+#: src/Admin/SettingsPage.php:76
+msgid "Default list"
+msgstr "Standardliste"
+
+#: src/Admin/SettingsPage.php:78
+msgid "Which events the list shows when nothing else is chosen."
+msgstr "Welche Termine die Liste zeigt, wenn nichts anderes gewählt ist."
+
+#: src/Admin/SettingsPage.php:80 blocks/events/edit.js:55
+msgid "Upcoming events"
+msgstr "Kommende Termine"
+
+#: src/Admin/SettingsPage.php:81 blocks/events/edit.js:56
+msgid "Past events (archive)"
+msgstr "Vergangene Termine (Archiv)"
+
+#: src/Admin/SettingsPage.php:84
+msgid "Events per page"
+msgstr "Termine pro Seite"
+
+#: src/Admin/SettingsPage.php:84
+msgid "Between 1 and 100."
+msgstr "Zwischen 1 und 100."
+
+#: src/Admin/SettingsPage.php:85 blocks/events/edit.js:87
+msgid "Group by month"
+msgstr "Nach Monat gruppieren"
+
+#: src/Admin/SettingsPage.php:85
+msgid "Show a heading for every month in the archive."
+msgstr "Im Archiv für jeden Monat eine Überschrift zeigen."
+
+#: src/Admin/SettingsPage.php:86
+msgid "Search form"
+msgstr "Suchformular"
+
+#: src/Admin/SettingsPage.php:86
+msgid "Show the search field in the archive."
+msgstr "Das Suchfeld im Archiv anzeigen."
+
+#: src/Admin/SettingsPage.php:87
+msgid "Cancelled events in lists"
+msgstr "Abgesagte Termine in Listen"
+
+#: src/Admin/SettingsPage.php:87
+msgid ""
+"Keep cancelled events visible (with their notice). Switch off to hide them "
+"from lists; their own page and the calendar feed still show them."
+msgstr ""
+"Abgesagte Termine (mit Hinweis) sichtbar lassen. Ausgeschaltet verschwinden "
+"sie aus den Listen; ihre eigene Seite und der Kalender-Feed zeigen sie "
+"weiterhin."
+
+#: src/Admin/SettingsPage.php:88
+msgid "Address of the event list"
+msgstr "Adresse der Terminliste"
+
+#: src/Admin/SettingsPage.php:88
+msgid ""
+"For example \"termine\" gives /termine/. The addresses are updated when you "
+"save."
+msgstr ""
+"Zum Beispiel ergibt „termine“ die Adresse /termine/. Die Adressen werden "
+"beim Speichern aktualisiert."
+
+#: src/Admin/SettingsPage.php:89
+msgid "Name of the calendar feed"
+msgstr "Name des Kalender-Feeds"
+
+#: src/Admin/SettingsPage.php:89
+msgid "The iCalendar file below the event list address, for example feed.ics."
+msgstr ""
+"Die iCalendar-Datei unterhalb der Adresse der Terminliste, zum Beispiel "
+"feed.ics."
+
+#: src/Admin/SettingsPage.php:93
+msgid "Appearance"
+msgstr "Erscheinungsbild"
+
+#: src/Admin/SettingsPage.php:95
+msgid ""
+"The basic style only arranges the content. \"Schallwende\" adds the look of "
+"the club website (light and dark); it uses the colours of the theme when the"
+" theme defines them."
+msgstr ""
+"Der Basisstil ordnet nur die Inhalte an. „Schallwende“ fügt das Aussehen der"
+" Vereinswebsite hinzu (hell und dunkel) und nutzt die Farben des Themes, "
+"wenn es sie definiert."
+
+#: src/Admin/SettingsPage.php:97
+msgid "Basic (layout only)"
+msgstr "Basis (nur Anordnung)"
+
+#: src/Admin/SettingsPage.php:98
+msgid "Schallwende"
+msgstr "Schallwende"
+
+#: src/Admin/SettingsPage.php:106
+msgid ""
+"Nothing is loaded from a map service: the event page only links to "
+"OpenStreetMap."
+msgstr ""
+"Von einem Kartendienst wird nichts geladen: Die Terminseite verlinkt nur auf"
+" OpenStreetMap."
+
+#: src/Admin/SettingsPage.php:108
+msgid "Link to OpenStreetMap"
+msgstr "Link zu OpenStreetMap"
+
+#: src/Admin/SettingsPage.php:109
+msgid "No map link"
+msgstr "Kein Kartenlink"
+
+#: src/Admin/SettingsPage.php:112
+msgid "Label for club events"
+msgstr "Beschriftung für Vereinsveranstaltungen"
+
+#: src/Admin/SettingsPage.php:112
+msgid ""
+"Shown on events marked as club events. Leave empty for the default text."
+msgstr ""
+"Wird bei Vereinsveranstaltungen angezeigt. Leer lassen für den Standardtext."
+
+#: src/Admin/SettingsPage.php:113
+msgid "Club category"
+msgstr "Vereinskategorie"
+
+#: src/Admin/SettingsPage.php:113
+msgid ""
+"Address (slug) of the category that marks club events when importing. Leave "
+"empty to turn this off."
+msgstr ""
+"Adresse (Slug) der Kategorie, die beim Import Vereinsveranstaltungen "
+"kennzeichnet. Leer lassen, um dies abzuschalten."
+
+#: src/Admin/SettingsPage.php:114
+msgid "Delete data when uninstalling"
+msgstr "Daten beim Deinstallieren löschen"
+
+#: src/Admin/SettingsPage.php:114
+msgid ""
+"When the plugin is deleted, also delete all events, venues and categories. "
+"Off by default; use an export as a backup first."
+msgstr ""
+"Beim Löschen des Plugins auch alle Termine, Orte und Kategorien löschen. "
+"Standardmäßig aus; erstelle vorher einen Export als Sicherung."
+
+#: src/Admin/SettingsPage.php:162
+msgid "Yes"
+msgstr "Ja"
+
+#: src/Admin/SettingsPage.php:189
+msgid "You are not allowed to change these settings."
+msgstr "Du darfst diese Einstellungen nicht ändern."
+
+#: src/Admin/SettingsPage.php:192
+msgid "Event settings"
+msgstr "Termineinstellungen"
+
+#. translators: 1: address, 2: page title
+#: src/Admin/SettingsPage.php:223
+msgid ""
+"A page \"%2$s\" already uses the address /%1$s/. The event list takes that "
+"address, so the page can no longer be reached. Rename the page address or "
+"choose another address for the event list."
+msgstr ""
+"Die Seite „%2$s“ verwendet bereits die Adresse /%1$s/. Die Terminliste "
+"belegt diese Adresse, die Seite ist dann nicht mehr erreichbar. Ändere die "
+"Adresse der Seite oder wähle eine andere Adresse für die Terminliste."
+
+#: src/Admin/VenueList.php:49
+msgid "Name"
+msgstr "Name"
+
+#: src/Admin/VenueList.php:50 src/Admin/VenueMetabox.php:85
+msgid "Address"
+msgstr "Adresse"
+
+#: src/Admin/VenueList.php:51 src/functions.php:30
+#: templates/events-list.php:27 blocks/events/edit.js:50
+msgid "Events"
+msgstr "Termine"
+
+#: src/Admin/VenueMetabox.php:74
+msgid "Venue details"
+msgstr "Angaben zum Ort"
+
+#: src/Admin/VenueMetabox.php:91
+msgid ""
+"Street, postcode and city. The address is shown with the event and used for "
+"the map link."
+msgstr ""
+"Straße, Postleitzahl und Ort. Die Adresse wird beim Termin angezeigt und für"
+" den Kartenlink verwendet."
+
+#. translators: %s: list of similar venues
+#: src/Admin/VenueMetabox.php:148
+msgid ""
+"A venue with the same name or address already exists: %s. Please check "
+"whether this is a duplicate."
+msgstr ""
+"Ein Ort mit gleichem Namen oder gleicher Adresse existiert bereits: %s. "
+"Bitte prüfe, ob es sich um eine Dublette handelt."
+
+#: src/Admin/VenuePicker.php:80
+msgid "Search venues"
+msgstr "Orte suchen"
+
+#: src/Admin/VenuePicker.php:81
+msgid "Type a name or the start of an address"
+msgstr "Gib einen Namen oder den Anfang einer Adresse ein"
+
+#: src/Admin/VenuePicker.php:99
+msgid ""
+"There are many venues. Use the search field above (requires JavaScript)."
+msgstr "Es gibt viele Orte. Nutze das Suchfeld oben (benötigt JavaScript)."
+
+#: src/Admin/VenuePicker.php:140
+msgid "An existing venue with the same name and address was used."
+msgstr ""
+"Ein vorhandener Ort mit gleichem Namen und gleicher Adresse wurde verwendet."
+
+#: src/Admin/VenuePicker.php:141
+msgid "The venue was created and selected."
+msgstr "Der Ort wurde angelegt und ausgewählt."
+
+#. translators: 1: venue name, 2: number of events
+#: src/Admin/VenueTrash.php:78
+msgid ""
+"\"%1$s\" is used by %2$d event and was not moved to the Trash. Use "
+"\"Trash…\" in the venue list to decide what happens to the event."
+msgid_plural ""
+"\"%1$s\" is used by %2$d events and was not moved to the Trash. Use "
+"\"Trash…\" in the venue list to decide what happens to the events."
+msgstr[0] ""
+"„%1$s“ wird von %2$d Termin verwendet und wurde nicht in den Papierkorb "
+"gelegt. Entscheide mit „Papierkorb …“ in der Ortsliste, was mit dem Termin "
+"geschieht."
+msgstr[1] ""
+"„%1$s“ wird von %2$d Terminen verwendet und wurde nicht in den Papierkorb "
+"gelegt. Entscheide mit „Papierkorb …“ in der Ortsliste, was mit den Terminen"
+" geschieht."
+
+#: src/Admin/VenueTrash.php:125
+msgid "Trash…"
+msgstr "Papierkorb …"
+
+#: src/Admin/VenueTrash.php:137 src/Admin/VenueTrash.php:160
+msgid "Trash venue"
+msgstr "Ort in den Papierkorb"
+
+#: src/Admin/VenueTrash.php:153 src/Admin/VenueTrash.php:208
+msgid "This venue does not exist or you may not delete it."
+msgstr "Dieser Ort existiert nicht oder du darfst ihn nicht löschen."
+
+#: src/Admin/VenueTrash.php:163
+msgid "No event uses this venue any more."
+msgstr "Kein Termin verwendet diesen Ort mehr."
+
+#. translators: 1: number of events, 2: venue name
+#: src/Admin/VenueTrash.php:168
+msgid ""
+"%1$d event uses the venue \"%2$s\". Name and address will be kept in that "
+"event as free text."
+msgid_plural ""
+"%1$d events use the venue \"%2$s\". Name and address will be kept in those "
+"events as free text."
+msgstr[0] ""
+"%1$d Termin verwendet den Ort „%2$s“. Name und Adresse bleiben in diesem "
+"Termin als Freitext erhalten."
+msgstr[1] ""
+"%1$d Termine verwenden den Ort „%2$s“. Name und Adresse bleiben in diesen "
+"Terminen als Freitext erhalten."
+
+#: src/Admin/VenueTrash.php:193
+msgid "Keep name and address in the events and move the venue to the Trash"
+msgstr ""
+"Name und Adresse in den Terminen behalten und den Ort in den Papierkorb "
+"legen"
+
+#: src/Admin/VenueTrash.php:194
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#. translators: 1: venue name, 2: number of events
+#: src/Admin/VenueTrash.php:221
+msgid ""
+"\"%1$s\" was moved to the Trash. %2$d event now shows the name and address "
+"as free text."
+msgid_plural ""
+"\"%1$s\" was moved to the Trash. %2$d events now show the name and address "
+"as free text."
+msgstr[0] ""
+"„%1$s“ wurde in den Papierkorb gelegt. %2$d Termin zeigt Name und Adresse "
+"jetzt als Freitext."
+msgstr[1] ""
+"„%1$s“ wurde in den Papierkorb gelegt. %2$d Termine zeigen Name und Adresse "
+"jetzt als Freitext."
+
+#. translators: %s: site name
+#: src/Feeds/FeedEndpoint.php:84 src/Feeds/SingleIcs.php:106
+#: src/Transfer/Service.php:88
+msgid "%s – Events"
+msgstr "%s – Termine"
+
+#. translators: %s: performers
+#: src/Feeds/IcalEvent.php:103
+msgid "With: %s"
+msgstr "Mit: %s"
+
+#. translators: %s: admission
+#: src/Feeds/IcalEvent.php:108
+msgid "Admission: %s"
+msgstr "Eintritt: %s"
+
+#: src/Frontend/Archive.php:95
+msgid "Event archive"
+msgstr "Terminarchiv"
+
+#: src/Frontend/Archive.php:96
+msgid "Lists upcoming and past events with filters."
+msgstr "Listet kommende und vergangene Termine mit Filtern."
+
+#: src/Frontend/Renderer.php:349
+msgid "Club events"
+msgstr "Vereinsveranstaltungen"
+
+#: src/Frontend/Renderer.php:445
+msgid "← Previous"
+msgstr "← Zurück"
+
+#: src/Frontend/Renderer.php:446
+msgid "Next →"
+msgstr "Weiter →"
+
+#: src/Frontend/Single.php:48
+msgid "Single event"
+msgstr "Einzelner Termin"
+
+#: src/Frontend/Single.php:49
+msgid "Shows one event with date, venue, tickets and description."
+msgstr "Zeigt einen Termin mit Datum, Ort, Tickets und Beschreibung."
+
+#: src/Frontend/SingleRenderer.php:115
+msgid "Register by email"
+msgstr "Per E-Mail anmelden"
+
+#: src/Frontend/SingleRenderer.php:115
+msgid "Tickets"
+msgstr "Tickets"
+
+#: src/Frontend/SingleRenderer.php:168
+msgid "This event is cancelled."
+msgstr "Diese Veranstaltung fällt aus."
+
+#: src/Frontend/SingleRenderer.php:169
+msgid "This event is sold out."
+msgstr "Diese Veranstaltung ist ausverkauft."
+
+#: src/Frontend/SingleRenderer.php:170
+msgid "The programme of this event has changed."
+msgstr "Das Programm dieser Veranstaltung hat sich geändert."
+
+#: src/Frontend/SingleRenderer.php:171
+msgid "This event has been postponed."
+msgstr "Diese Veranstaltung wurde verschoben."
+
+#: src/functions.php:22
+msgid "Home"
+msgstr "Startseite"
+
+#: src/Meta/Notice.php:24
+msgid "Cancelled"
+msgstr "Fällt aus"
+
+#: src/Meta/Notice.php:25
+msgid "Sold out"
+msgstr "Ausverkauft"
+
+#: src/Meta/Notice.php:26
+msgid "Programme change"
+msgstr "Programmänderung"
+
+#: src/Meta/Notice.php:27
+msgid "Postponed"
+msgstr "Verschoben"
+
+#: src/Meta/Validation.php:60
+msgid "The start date is not a valid date."
+msgstr "Das Startdatum ist kein gültiges Datum."
+
+#: src/Meta/Validation.php:67
+msgid "The end date is not a valid date. It was set to the start date."
+msgstr ""
+"Das Enddatum ist kein gültiges Datum. Es wurde auf das Startdatum gesetzt."
+
+#: src/Meta/Validation.php:70
+msgid "The end date is before the start. It was set to the start date."
+msgstr ""
+"Das Enddatum liegt vor dem Beginn. Es wurde auf das Startdatum gesetzt."
+
+#: src/Meta/Validation.php:86
+msgid "The start time is not a valid time and was removed."
+msgstr "Die Startzeit ist keine gültige Uhrzeit und wurde entfernt."
+
+#: src/Meta/Validation.php:90
+msgid "The end time is not a valid time and was removed."
+msgstr "Die Endzeit ist keine gültige Uhrzeit und wurde entfernt."
+
+#: src/Meta/Validation.php:94
+msgid "An end time needs a start time. The end time was removed."
+msgstr "Eine Endzeit braucht eine Startzeit. Die Endzeit wurde entfernt."
+
+#: src/Meta/Validation.php:105
+msgid ""
+"The end is before the start. For events past midnight, please set the end "
+"date to the following day."
+msgstr ""
+"Das Ende liegt vor dem Beginn. Bei Terminen über Mitternacht setze bitte das"
+" Enddatum auf den Folgetag."
+
+#: src/Meta/Validation.php:114
+msgid "The selected venue does not exist and was removed."
+msgstr "Der gewählte Ort existiert nicht und wurde entfernt."
+
+#: src/Meta/Validation.php:142
+msgid ""
+"The ticket link must start with http://, https:// or mailto: and was "
+"removed."
+msgstr ""
+"Der Ticket-Link muss mit http://, https:// oder mailto: beginnen und wurde "
+"entfernt."
+
+#: src/Meta/Validation.php:153
+msgid ""
+"Some info links were removed: only http:// and https:// addresses are "
+"allowed (at most 8 links)."
+msgstr ""
+"Einige Info-Links wurden entfernt: Erlaubt sind nur Adressen mit http:// und"
+" https:// (höchstens 8 Links)."
+
+#: src/PostTypes/CategoryTaxonomy.php:30
+msgctxt "taxonomy general name"
+msgid "Categories"
+msgstr "Kategorien"
+
+#: src/PostTypes/CategoryTaxonomy.php:31
+msgctxt "taxonomy singular name"
+msgid "Category"
+msgstr "Kategorie"
+
+#: src/PostTypes/CategoryTaxonomy.php:32
+msgid "Categories"
+msgstr "Kategorien"
+
+#: src/PostTypes/CategoryTaxonomy.php:33
+msgid "All Categories"
+msgstr "Alle Kategorien"
+
+#: src/PostTypes/CategoryTaxonomy.php:34
+msgid "Edit Category"
+msgstr "Kategorie bearbeiten"
+
+#: src/PostTypes/CategoryTaxonomy.php:35
+msgid "Add New Category"
+msgstr "Neue Kategorie hinzufügen"
+
+#: src/PostTypes/CategoryTaxonomy.php:36
+msgid "Search Categories"
+msgstr "Kategorien suchen"
+
+#: src/PostTypes/CategoryTaxonomy.php:37
+msgid "No categories found."
+msgstr "Keine Kategorien gefunden."
+
+#: src/PostTypes/EventPostType.php:31
+msgctxt "post type general name"
+msgid "Events"
+msgstr "Termine"
+
+#: src/PostTypes/EventPostType.php:32
+msgctxt "post type singular name"
+msgid "Event"
+msgstr "Termin"
+
+#: src/PostTypes/EventPostType.php:33
+msgctxt "admin menu"
+msgid "Events"
+msgstr "Termine"
+
+#: src/PostTypes/EventPostType.php:34
+msgctxt "event"
+msgid "Add New"
+msgstr "Neu hinzufügen"
+
+#: src/PostTypes/EventPostType.php:35
+msgid "Add New Event"
+msgstr "Neuen Termin hinzufügen"
+
+#: src/PostTypes/EventPostType.php:36
+msgid "New Event"
+msgstr "Neuer Termin"
+
+#: src/PostTypes/EventPostType.php:37
+msgid "Edit Event"
+msgstr "Termin bearbeiten"
+
+#: src/PostTypes/EventPostType.php:38
+msgid "View Event"
+msgstr "Termin ansehen"
+
+#: src/PostTypes/EventPostType.php:39
+msgid "View Events"
+msgstr "Termine ansehen"
+
+#: src/PostTypes/EventPostType.php:40
+msgid "All Events"
+msgstr "Alle Termine"
+
+#: src/PostTypes/EventPostType.php:41
+msgid "Search Events"
+msgstr "Termine suchen"
+
+#: src/PostTypes/EventPostType.php:42
+msgid "No events found."
+msgstr "Keine Termine gefunden."
+
+#: src/PostTypes/EventPostType.php:43
+msgid "No events found in Trash."
+msgstr "Keine Termine im Papierkorb gefunden."
+
+#: src/PostTypes/EventPostType.php:44
+msgid "Event Archive"
+msgstr "Terminarchiv"
+
+#: src/PostTypes/VenuePostType.php:27
+msgctxt "post type general name"
+msgid "Venues"
+msgstr "Orte"
+
+#: src/PostTypes/VenuePostType.php:28
+msgctxt "post type singular name"
+msgid "Venue"
+msgstr "Ort"
+
+#: src/PostTypes/VenuePostType.php:29
+msgctxt "admin menu"
+msgid "Venues"
+msgstr "Orte"
+
+#: src/PostTypes/VenuePostType.php:30
+msgctxt "venue"
+msgid "Add New"
+msgstr "Neu hinzufügen"
+
+#: src/PostTypes/VenuePostType.php:31
+msgid "Add New Venue"
+msgstr "Neuen Ort hinzufügen"
+
+#: src/PostTypes/VenuePostType.php:32
+msgid "New Venue"
+msgstr "Neuer Ort"
+
+#: src/PostTypes/VenuePostType.php:33
+msgid "Edit Venue"
+msgstr "Ort bearbeiten"
+
+#: src/PostTypes/VenuePostType.php:34
+msgid "View Venue"
+msgstr "Ort ansehen"
+
+#: src/PostTypes/VenuePostType.php:35
+msgid "Venues"
+msgstr "Orte"
+
+#: src/PostTypes/VenuePostType.php:36
+msgid "Search Venues"
+msgstr "Orte suchen"
+
+#: src/PostTypes/VenuePostType.php:37
+msgid "No venues found."
+msgstr "Keine Orte gefunden."
+
+#: src/PostTypes/VenuePostType.php:38
+msgid "No venues found in Trash."
+msgstr "Keine Orte im Papierkorb gefunden."
+
+#: src/Transfer/ArchiveReader.php:80 src/Transfer/ArchiveReader.php:195
+#: src/Transfer/ArchiveReader.php:210 src/Transfer/ArchiveReader.php:219
+msgid "The file is too large."
+msgstr "Die Datei ist zu groß."
+
+#: src/Transfer/ArchiveReader.php:183 src/Transfer/Exporter.php:114
+msgid "The PHP zip extension is not available on this server."
+msgstr "Die PHP-Erweiterung „zip“ ist auf diesem Server nicht verfügbar."
+
+#: src/Transfer/ArchiveReader.php:189
+msgid "The ZIP archive could not be opened."
+msgstr "Das ZIP-Archiv konnte nicht geöffnet werden."
+
+#. translators: %s: file name inside the archive
+#: src/Transfer/ArchiveReader.php:204
+msgid "The archive does not contain %s."
+msgstr "Das Archiv enthält %s nicht."
+
+#: src/Transfer/ArchiveReader.php:245
+msgid "The file is not valid JSON."
+msgstr "Die Datei ist kein gültiges JSON."
+
+#: src/Transfer/ArchiveReader.php:251
+msgid "This is not a DinkyCal export file."
+msgstr "Das ist keine DinkyCal-Exportdatei."
+
+#. translators: %d: format version of the file
+#: src/Transfer/ArchiveReader.php:260
+msgid "The export format version %d is not supported."
+msgstr "Die Version %d des Exportformats wird nicht unterstützt."
+
+#. translators: %s: name of the missing section
+#: src/Transfer/ArchiveReader.php:268
+msgid "The file has no \"%s\" section."
+msgstr "Die Datei hat keinen Abschnitt „%s“."
+
+#: src/Transfer/Exporter.php:136
+msgid "The export could not be encoded."
+msgstr "Der Export konnte nicht kodiert werden."
+
+#. translators: %s: file path
+#. translators: %s: file name
+#: src/Transfer/Exporter.php:142 src/Transfer/Service.php:97
+msgid "The file %s could not be written."
+msgstr "Die Datei %s konnte nicht geschrieben werden."
+
+#. translators: %s: file name
+#: src/Transfer/Exporter.php:385
+msgid "The archive %s could not be created."
+msgstr "Das Archiv %s konnte nicht erstellt werden."
+
+#. translators: %s: file name
+#: src/Transfer/Exporter.php:403
+msgid "The archive %s could not be written."
+msgstr "Das Archiv %s konnte nicht geschrieben werden."
+
+#: src/Transfer/Importer.php:124
+msgid "Not an event record."
+msgstr "Kein Termin-Datensatz."
+
+#: src/Transfer/Importer.php:381
+msgid "The event has no title."
+msgstr "Der Termin hat keinen Titel."
+
+#: src/Transfer/Importer.php:387
+msgid "The start date is missing or not a valid YYYY-MM-DD date."
+msgstr ""
+"Das Startdatum fehlt oder ist kein gültiges Datum im Format JJJJ-MM-TT."
+
+#: src/Transfer/Importer.php:393
+msgid "The end date lies before the start date."
+msgstr "Das Enddatum liegt vor dem Startdatum."
+
+#: src/Transfer/Importer.php:453
+msgid "some info links"
+msgstr "einige Info-Links"
+
+#: src/Transfer/Importer.php:465
+msgid "Website"
+msgstr "Website"
+
+#: src/Transfer/Importer.php:731
+msgid "unreadable or too large"
+msgstr "nicht lesbar oder zu groß"
+
+#: src/Transfer/Importer.php:737
+msgid "checksum mismatch"
+msgstr "Prüfsumme stimmt nicht"
+
+#: src/Transfer/Importer.php:743
+msgid "not a valid image"
+msgstr "kein gültiges Bild"
+
+#: src/Transfer/Importer.php:775
+msgid "unusable file name"
+msgstr "unbrauchbarer Dateiname"
+
+#: src/Transfer/Importer.php:800
+msgid "name collision"
+msgstr "Namenskollision"
+
+#: src/Transfer/Report.php:25
+msgid "Category without a name skipped"
+msgstr "Kategorie ohne Namen übersprungen"
+
+#: src/Transfer/Report.php:26
+msgid "Venue without a name skipped"
+msgstr "Ort ohne Namen übersprungen"
+
+#: src/Transfer/Report.php:27
+msgid "Category not found in the file; the event has none"
+msgstr "Kategorie nicht in der Datei gefunden; der Termin hat keine"
+
+#: src/Transfer/Report.php:28
+msgid "Venue not found in the file; the event has no venue"
+msgstr "Ort nicht in der Datei gefunden; der Termin hat keinen Ort"
+
+#: src/Transfer/Report.php:29
+msgid "Link removed (only http:// and https:// addresses are allowed)"
+msgstr "Link entfernt (erlaubt sind nur Adressen mit http:// und https://)"
+
+#: src/Transfer/Report.php:30
+msgid "Unknown notice removed"
+msgstr "Unbekannten Hinweis entfernt"
+
+#: src/Transfer/Report.php:31
+msgid "Invalid or unusable time removed"
+msgstr "Ungültige oder unbrauchbare Uhrzeit entfernt"
+
+#: src/Transfer/Report.php:32
+msgid "Tour key removed (it is not a 16-character hexadecimal key)"
+msgstr "Tour-Schlüssel entfernt (er ist kein 16-stelliger Hex-Schlüssel)"
+
+#: src/Transfer/Report.php:33
+msgid "Image not imported"
+msgstr "Bild nicht importiert"
+
+#: src/Transfer/Report.php:34
+msgid ""
+"A different image was already there: the new one got a name with a checksum"
+msgstr ""
+"Es gab schon ein anderes Bild: Das neue hat einen Namen mit Prüfsumme "
+"bekommen"
+
+#: src/Transfer/Report.php:35
+msgid "Image is not part of the archive and not in the media library"
+msgstr "Das Bild ist nicht im Archiv und nicht in der Mediathek"
+
+#: src/Transfer/Report.php:47
+msgid "Categories created"
+msgstr "Kategorien angelegt"
+
+#: src/Transfer/Report.php:48
+msgid "Categories already there"
+msgstr "Kategorien bereits vorhanden"
+
+#: src/Transfer/Report.php:49
+msgid "Venues created"
+msgstr "Orte angelegt"
+
+#: src/Transfer/Report.php:50
+msgid "Venues already there"
+msgstr "Orte bereits vorhanden"
+
+#: src/Transfer/Report.php:51
+msgid "Venues turned into free text (placeholder or no address)"
+msgstr "Orte in Freitext umgewandelt (Platzhalter oder keine Adresse)"
+
+#: src/Transfer/Report.php:52
+msgid "Events created"
+msgstr "Termine angelegt"
+
+#: src/Transfer/Report.php:53
+msgid "Events already there (left alone)"
+msgstr "Termine bereits vorhanden (unberührt)"
+
+#: src/Transfer/Report.php:54
+msgid "Images added to the media library"
+msgstr "Bilder zur Mediathek hinzugefügt"
+
+#: src/Transfer/Report.php:55
+msgid "Images already there"
+msgstr "Bilder bereits vorhanden"
+
+#: src/Transfer/Report.php:56
+msgid "Images stored under a new name"
+msgstr "Bilder unter neuem Namen gespeichert"
+
+#: src/Transfer/Report.php:57
+msgid "Images that could not be imported"
+msgstr "Bilder, die nicht importiert werden konnten"
+
+#: src/Transfer/Report.php:58
+msgid "Images missing from the archive"
+msgstr "Bilder, die im Archiv fehlen"
+
+#: src/Transfer/Report.php:86
+msgid "Not imported"
+msgstr "Nicht importiert"
+
+#: src/Transfer/Report.php:120
+msgid "ID in the file"
+msgstr "ID in der Datei"
+
+#. translators: %s: folder path
+#: src/Transfer/Storage.php:83
+msgid "The folder %s could not be created."
+msgstr "Der Ordner %s konnte nicht angelegt werden."
+
+#. translators: %s: folder path
+#: src/Transfer/Storage.php:88
+msgid "The folder %s is not writable."
+msgstr "Der Ordner %s ist nicht beschreibbar."
+
+#. translators: %s: event title
+#: templates/event-card.php:42 templates/event-item.php:52
+#: templates/event-next.php:47
+msgid "Details: %s"
+msgstr "Details: %s"
+
+#. translators: %s: event title
+#: templates/event-card.php:42 templates/event-item.php:52
+msgid "Info →"
+msgstr "Info →"
+
+#: templates/event-next.php:18 blocks/next-event/edit.js:54
+msgid "Next event"
+msgstr "Nächster Termin"
+
+#. translators: %s: event title
+#: templates/event-next.php:47
+msgid "Details"
+msgstr "Details"
+
+#: templates/event-single.php:72
+msgid "Time"
+msgstr "Zeit"
+
+#: templates/event-single.php:84
+msgid "With"
+msgstr "Mit"
+
+#: templates/event-single.php:92
+msgid "Info"
+msgstr "Info"
+
+#: templates/event-single.php:106
+msgid "Find the venue on a map (OpenStreetMap)"
+msgstr "Ort auf der Karte suchen (OpenStreetMap)"
+
+#: templates/event-single.php:111
+msgid "Join in"
+msgstr "Dabei sein"
+
+#: templates/event-single.php:113
+msgid "Add to calendar"
+msgstr "Zum Kalender hinzufügen"
+
+#: templates/event-single.php:118
+msgid "← All events"
+msgstr "← Alle Termine"
+
+#: templates/event-single.php:124
+msgid "More events"
+msgstr "Weitere Termine"
+
+#: templates/events-chips.php:14
+msgid "Filter events"
+msgstr "Termine filtern"
+
+#: templates/events-chips.php:19
+msgid "Reset filters"
+msgstr "Filter zurücksetzen"
+
+#: templates/events-filter.php:16
+msgid "Search events"
+msgstr "Termine suchen"
+
+#: templates/events-filter.php:22
+msgid "Search"
+msgstr "Suchen"
+
+#: templates/events-filter.php:42
+msgid "To"
+msgstr "Bis"
+
+#: templates/events-filter.php:45
+msgid "Show events"
+msgstr "Termine anzeigen"
+
+#: templates/events-list.php:35
+msgid "There are currently no events."
+msgstr "Zurzeit gibt es keine Termine."
+
+#: templates/events-list.php:37
+msgid "Show all events"
+msgstr "Alle Termine anzeigen"
+
+#: templates/events-list.php:56
+msgid "Subscribe to the calendar (iCal)"
+msgstr "Kalender abonnieren (iCal)"
+
+#: templates/events-pagination.php:14
+msgid "Pages"
+msgstr "Seiten"
+
+#: blocks/event-single/edit.js:18
+msgid ""
+"Title, date, venue, performers, tickets, description and further events of "
+"the event are shown here."
+msgstr ""
+"Hier erscheinen Titel, Datum, Ort, Mitwirkende, Tickets, Beschreibung und "
+"weitere Termine des Termins."
+
+#: blocks/event/edit.js:19
+msgid "(no title)"
+msgstr "(kein Titel)"
+
+#: blocks/event/edit.js:71
+msgid ""
+"This event is not public (draft, trashed or deleted). The page shows nothing"
+" here."
+msgstr ""
+"Dieser Termin ist nicht öffentlich (Entwurf, im Papierkorb oder gelöscht). "
+"Die Seite zeigt hier nichts an."
+
+#: blocks/event/edit.js:74
+msgid "Choose an event in the sidebar."
+msgstr "Wähle in der Seitenleiste einen Termin."
+
+#: blocks/event/edit.js:84 blocks/event/edit.js:86
+msgid "Event"
+msgstr "Termin"
+
+#: blocks/event/edit.js:87
+msgid "Type to search the title."
+msgstr "Tippe, um den Titel zu suchen."
+
+#: blocks/event/edit.js:93 blocks/events/edit.js:88
+#: blocks/next-event/edit.js:68
+msgid "Show performers"
+msgstr "Mitwirkende anzeigen"
+
+#: blocks/event/edit.js:94 blocks/events/edit.js:89
+msgid "Show featured image"
+msgstr "Beitragsbild anzeigen"
+
+#: blocks/event/edit.js:95 blocks/events/edit.js:90
+msgid "Show \"Info\" link"
+msgstr "„Info“-Link anzeigen"
+
+#: blocks/event/edit.js:97 blocks/next-event/edit.js:71
+msgid "Heading level of the title"
+msgstr "Überschriftenebene des Titels"
+
+#: blocks/events/edit.js:52
+msgid "Show"
+msgstr "Anzeigen"
+
+#: blocks/events/edit.js:68
+msgid "Number of events"
+msgstr "Anzahl der Termine"
+
+#: blocks/events/edit.js:79
+msgid "Layout"
+msgstr "Darstellung"
+
+#: blocks/events/edit.js:82
+msgid "List"
+msgstr "Liste"
+
+#: blocks/events/edit.js:83
+msgid "Cards"
+msgstr "Karten"
+
+#: blocks/events/edit.js:94
+msgid "Filters and pages"
+msgstr "Filter und Seiten"
+
+#: blocks/events/edit.js:95
+msgid "Show filter links and date range"
+msgstr "Filterlinks und Zeitraum anzeigen"
+
+#: blocks/events/edit.js:96
+msgid "Show search field"
+msgstr "Suchfeld anzeigen"
+
+#: blocks/events/edit.js:97
+msgid "Show page links"
+msgstr "Seitenlinks anzeigen"
+
+#: blocks/next-event/edit.js:56
+msgid "Label above the card"
+msgstr "Beschriftung über der Karte"
+
+#: blocks/next-event/edit.js:57
+msgid "Leave empty for \"Next event\"."
+msgstr "Leer lassen für „Nächster Termin“."
+
+#: blocks/next-event/edit.js:69
+msgid "Show \"Details\" button"
+msgstr "Button „Details“ anzeigen"
+
+#: blocks/next-event/edit.js:85
+msgid ""
+"There is no upcoming event. The page shows nothing here until there is one."
+msgstr ""
+"Es gibt keinen kommenden Termin. Die Seite zeigt hier nichts an, bis es "
+"einen gibt."
+
+#: blocks/event-single/block.json
+msgctxt "block title"
+msgid "Event details"
+msgstr "Termindetails"
+
+#: blocks/event-single/block.json
+msgctxt "block description"
+msgid ""
+"The detail page of the current event: date, venue, performers, tickets, "
+"description and further events. Meant for the single event template."
+msgstr ""
+"Die Detailseite des aktuellen Termins: Datum, Ort, Mitwirkende, Tickets, "
+"Beschreibung und weitere Termine. Gedacht für die Vorlage „Einzelner "
+"Termin“."
+
+#: blocks/event/block.json
+msgctxt "block title"
+msgid "Single event"
+msgstr "Einzelner Termin"
+
+#: blocks/event/block.json
+msgctxt "block description"
+msgid ""
+"One chosen event as a compact card. Same output as the [dinkycal_event] "
+"shortcode."
+msgstr ""
+"Ein ausgewählter Termin als kompakte Karte. Gleiche Ausgabe wie der "
+"Shortcode [dinkycal_event]."
+
+#: blocks/event/block.json
+msgctxt "block keyword"
+msgid "event"
+msgstr "Termin"
+
+#: blocks/event/block.json
+msgctxt "block keyword"
+msgid "date"
+msgstr "Datum"
+
+#: blocks/event/block.json
+msgctxt "block keyword"
+msgid "concert"
+msgstr "Konzert"
+
+#: blocks/events/block.json
+msgctxt "block title"
+msgid "Events"
+msgstr "Termine"
+
+#: blocks/events/block.json
+msgctxt "block description"
+msgid ""
+"A list of upcoming or past events. Same output as the [dinkycal_events] "
+"shortcode."
+msgstr ""
+"Eine Liste kommender oder vergangener Termine. Gleiche Ausgabe wie der "
+"Shortcode [dinkycal_events]."
+
+#: blocks/events/block.json blocks/next-event/block.json
+msgctxt "block keyword"
+msgid "events"
+msgstr "Termine"
+
+#: blocks/events/block.json
+msgctxt "block keyword"
+msgid "calendar"
+msgstr "Kalender"
+
+#: blocks/events/block.json
+msgctxt "block keyword"
+msgid "dates"
+msgstr "Termine"
+
+#: blocks/next-event/block.json
+msgctxt "block title"
+msgid "Next event"
+msgstr "Nächster Termin"
+
+#: blocks/next-event/block.json
+msgctxt "block description"
+msgid ""
+"A highlighted card with the next upcoming event that is not cancelled, for "
+"example on the home page. Shows nothing when there is no event."
+msgstr ""
+"Eine hervorgehobene Karte mit dem nächsten kommenden Termin, der nicht "
+"abgesagt ist, zum Beispiel auf der Startseite. Zeigt nichts an, wenn es "
+"keinen Termin gibt."
+
+#: blocks/next-event/block.json
+msgctxt "block keyword"
+msgid "next"
+msgstr "nächster"
+
+#: blocks/next-event/block.json
+msgctxt "block keyword"
+msgid "hero"
+msgstr "Hero"
+
+#: blocks/next-event/block.json
+msgctxt "block keyword"
+msgid "highlight"
+msgstr "Hervorhebung"

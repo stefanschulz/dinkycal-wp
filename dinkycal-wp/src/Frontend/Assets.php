@@ -8,6 +8,7 @@
 namespace Dinkycal\WP\Frontend;
 
 use Dinkycal\WP\Admin\EventMetabox;
+use Dinkycal\WP\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -18,6 +19,7 @@ final class Assets {
 
 	public const STYLE_HANDLE        = 'dinkycal';
 	public const SINGLE_STYLE_HANDLE = 'dinkycal-single';
+	public const SKIN_HANDLE         = 'dinkycal-skin';
 
 	/**
 	 * Enqueue the stylesheet (idempotent).
@@ -33,6 +35,29 @@ final class Assets {
 		}
 
 		wp_enqueue_style( self::STYLE_HANDLE, DINKYCAL_URL . 'assets/css/dinkycal.css', array(), EventMetabox::asset_version( 'assets/css/dinkycal.css' ) );
+		self::enqueue_skin();
+	}
+
+	/**
+	 * Enqueue the chosen skin on top of the basic stylesheet (Settings > Appearance; filter `dinkycal_skin`).
+	 *
+	 * @param bool $single Whether the stylesheet of the detail page is loaded as well.
+	 */
+	private static function enqueue_skin( bool $single = false ): void {
+		/**
+		 * Filters the skin: `none` or `schallwende`.
+		 *
+		 * @param string $skin Skin from the settings.
+		 */
+		$skin = apply_filters( 'dinkycal_skin', (string) Settings::get( 'skin' ) );
+
+		if ( 'schallwende' !== $skin ) {
+			return;
+		}
+
+		// The skin comes last so that it wins over the layout of the detail page.
+		wp_deregister_style( self::SKIN_HANDLE );
+		wp_enqueue_style( self::SKIN_HANDLE, DINKYCAL_URL . 'assets/css/skin-schallwende.css', $single ? array( self::STYLE_HANDLE, self::SINGLE_STYLE_HANDLE ) : array( self::STYLE_HANDLE ), EventMetabox::asset_version( 'assets/css/skin-schallwende.css' ) );
 	}
 
 	/**
@@ -45,5 +70,6 @@ final class Assets {
 		}
 
 		wp_enqueue_style( self::SINGLE_STYLE_HANDLE, DINKYCAL_URL . 'assets/css/dinkycal-single.css', array( self::STYLE_HANDLE ), EventMetabox::asset_version( 'assets/css/dinkycal-single.css' ) );
+		self::enqueue_skin( true );
 	}
 }

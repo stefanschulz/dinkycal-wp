@@ -34,3 +34,16 @@ docker compose -f .docker/docker-compose.yml up -d # Dev-Stack, Details: .docker
 ## Struktur
 
 Siehe [PLAN.md §3](PLAN.md). Stand M0: `Plugin`, `Activator`, `Capabilities`, `Time`, `Settings/Settings`, `PostTypes/{EventPostType,VenuePostType,CategoryTaxonomy}`, `uninstall.php`.
+
+## Übersetzung (de_DE)
+
+Quelltext-Strings sind Englisch (Textdomain `dinkycal`). Neu erzeugen nach Änderungen an Texten (im Docker-Stack, Pfade im Container):
+
+```bash
+docker compose -f .docker/docker-compose.yml run --rm -T wpcli wp i18n make-pot /var/www/html/wp-content/plugins/dinkycal-wp /var/www/html/wp-content/plugins/dinkycal-wp/languages/dinkycal.pot --domain=dinkycal
+python bin/de_DE_translations.py
+docker compose -f .docker/docker-compose.yml run --rm -T wpcli wp i18n make-mo /var/www/html/wp-content/plugins/dinkycal-wp/languages
+docker compose -f .docker/docker-compose.yml run --rm -T wpcli wp i18n make-json /var/www/html/wp-content/plugins/dinkycal-wp/languages --no-purge
+```
+
+Neue Strings zuerst in `bin/de_DE_translations.py` übersetzen; `TranslationTest` schlägt bei unübersetzten Einträgen und fehlenden Platzhaltern an. Unter Git Bash `MSYS_NO_PATHCONV=1` setzen, sonst werden Container-Pfade umgeschrieben.

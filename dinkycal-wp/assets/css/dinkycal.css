@@ -47,6 +47,7 @@
 
 .dinkycal-event-title {
 	margin: 0 0.5em 0 0;
+	overflow-wrap: anywhere;
 	display: inline;
 	font-size: 1.15em;
 }

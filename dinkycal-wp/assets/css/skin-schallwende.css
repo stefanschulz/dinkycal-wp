@@ -1,0 +1,420 @@
+/*
+ * DinkyCal WP - skin "Schallwende" (optional; Settings > Design).
+ *
+ * Derived from the click dummy (vorschau/style.css). Colours come from the theme variables --bg, --bg2, --panel,
+ * --line, --text, --muted, --strong, --cyan, --cyan-l, --yellow when the theme defines them (a theme that
+ * switches to dark changes them itself); otherwise the fallback values below apply: light, and dark when the
+ * theme sets data-theme="dark" on <html>. The skin never guesses from prefers-color-scheme because it does
+ * not know whether the theme follows it.
+ * No fonts, images or other files are loaded.
+ */
+:root {
+	--dk-bg2: var(--bg2, #e6f3f9);
+	--dk-panel: var(--panel, #fff);
+	--dk-line: var(--line, #d3e4ec);
+	--dk-text: var(--text, #0e2330);
+	--dk-muted: var(--muted, #4b6574);
+	--dk-strong: var(--strong, #0b3a52);
+	--dk-accent: var(--cyan, #25a6cd);
+	--dk-link: var(--cyan-l, #0f6e94);
+	--dk-yellow: var(--yellow, #fc3);
+	--dk-on-yellow: #0a1a22;
+	--dk-red: #c62828;
+	--dk-radius: var(--r, 14px);
+	--dk-mono: var(--mono, ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace);
+}
+
+:root[data-theme="dark"] {
+	--dk-bg2: var(--bg2, #0b2230);
+	--dk-panel: var(--panel, #0d2938);
+	--dk-line: var(--line, #1b4257);
+	--dk-text: var(--text, #e6f1f6);
+	--dk-muted: var(--muted, #9db6c2);
+	--dk-strong: var(--strong, #e6f1f6);
+	--dk-link: var(--cyan-l, #6fd3f0);
+}
+
+.dinkycal-events,
+.dinkycal-event-single,
+.dinkycal-next,
+.dinkycal-card {
+	--dinkycal-border: var(--dk-line);
+	--dinkycal-gap: 1rem;
+}
+
+/* Panels bring their own text colour so that they stay readable when the theme does not switch to dark. */
+.dinkycal-facts,
+.dinkycal-event-actions,
+.dinkycal-next,
+.dinkycal-card {
+	color: var(--dk-text);
+}
+
+.dinkycal-event-actions h2,
+.dinkycal-event-actions .dinkycal-back {
+	color: var(--dk-strong);
+}
+
+.dinkycal-event-actions .dinkycal-back,
+.dinkycal-event-actions a:not(.dinkycal-btn) {
+	color: var(--dk-link);
+}
+
+.dinkycal-events a,
+.dinkycal-event-single a:not(.dinkycal-btn),
+.dinkycal-next a:not(.dinkycal-btn) {
+	color: var(--dk-link);
+}
+
+.dinkycal-events a:focus-visible,
+.dinkycal-event-single a:focus-visible,
+.dinkycal-next a:focus-visible {
+	outline: 3px solid var(--dk-yellow);
+	outline-offset: 2px;
+}
+
+/* Timeline (.timeline) */
+.dinkycal-event-list {
+	border-top: 1px solid var(--dk-line);
+}
+
+.dinkycal-event-list > .dinkycal-event {
+	display: grid;
+	grid-template-columns: 150px minmax(0, 1fr) auto;
+	gap: 1.6rem;
+	align-items: center;
+	padding: 1.5rem 0.5rem;
+	border-bottom: 1px solid var(--dk-line);
+	transition: background 0.2s;
+}
+
+.dinkycal-event-list > .dinkycal-event:hover {
+	background: linear-gradient(90deg, rgba(37, 166, 205, 0.12), transparent);
+}
+
+.dinkycal-event-datebox {
+	flex-basis: auto;
+	align-items: flex-start;
+	text-align: left;
+	font-family: var(--dk-mono);
+	line-height: 1;
+}
+
+.dinkycal-event-day {
+	display: block;
+	font-size: 3rem;
+	font-weight: 600;
+	color: var(--dk-strong);
+}
+
+.dinkycal-event-month,
+.dinkycal-event-year {
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--dk-link);
+}
+
+.dinkycal-event-title {
+	font-size: 1.4rem;
+	line-height: 1.25;
+}
+
+.dinkycal-event-title a {
+	color: var(--dk-strong);
+	text-decoration: none;
+}
+
+.dinkycal-event-title a:hover,
+.dinkycal-event-title a:focus-visible {
+	text-decoration: underline;
+}
+
+.dinkycal-event-body p,
+.dinkycal-event-lead {
+	color: var(--dk-muted);
+}
+
+.dinkycal-event-details {
+	font-weight: 700;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+/* Pills (.pill, .pill.red) */
+.dinkycal-badge {
+	margin-left: 0.5rem;
+	padding: 2px 9px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--dk-yellow);
+	color: var(--dk-on-yellow);
+	font-family: var(--dk-mono);
+	font-size: 0.7rem;
+	letter-spacing: 0.1em;
+	vertical-align: middle;
+}
+
+.dinkycal-badge--cancelled,
+.dinkycal-badge--soldout {
+	background: var(--dk-red);
+	color: #fff;
+}
+
+/* Cancelled (.timeline li.cancelled) */
+/* Muted colour instead of opacity: the contrast stays above 4.5 : 1. */
+.dinkycal-event--cancelled .dinkycal-event-title a,
+.dinkycal-event--cancelled .dinkycal-event-day {
+	color: var(--dk-muted);
+	text-decoration: line-through;
+}
+
+/* Chips (.chips, .chip-btn) */
+.dinkycal-chips {
+	gap: 0.65rem;
+	margin-bottom: 1.75rem;
+}
+
+.dinkycal-chip {
+	padding: 9px 18px;
+	border: 2px solid var(--dk-line);
+	border-radius: 999px;
+	background: var(--dk-panel);
+	color: var(--dk-text);
+	font-size: 0.95rem;
+	font-weight: 600;
+	text-decoration: none;
+	transition: border-color 0.15s;
+}
+
+.dinkycal-events .dinkycal-chip {
+	color: var(--dk-text);
+}
+
+.dinkycal-chip:hover {
+	border-color: var(--dk-accent);
+}
+
+.dinkycal-events .dinkycal-chip[aria-current="true"] {
+	border-color: var(--dk-yellow);
+	background: var(--dk-yellow);
+	color: var(--dk-on-yellow);
+	text-decoration: none;
+}
+
+.dinkycal-filter input,
+.dinkycal-filter select {
+	padding: 0.6rem 0.8rem;
+	border: 2px solid var(--dk-line);
+	border-radius: 10px;
+	background: var(--dk-panel);
+	color: var(--dk-text);
+	font: inherit;
+}
+
+.dinkycal-filter input:focus,
+.dinkycal-filter select:focus {
+	outline: 3px solid var(--dk-yellow);
+	outline-offset: 1px;
+	border-color: var(--dk-accent);
+}
+
+.dinkycal-filter button {
+	padding: 0.6rem 1.2rem;
+	border: 2px solid var(--dk-accent);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--dk-strong);
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.dinkycal-month-heading {
+	margin-top: 2.25rem;
+	font-family: var(--dk-mono);
+	font-size: 1.4rem;
+	color: var(--dk-strong);
+}
+
+/* Cards (.cell) */
+.dinkycal-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 1.6rem;
+	border: 1px solid var(--dk-line);
+	border-radius: var(--dk-radius);
+	background: var(--dk-panel);
+	color: var(--dk-text);
+	transition: border-color 0.25s;
+}
+
+.dinkycal-card:hover {
+	border-color: var(--dk-accent);
+}
+
+.dinkycal-card .dinkycal-event-date {
+	font-family: var(--dk-mono);
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--dk-link);
+}
+
+.dinkycal-card .dinkycal-event-title {
+	font-size: 1.25rem;
+}
+
+/* Hero (.nextbox) */
+.dinkycal-next {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 0.5rem 1.4rem;
+	align-items: center;
+	max-width: 700px;
+	padding: 1.1rem 1.5rem;
+	border: 0;
+	border-left: 5px solid var(--dk-yellow);
+	border-radius: var(--dk-radius);
+	background: var(--dk-panel);
+	color: var(--dk-text);
+	box-shadow: 0 18px 50px rgba(8, 26, 38, 0.25);
+}
+
+.dinkycal-next-label {
+	grid-column: 1 / -1;
+	font-family: var(--dk-mono);
+	font-size: 0.78rem;
+	font-weight: 600;
+	color: var(--dk-link);
+}
+
+.dinkycal-next .dinkycal-event-datebox {
+	align-items: center;
+	text-align: center;
+}
+
+.dinkycal-next .dinkycal-event-day {
+	font-size: 2.6rem;
+}
+
+.dinkycal-next .dinkycal-event-title {
+	display: block;
+	font-size: 1.3rem;
+}
+
+/* Buttons (.btn) */
+.dinkycal-btn {
+	padding: 0.7em 1.4em;
+	border: 2px solid var(--dk-accent);
+	border-radius: 1.4em;
+	overflow-wrap: anywhere;
+	background: transparent;
+	color: var(--dk-strong);
+	font-weight: 700;
+	text-align: center;
+	transition: background 0.15s;
+}
+
+.dinkycal-btn:hover {
+	background: rgba(37, 166, 205, 0.12);
+}
+
+.dinkycal-btn:focus-visible {
+	outline: 3px solid var(--dk-yellow);
+	outline-offset: 2px;
+}
+
+.dinkycal-btn--primary {
+	border-color: var(--dk-yellow);
+	background: var(--dk-yellow);
+	color: var(--dk-on-yellow);
+}
+
+.dinkycal-btn--primary:hover {
+	background: var(--dk-yellow);
+	filter: brightness(0.95);
+}
+
+/* Detail page (.detail, .facts-dl, .aside-card, .alert) */
+.dinkycal-event-layout {
+	gap: 3rem;
+}
+
+.dinkycal-facts {
+	gap: 0.75rem 1.5rem;
+	padding: 1.5rem 1.75rem;
+	border: 1px solid var(--dk-line);
+	border-radius: var(--dk-radius);
+	background: var(--dk-panel);
+}
+
+.dinkycal-facts dt {
+	padding-top: 3px;
+	font-family: var(--dk-mono);
+	font-size: 0.76rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--dk-link);
+}
+
+.dinkycal-event-actions {
+	align-items: stretch;
+	padding: 1.6rem;
+	border: 1px solid var(--dk-line);
+	border-radius: var(--dk-radius);
+	background: var(--dk-panel);
+}
+
+.dinkycal-event-actions .dinkycal-back {
+	font-weight: 600;
+}
+
+.dinkycal-alert {
+	padding: 0.9rem 1.1rem;
+	border: 0;
+	border-radius: 12px;
+	background: var(--dk-red);
+	color: #fff;
+}
+
+.dinkycal-event-image img {
+	border-radius: var(--dk-radius);
+}
+
+.dinkycal-pagination .page-numbers {
+	border: 2px solid var(--dk-line);
+	border-radius: 999px;
+	background: var(--dk-panel);
+	color: var(--dk-text);
+	text-decoration: none;
+}
+
+.dinkycal-pagination .page-numbers[aria-current="page"] {
+	border-color: var(--dk-yellow);
+	background: var(--dk-yellow);
+	color: var(--dk-on-yellow);
+}
+
+@media (max-width: 36rem) {
+	.dinkycal-event-list > .dinkycal-event {
+		grid-template-columns: 96px minmax(0, 1fr);
+		gap: 1rem;
+	}
+
+	.dinkycal-event-list > .dinkycal-event > .dinkycal-event-more {
+		grid-column: 2;
+	}
+
+	.dinkycal-event-day {
+		font-size: 2.2rem;
+	}
+
+	.dinkycal-next {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

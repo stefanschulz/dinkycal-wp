@@ -12,8 +12,10 @@ WordPress-Plugin zur Terminverwaltung für den schallwende e. V.; Konzept und Au
 | [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md) | Einrichtung, Befehle, Konventionen |
 | [../.docker/README.md](../.docker/README.md) | Docker-Entwicklungsumgebung, Integrationstests |
 | [../CHANGELOG.md](../CHANGELOG.md) | Änderungen je Version |
+| [USER_GUIDE.md](USER_GUIDE.md) | Handbuch für die Redaktion (inkl. Testdrehbuch) |
+| [THEME_GUIDE.md](THEME_GUIDE.md) | Markup-Vertrag, Overrides, Hooks, Skin für Theme-Autoren |
 
-Weitere Dateien (`TESTING.md`, `USER_GUIDE.md`, `THEME_GUIDE.md`) entstehen mit den Meilensteinen, siehe PLAN §7.
+Weitere Dateien (`TESTING.md`) entstehen bei Bedarf, siehe PLAN §7.
 
 ## Quellen (nur lesen)
 
