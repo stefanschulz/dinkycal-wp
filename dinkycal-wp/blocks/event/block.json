@@ -1,0 +1,23 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "dinkycal/event",
+  "title": "Single event",
+  "category": "widgets",
+  "icon": "calendar",
+  "description": "One chosen event as a compact card. Same output as the [dinkycal_event] shortcode.",
+  "keywords": ["event", "date", "concert"],
+  "textdomain": "dinkycal",
+  "editorScript": "file:./edit.js",
+  "render": "file:./render.php",
+  "supports": {
+    "html": false
+  },
+  "attributes": {
+    "eventId": { "type": "number", "default": 0 },
+    "showPerformers": { "type": "boolean", "default": true },
+    "showDetailsLink": { "type": "boolean", "default": true },
+    "showImage": { "type": "boolean", "default": false },
+    "headingLevel": { "type": "number", "default": 3 }
+  }
+}

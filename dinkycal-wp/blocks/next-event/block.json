@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "dinkycal/next-event",
+  "title": "Next event",
+  "category": "widgets",
+  "icon": "calendar-alt",
+  "description": "A highlighted card with the next upcoming event that is not cancelled, for example on the home page. Shows nothing when there is no event.",
+  "keywords": ["events", "next", "hero", "highlight"],
+  "textdomain": "dinkycal",
+  "editorScript": "file:./edit.js",
+  "render": "file:./render.php",
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "label": { "type": "string", "default": "" },
+    "category": { "type": "string", "default": "" },
+    "clubOnly": { "type": "boolean", "default": false },
+    "showPerformers": { "type": "boolean", "default": true },
+    "showDetailsLink": { "type": "boolean", "default": true },
+    "headingLevel": { "type": "number", "default": 3 }
+  }
+}

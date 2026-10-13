@@ -21,6 +21,17 @@ export function cleanupEvents(): void {
     }
 }
 
+export function cleanupPages(): void {
+    try {
+        const ids = wp(`post list --post_type=page --post_status=any --s="${PREFIX}" --format=ids`);
+        if (ids) {
+            wp(`post delete ${ids} --force`);
+        }
+    } catch {
+        // nothing to clean up
+    }
+}
+
 export function cleanupVenues(): void {
     try {
         const ids = wp(`post list --post_type=dinkycal_venue --post_status=any --s="${PREFIX}" --format=ids`);

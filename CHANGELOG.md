@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0 – unreleased (M6: next event and single-event card)
+
+- Block `dinkycal/next-event` and shortcode `[dinkycal_next_event]`: a hero card with the next upcoming event that is not cancelled (an event that is running today counts), with date box, venue, time, shortened performers and a "Details" button. Options: label, category, club events only, performers, button, heading level. Without an event nothing is rendered, not even a wrapper element.
+- Block `dinkycal/event` and shortcode `[dinkycal_event id="12"]`: one chosen event as a compact card (searchable event picker in the editor). Draft, private, protected, trashed or deleted events render nothing.
+- Cache hints for date-dependent output: filter `dinkycal_cache_ttl` (seconds until midnight of the site time zone, at least a minute) and action `dinkycal_date_dependent_output`, fired when the next-event card is rendered. The plugin keeps no transients of its own.
+- Card template accepts a heading level (`<h2>`–`<h5>`) when used as a standalone block.
+
 ## 0.6.0 – unreleased (M5: calendar feed and structured data)
 
 - Subscribable iCalendar feed `/termine/feed.ics` (also `?dinkycal_feed=ics`): published events only (cancelled ones with `STATUS:CANCELLED`), default range = events of the last twelve months plus all upcoming ones; parameters `kategorie`, `verein`, `scope=upcoming|past|all`, `limit`. `ETag`, `Last-Modified`, `304 Not Modified`, `Cache-Control: public, max-age=900`; `X-Robots-Tag: noindex`.

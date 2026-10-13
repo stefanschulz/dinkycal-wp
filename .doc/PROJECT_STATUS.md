@@ -1,6 +1,6 @@
 # DinkyCal WP – Projektstatus
 
-**Version**: 0.6.0 (M5) · **Stand**: 2026-10-13
+**Version**: 0.7.0 (M6) · **Stand**: 2026-10-13
 
 ## Meilensteine
 
@@ -12,8 +12,9 @@
 | M3 Frontend-Liste | ✔ umgesetzt |
 | M4 Detailseite | ✔ umgesetzt |
 | M5 Kalender & strukturierte Daten | ✔ umgesetzt (manuelle Abnahmepunkte offen, siehe unten) |
-| M6 „Nächster Termin“ und Mini-Liste | offen – als Nächstes |
-| M7–M8 | offen |
+| M6 „Nächster Termin“ und Einzeltermin-Karte | ✔ umgesetzt |
+| M7 Import/Export (+ Einstellungsseite) | offen – als Nächstes |
+| M8 | offen |
 | M9 Ausbau (Phase 2) | offen |
 
 ## M0 – Abnahme (Spec `09`)
@@ -125,7 +126,25 @@ Stand der Tests: 49 Unit, 177 Integration, 36 E2E – lokal grün. Die CI auf Gi
 - Feed-/Archiv-Slug aus den Einstellungen wirken erst nach dem Flushen der Rewrite-Regeln; die Einstellungsseite (Spec `03` §6) existiert noch nicht und wird das beim Speichern erledigen.
 - In der Spalte „Dabei sein“ stehen Kalender-Link, Hauptbutton und „Alle Termine“ untereinander; die Gestaltung folgt im Skin (M8).
 
+## M6 – Abnahme (Spec `09`)
+
+| Kriterium | Ergebnis |
+|---|---|
+| Hero-Karte zeigt den nächsten kommenden, nicht abgesagten Termin | ✔ `CardsTest`, E2E (Seite mit Block; abgesagter erster Termin wird übersprungen) |
+| Ohne Termin kein leerer Container | ✔ Test (Block, Shortcode) und E2E: weder `.dinkycal-next` noch der Block-Wrapper im DOM |
+| Am Tag nach dem Termin wechselt die Anzeige (gefälschtes „heute“) | ✔ `testTheDisplayChangesOnTheDayAfterTheEvent` (am Tag selbst, am Folgetag, nach dem letzten Termin) |
+| Blöcke `dinkycal/next-event`, `dinkycal/event`, Shortcodes, Datums-TTL-Hook | ✔ Tests; TTL inkl. Sommerzeitwechsel (25- und 23-Stunden-Tage) |
+| Editor: Live-Vorschau, Einstellungen in der Seitenleiste, Event-Suche und -Auswahl | ✔ E2E im echten Block-Editor |
+| axe, Überschriftenebene wählbar | ✔ E2E |
+
+Stand der Tests: 53 Unit, 195 Integration, 43 E2E – lokal grün. Die CI auf GitHub ist noch nicht gelaufen.
+
+**Hinweise**
+
+- Die Datums-TTL wird nur **gemeldet** (Filter + Action), nicht als Header gesendet – siehe `ARCHITECTURE.md`. Wer ein Seiten-Cache-Plugin nutzt, sollte Startseiten mit dem Block höchstens bis Mitternacht cachen.
+- Die Darstellung der Hero-Karte (Optik wie im Click-Dummy) folgt im Skin (M8).
+
 ## Nächste Schritte
 
-1. M6: Block `dinkycal/next-event` (nächster nicht abgesagter Termin, Hero-Karte; ohne Termin keine Ausgabe, Datums-TTL-Hook `dinkycal_cache_ttl`), Block `dinkycal/event` (ein gewählter Termin als Karte), Shortcode `[dinkycal_event id=…]`.
-2. Einstellungsseite (Spec `03` §6) – steht in keinem Meilenstein explizit; Vorschlag: zusammen mit M7 (Import/Export) umsetzen, da dort auch die Admin-Unterseiten entstehen.
+1. M7: Import/Export (JSON/ZIP/ICS, Trockenlauf, Idempotenz, WP-CLI, `ext`-Felder, Kompatibilitätsmodus) – inkl. der **Einstellungsseite** (Spec `03` §6), die dort mit den anderen Admin-Unterseiten angelegt wird und beim Speichern die Rewrite-Regeln erneuert.
+2. Dafür vorher den DinkyCal-Code `Exporter`, `Importer`, `ArchiveReader`, `MediaPath`, `TransferStorage` lesen und portieren; Beispieldatei `anhang/beispieldaten-schallwende.json` als Fixture übernehmen.

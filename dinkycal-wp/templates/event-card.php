@@ -11,11 +11,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$dinkycal_view   = $context['view'];
-$dinkycal_config = $context['config'];
-$dinkycal_class  = implode( ' ', array_merge( array( 'dinkycal-card', 'dinkycal-event' ), \Dinkycal\WP\Frontend\EventView::modifiers( $dinkycal_view ) ) );
+$dinkycal_view    = $context['view'];
+$dinkycal_config  = $context['config'];
+$dinkycal_class   = implode( ' ', array_merge( array( 'dinkycal-card', 'dinkycal-event' ), \Dinkycal\WP\Frontend\EventView::modifiers( $dinkycal_view ) ) );
+$dinkycal_tag     = ! empty( $dinkycal_config['standalone'] ) ? 'article' : 'li';
+$dinkycal_heading = ! empty( $dinkycal_config['standalone'] ) ? 'h' . (int) ( $dinkycal_config['heading_level'] ?? 3 ) : 'h3';
 ?>
-<li class="<?php echo esc_attr( $dinkycal_class ); ?>">
+<<?php echo esc_html( $dinkycal_tag ); ?> class="<?php echo esc_attr( $dinkycal_class ); ?>">
 	<?php if ( ! empty( $dinkycal_config['show_image'] ) && '' !== $dinkycal_view['thumbnail'] ) : ?>
 		<div class="dinkycal-event-image"><?php echo wp_kses_post( $dinkycal_view['thumbnail'] ); ?></div>
 	<?php endif; ?>
@@ -23,7 +25,7 @@ $dinkycal_class  = implode( ' ', array_merge( array( 'dinkycal-card', 'dinkycal-
 		<?php if ( '' !== $dinkycal_view['date_text'] ) : ?>
 			<p class="dinkycal-event-date"><time datetime="<?php echo esc_attr( $dinkycal_view['iso'] ); ?>"><?php echo esc_html( $dinkycal_view['date_text'] ); ?></time></p>
 		<?php endif; ?>
-		<h3 class="dinkycal-event-title"><a href="<?php echo esc_url( $dinkycal_view['url'] ); ?>"><?php echo esc_html( $dinkycal_view['title'] ); ?></a></h3>
+		<<?php echo esc_html( $dinkycal_heading ); ?> class="dinkycal-event-title"><a href="<?php echo esc_url( $dinkycal_view['url'] ); ?>"><?php echo esc_html( $dinkycal_view['title'] ); ?></a></<?php echo esc_html( $dinkycal_heading ); ?>>
 		<?php if ( $dinkycal_view['club'] ) : ?>
 			<span class="dinkycal-badge dinkycal-badge--club"><?php echo esc_html( $dinkycal_view['club_label'] ); ?></span>
 		<?php endif; ?>
@@ -40,4 +42,4 @@ $dinkycal_class  = implode( ' ', array_merge( array( 'dinkycal-card', 'dinkycal-
 			<p class="dinkycal-event-more"><a class="dinkycal-event-details" href="<?php echo esc_url( $dinkycal_view['url'] ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: event title */ __( 'Details: %s', 'dinkycal' ), $dinkycal_view['title'] ) ); ?>"><?php esc_html_e( 'Info →', 'dinkycal' ); ?></a></p>
 		<?php endif; ?>
 	</div>
-</li>
+</<?php echo esc_html( $dinkycal_tag ); ?>>

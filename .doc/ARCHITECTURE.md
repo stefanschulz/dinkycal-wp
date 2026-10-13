@@ -78,6 +78,14 @@ Transient je Benutzer. Der Block-Editor speichert Meta-Boxen per POST, der auf e
 - **JSON-LD** (`Schema/JsonLd`): Aufbau nach Spec `05` §4, `endDate` nach denselben Regeln wie `DTEND`; Ausgabe in `wp_head` nur für veröffentlichte Detailseiten; `</` wird als `<\/` ausgegeben.
 - **Open Graph** (`Frontend/OpenGraph`): kleines optionales Modul, schaltet sich bei aktivem SEO-Plugin selbst ab.
 
+## Karten: „Nächster Termin“ und Einzeltermin (M6)
+
+- `Frontend/Cards` liefert beide Ausgaben und gibt bei „nichts anzuzeigen“ einen **leeren String** zurück; die `render.php` der Blöcke gibt dann auch den Wrapper nicht aus (kein Leerraum auf der Startseite).
+- Nächster Termin: `EventQuery` (kommend, `hide_cancelled`, Limit 1). Ein mehrtägiger Termin, der heute läuft, gilt als kommend (`date_to >= heute`). Ausverkauft/verschoben/geändert bleiben sichtbar (mit Badge), nur „abgesagt“ wird übersprungen.
+- Einzeltermin: nur `publish` ohne Passwort; `event-card.php` rendert allein stehend als `<article>` mit wählbarer Überschriftenebene (2–5), in Listen weiterhin als `<li>`/`<h3>`. Hero: eigenes Template `event-next.php` (`<article class="dinkycal-next …">`, Label, Datumsbox, Details-Button mit `aria-label`).
+- **Cache:** `Frontend/Cache::ttl()` = Sekunden bis Mitternacht in der Website-Zeitzone (Sommerzeitwechsel eingerechnet, mindestens 60 s, per `dinkycal_cache_ttl` änderbar). Das Plugin sendet **keine** eigenen Cache-Header (die Ausgabe sitzt mitten in Seiten, die Header sind oft schon raus), sondern meldet die TTL über `do_action( 'dinkycal_date_dependent_output', $ttl )`; Cache-/CDN-Integrationen oder das Theme können sie übernehmen.
+- Editor-Blöcke ohne Build; die Event-Auswahl nutzt `ComboboxControl` mit REST-Suche (`/wp/v2/dinkycal-events?search=`).
+
 ## Tests
 
 `tests/Integration/IntegrationTestCase` registriert Beitragstypen und Meta vor jedem Test neu und legt vor jeder Testklasse die Standardkategorien an – `WP_UnitTestCase` entfernt beides nach jedem Test bzw. jeder Klasse. E2E-Tests (`tests/e2e/editor-tasks.spec.ts`) bilden die Redakteursaufgaben im echten Block-Editor ab und räumen über WP-CLI im Docker-Stack auf (nur lokal).

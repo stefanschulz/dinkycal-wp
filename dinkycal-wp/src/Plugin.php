@@ -20,7 +20,9 @@ use Dinkycal\WP\Admin\VenueTrash;
 use Dinkycal\WP\Feeds\FeedEndpoint;
 use Dinkycal\WP\Feeds\SingleIcs;
 use Dinkycal\WP\Frontend\Archive;
+use Dinkycal\WP\Frontend\Blocks\EventBlock;
 use Dinkycal\WP\Frontend\Blocks\EventsBlock;
+use Dinkycal\WP\Frontend\Blocks\NextEventBlock;
 use Dinkycal\WP\Frontend\OpenGraph;
 use Dinkycal\WP\Frontend\Shortcodes;
 use Dinkycal\WP\Frontend\Single;
@@ -72,6 +74,8 @@ final class Plugin {
 		( new Slugs() )->register();
 		( new Shortcodes() )->register();
 		add_action( 'init', array( new EventsBlock(), 'register' ) );
+		add_action( 'init', array( new NextEventBlock(), 'register' ) );
+		add_action( 'init', array( new EventBlock(), 'register' ) );
 		( new PublishGuard() )->register();
 
 		if ( is_admin() ) {
