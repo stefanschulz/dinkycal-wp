@@ -15,6 +15,7 @@
  *     @type array|null  $calendar    "Add to calendar": url and data attributes.
  *     @type array|null  $figure      Featured image: html, caption.
  *     @type string      $content     Description (filtered).
+ *     @type string[]    $tour        Cards of further upcoming dates of the tour.
  *     @type string[]    $related     Cards of further events.
  *     @type string      $archive_url URL of the event archive.
  *     @type string[]    $modifiers   CSS modifiers.
@@ -118,6 +119,19 @@ $dinkycal_lead = array_filter( array( $dinkycal_view['start_text'], $dinkycal_vi
 			<a class="dinkycal-back" href="<?php echo esc_url( $context['archive_url'] ); ?>"><?php esc_html_e( '← All events', 'dinkycal' ); ?></a>
 		</aside>
 	</div>
+
+	<?php if ( array() !== $context['tour'] ) : ?>
+		<section class="dinkycal-tour" aria-labelledby="dinkycal-tour-title">
+			<h2 id="dinkycal-tour-title"><?php esc_html_e( 'More dates of this tour', 'dinkycal' ); ?></h2>
+			<ol class="dinkycal-card-list">
+				<?php
+				foreach ( $context['tour'] as $dinkycal_card ) {
+					echo $dinkycal_card; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in its template.
+				}
+				?>
+			</ol>
+		</section>
+	<?php endif; ?>
 
 	<?php if ( array() !== $context['related'] ) : ?>
 		<section class="dinkycal-related" aria-labelledby="dinkycal-related-title">

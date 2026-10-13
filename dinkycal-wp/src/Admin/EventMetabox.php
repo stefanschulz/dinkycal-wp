@@ -14,6 +14,8 @@ use Dinkycal\WP\Meta\Notice;
 use Dinkycal\WP\Meta\Validation;
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
 use Dinkycal\WP\PostTypes\EventPostType;
+use Dinkycal\WP\Query\EventQuery;
+use Dinkycal\WP\Tours\Tours;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -125,6 +127,7 @@ final class EventMetabox {
 		$this->render_links( $meta );
 		$this->render_classification( $post, $meta );
 		$this->render_notice( $meta );
+		$this->render_tour( $post, $meta );
 
 		echo '</div>';
 	}
@@ -332,6 +335,73 @@ final class EventMetabox {
 	}
 
 	/**
+	 * Section "Tour": join an existing tour, start a new one or leave it; lists the other dates.
+	 *
+	 * @param \WP_Post             $post Event.
+	 * @param array<string, mixed> $meta Event meta.
+	 */
+	private function render_tour( \WP_Post $post, array $meta ): void {
+		$current = (string) $meta['tour'];
+		$tours   = Tours::options();
+
+		$this->section_start( __( 'Tour', 'dinkycal' ) );
+
+		echo '<p class="dinkycal-field"><label for="dinkycal-tour">' . esc_html__( 'Part of a tour', 'dinkycal' ) . '</label>';
+		echo '<select id="dinkycal-tour" name="' . esc_attr( self::FORM_KEY ) . '[tour_choice]" aria-describedby="dinkycal-help-tour">';
+		echo '<option value="">' . esc_html__( 'Not part of a tour', 'dinkycal' ) . '</option>';
+
+		if ( '' === $current ) {
+			echo '<option value="new">' . esc_html__( 'Start a new tour with this event', 'dinkycal' ) . '</option>';
+		}
+
+		foreach ( $tours as $key => $label ) {
+			printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $key ), selected( $current, $key, false ), esc_html( $label ) );
+		}
+
+		echo '</select></p>';
+		$this->help( 'tour', __( 'A tour groups the same programme on several dates, for example in different cities. The detail page then lists the other dates. To leave a tour, choose "Not part of a tour".', 'dinkycal' ) );
+
+		if ( '' !== $current ) {
+			$others = new \WP_Query(
+				array_merge(
+					EventQuery::args(
+						array(
+							'scope'       => EventQuery::SCOPE_ALL,
+							'tour'        => $current,
+							'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+						)
+					),
+					array(
+						'post__not_in'   => array( $post->ID ),
+						'posts_per_page' => 30,
+						'no_found_rows'  => true,
+					)
+				)
+			);
+
+			if ( $others->have_posts() ) {
+				echo '<p class="dinkycal-field"><strong>' . esc_html__( 'Other dates of this tour', 'dinkycal' ) . '</strong></p><ul class="dinkycal-tour-dates">';
+
+				foreach ( $others->posts as $other ) {
+					if ( $other instanceof \WP_Post ) {
+						$date = (string) get_post_meta( $other->ID, Fields::key( 'date_from' ), true );
+						printf(
+							'<li>%1$s <a href="%2$s">%3$s</a></li>',
+							esc_html( $date ),
+							esc_url( (string) get_edit_post_link( $other->ID, 'raw' ) ),
+							esc_html( get_the_title( $other ) )
+						);
+					}
+				}
+
+				echo '</ul>';
+			}
+		}
+
+		$this->section_end();
+	}
+
+	/**
 	 * Save the metabox values (only for real form submissions: nonce, no autosave, no revision, permission).
 	 *
 	 * Quick edit and bulk edit do not send the nonce, so they never touch the event meta.
@@ -362,6 +432,11 @@ final class EventMetabox {
 		}
 
 		$raw['club_event'] = isset( $form['club_event'] );
+
+		if ( isset( $form['tour_choice'] ) && is_string( $form['tour_choice'] ) ) {
+			$choice      = $form['tour_choice'];
+			$raw['tour'] = 'new' === $choice ? Tours::new_key() : $choice;
+		}
 
 		$result = Validation::validate( $raw );
 

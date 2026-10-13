@@ -10,10 +10,12 @@ namespace Dinkycal\WP\Admin;
 use Dinkycal\WP\Meta\EventMeta;
 use Dinkycal\WP\Meta\Fields;
 use Dinkycal\WP\Meta\Notice;
+use Dinkycal\WP\Meta\Validation;
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
 use Dinkycal\WP\PostTypes\EventPostType;
 use Dinkycal\WP\PostTypes\VenuePostType;
 use Dinkycal\WP\Query\EventQuery;
+use Dinkycal\WP\Tours\Tours;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -272,6 +274,7 @@ final class EventList {
 			'category'        => isset( $_GET['dinkycal_cat'] ) ? sanitize_title( wp_unslash( $_GET['dinkycal_cat'] ) ) : '',
 			'venue'           => isset( $_GET['dinkycal_venue'] ) ? absint( $_GET['dinkycal_venue'] ) : 0,
 			'club'            => isset( $_GET['dinkycal_club'] ) && '1' === $_GET['dinkycal_club'],
+			'tour'            => isset( $_GET['dinkycal_tour'] ) ? Validation::tour( sanitize_text_field( wp_unslash( $_GET['dinkycal_tour'] ) ) ) : '',
 			'notice'          => isset( $_GET['dinkycal_notice'] ) ? sanitize_key( wp_unslash( $_GET['dinkycal_notice'] ) ) : '',
 			'from'            => isset( $_GET['dinkycal_from'] ) ? sanitize_text_field( wp_unslash( $_GET['dinkycal_from'] ) ) : '',
 			'to'              => isset( $_GET['dinkycal_to'] ) ? sanitize_text_field( wp_unslash( $_GET['dinkycal_to'] ) ) : '',
@@ -355,6 +358,7 @@ final class EventList {
 
 		$current_cat    = isset( $_GET['dinkycal_cat'] ) ? sanitize_title( wp_unslash( $_GET['dinkycal_cat'] ) ) : '';
 		$current_venue  = isset( $_GET['dinkycal_venue'] ) ? absint( $_GET['dinkycal_venue'] ) : 0;
+		$current_tour   = isset( $_GET['dinkycal_tour'] ) ? Validation::tour( sanitize_text_field( wp_unslash( $_GET['dinkycal_tour'] ) ) ) : '';
 		$current_club   = isset( $_GET['dinkycal_club'] ) && '1' === $_GET['dinkycal_club'];
 		$current_notice = isset( $_GET['dinkycal_notice'] ) ? sanitize_key( wp_unslash( $_GET['dinkycal_notice'] ) ) : '';
 		$current_from   = isset( $_GET['dinkycal_from'] ) ? sanitize_text_field( wp_unslash( $_GET['dinkycal_from'] ) ) : '';
@@ -398,6 +402,19 @@ final class EventList {
 		}
 
 		echo '</select>';
+
+		$tours = Tours::options();
+
+		if ( array() !== $tours ) {
+			echo '<label class="screen-reader-text" for="dinkycal-filter-tour">' . esc_html__( 'Filter by tour', 'dinkycal' ) . '</label>';
+			echo '<select name="dinkycal_tour" id="dinkycal-filter-tour"><option value="">' . esc_html__( 'All tours', 'dinkycal' ) . '</option>';
+
+			foreach ( $tours as $key => $label ) {
+				printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( $key ), selected( $current_tour, $key, false ), esc_html( $label ) );
+			}
+
+			echo '</select>';
+		}
 
 		echo '<label class="screen-reader-text" for="dinkycal-filter-notice">' . esc_html__( 'Filter by notice', 'dinkycal' ) . '</label>';
 		echo '<select name="dinkycal_notice" id="dinkycal-filter-notice"><option value="">' . esc_html__( 'Any notice', 'dinkycal' ) . '</option>';

@@ -24,6 +24,7 @@ defined( 'ABSPATH' ) || exit;
 final class SingleRenderer {
 
 	public const RELATED_LIMIT = 3;
+	public const TOUR_LIMIT    = 12;
 
 	/**
 	 * Render the detail page.
@@ -62,6 +63,7 @@ final class SingleRenderer {
 			'calendar'    => self::calendar( $post, $view ),
 			'figure'      => self::figure( $post ),
 			'content'     => self::content( $post ),
+			'tour'        => self::tour( $post, $meta ),
 			'related'     => self::related( $post ),
 			'archive_url' => Renderer::archive_url(),
 			'modifiers'   => EventView::modifiers( $view ),
@@ -225,6 +227,54 @@ final class SingleRenderer {
 		}
 
 		return (string) apply_filters( 'the_content', $post->post_content ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core hook.
+	}
+
+	/**
+	 * The further upcoming dates of the tour this event belongs to, as cards.
+	 *
+	 * @param \WP_Post             $post Event.
+	 * @param array<string, mixed> $meta Event meta.
+	 * @return list<string> Card markup.
+	 */
+	private static function tour( \WP_Post $post, array $meta ): array {
+		$key = isset( $meta['tour'] ) && is_string( $meta['tour'] ) ? $meta['tour'] : '';
+
+		if ( '' === $key ) {
+			return array();
+		}
+
+		$args                  = EventQuery::args(
+			array(
+				'scope'          => EventQuery::SCOPE_UPCOMING,
+				'tour'           => $key,
+				'limit'          => self::TOUR_LIMIT,
+				'hide_cancelled' => true,
+			)
+		);
+		$args['post__not_in']  = array( $post->ID );
+		$args['no_found_rows'] = true;
+		$today                 = Time::today();
+		$config                = Renderer::normalize(
+			array(
+				'layout'          => 'cards',
+				'show_performers' => false,
+			)
+		);
+		$cards                 = array();
+
+		foreach ( ( new \WP_Query( $args ) )->posts as $date ) {
+			if ( $date instanceof \WP_Post ) {
+				$cards[] = Templates::render(
+					'event-card',
+					array(
+						'view'   => EventView::build( $date, $today ),
+						'config' => $config,
+					)
+				);
+			}
+		}
+
+		return $cards;
 	}
 
 	/**
