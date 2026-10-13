@@ -7,7 +7,6 @@ WordPress-Plugin zur Terminverwaltung für den schallwende e. V.; Konzept und Au
 | Datei | Zweck |
 |---|---|
 | [PLAN.md](PLAN.md) | **Umsetzungsplan**: Festlegungen/Abweichungen von der Spec, Projektstruktur, Architektur, Meilensteine M0–M9, Risiken, offene Entscheidungen |
-
 | [PROJECT_STATUS.md](PROJECT_STATUS.md) | Stand der Meilensteine, Abnahmeergebnisse, nächste Schritte |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Umgesetzte Verträge und Bauentscheidungen (Datenmodell, Speichern, Suche, Block-Editor) |
 | [DEVELOPER_GUIDE.md](DEVELOPER_GUIDE.md) | Einrichtung, Befehle, Konventionen |
