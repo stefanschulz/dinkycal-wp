@@ -44,7 +44,7 @@ final class Help {
 					'id'      => 'dinkycal_list',
 					'title'   => __( 'Event list', 'dinkycal' ),
 					'content' => '<p>' . esc_html__( 'The list shows upcoming events first. Use "Archive" for past events and "All" for everything. Events without a date appear at the top of "Upcoming" so they are not forgotten.', 'dinkycal' ) . '</p>'
-						. '<p>' . esc_html__( 'Search finds words in the title, the description, the venue name and the free-text location. Type id:12 to find the event with the number 12.', 'dinkycal' ) . '</p>'
+						. '<p>' . esc_html__( 'Search finds words in the title, the description, the performers, the venue name and the free-text location. Type id:12 to find the event with the number 12.', 'dinkycal' ) . '</p>'
 						. '<p>' . esc_html__( '"Duplicate" in the row actions creates a copy as a draft, for example for the same event next year.', 'dinkycal' ) . '</p>',
 				)
 			);

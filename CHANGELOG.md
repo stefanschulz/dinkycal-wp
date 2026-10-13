@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 – unreleased (M3: public event list)
+
+- Event archive `/termine/` (block theme: registered block template `archive-dinkycal_event`; classic themes: plugin template as fallback) and event category archives.
+- Lists: upcoming (`date_to >= today`, ascending by date and start time) and archive (descending); URL parameters `ansicht`, `kategorie`, `verein`, `q`, `von`, `bis`, `seite` (invalid values are ignored); filter chips as real links with `aria-current`; search/filter form that works without JavaScript; month grouping; pagination that keeps all filters; friendly empty text.
+- Markup contract with `dinkycal-*` classes (list and card layout), badges with text, one link per event, optional "Info" link; theme overrides via `<theme>/dinkycal/*.php`; `dinkycal_event_item_html` and `dinkycal_template_path` filters.
+- Shortcode `[dinkycal_events]` and block `dinkycal/events` (server-side rendered, no JS build).
+- Neutral base stylesheet (< 3 KB), loaded only when a list is rendered; `dinkycal_enqueue_styles` switches it off. `noindex` for search and date-range results.
+- Search (admin and public) now also covers the performers field.
+
 ## 0.3.0 – unreleased (M2: venues)
 
 - Venue address (`_dinkycal_address`), "Venue details" metabox, duplicate warning (same name without case/country code like "(NL)", or same address; never blocks saving).

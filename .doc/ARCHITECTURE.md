@@ -48,6 +48,16 @@ Transient je Benutzer. Der Block-Editor speichert Meta-Boxen per POST, der auf e
 - Löschschutz (`Admin/VenueTrash`): `pre_trash_post` verweigert den Papierkorb für Orte in Benutzung (Hinweis); die Zeilenaktion „Papierkorb…“ führt zu einer Bestätigungsseite, die Name und Adresse als Freitext in die Termine schreibt (alle Status, auch Papierkorb) und dann den Ort in den Papierkorb legt. `before_delete_post` übernimmt beim endgültigen Löschen ebenfalls.
 - Meldungen im Block-Editor: nach dem Speichern der Meta-Boxen holt `admin-event.js` anstehende Meldungen per AJAX (`dinkycal_pending_notices`) und zeigt sie als Snackbar (Orte-Bildschirm). Termine laden stattdessen neu (siehe oben).
 
+## Öffentliche Liste (M3)
+
+- **Ein Renderer, ein Markup:** `Frontend/Renderer` erzeugt Liste/Karten für Archiv, Block und Shortcode; Markup liegt in `templates/` (`events-list`, `event-item`, `event-card`, `events-chips`, `events-filter`, `events-pagination`, `archive-template`) und ist über `<theme>/dinkycal/<name>.php` überschreibbar (`Frontend/Templates`). Jedes Template bekommt nur `$context`.
+- **Archiv über die Hauptabfrage:** `Frontend/Archive::pre_get_posts()` wendet die URL-Parameter (`Frontend/Params`, rein, ungültige Werte werden ignoriert) via `EventQuery` auf die Hauptabfrage an (Post-Typ-Archiv und Kategorie-Archiv). Der Block mit `archive: true` rendert diese Hauptabfrage – so funktionieren 404-Behandlung, `paged` und Seitenzahlen ohne zweite Abfrage. Block-Themes bekommen die Vorlage per `register_block_template()` (WP ≥ 7), klassische Themes per `template_include`, falls das Theme keine eigene `archive-dinkycal_event.php` hat.
+- **Blöcke/Shortcodes** nutzen eine eigene Abfrage; URL-Parameter gelten dort nur, wenn die Liste interaktiv ist (Filter, Suche oder Seitenblätterung aktiv). Ohne diese Optionen ist die Liste statisch und vom Request unabhängig.
+- **Zeit:** „heute“ = `Time::today()`; Datum/Uhrzeit werden als schwebende Werte ohne Zeitzonenverschiebung formatiert (`Frontend/Format`: UTC-Formatierung, Namen über `wp_date`). „Uhr“ gehört in das WordPress-Zeitformat (`H:i \U\h\r`), nicht ins Plugin. Sortierung: `date_from`, dann `time_from` (Termine ohne Uhrzeit zuerst), dann Titel; kommend aufsteigend, Archiv absteigend.
+- **Performance:** Orte, Kategorien, Meta und Beitragsbilder werden vorab geladen; < 15 zusätzliche Abfragen für 20 Termine (Test). Stylesheet nur bei Ausgabe einer Liste.
+- **Suche** erweitert gegenüber der Spec: auch das Feld „Mitwirkende“ (Künstler sind der häufigste Suchbegriff).
+- **A11y:** axe (WCAG 2 A/AA, 2.1/2.2 AA) im E2E-Test; das Plugin-CSS sorgt für 24 px Zielgröße der Seitenlinks.
+
 ## Tests
 
 `tests/Integration/IntegrationTestCase` registriert Beitragstypen und Meta vor jedem Test neu und legt vor jeder Testklasse die Standardkategorien an – `WP_UnitTestCase` entfernt beides nach jedem Test bzw. jeder Klasse. E2E-Tests (`tests/e2e/editor-tasks.spec.ts`) bilden die Redakteursaufgaben im echten Block-Editor ab und räumen über WP-CLI im Docker-Stack auf (nur lokal).

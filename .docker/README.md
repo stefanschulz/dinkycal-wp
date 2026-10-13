@@ -18,6 +18,12 @@ docker compose -f .docker/docker-compose.yml run --rm wpcli wp plugin activate d
 docker compose -f .docker/docker-compose.yml run --rm wpcli wp language core install de_DE
 ```
 
+Für die öffentliche Terminliste (`/termine/`) und die E2E-Tests braucht die Instanz sprechende Adressen:
+
+```bash
+docker compose -f .docker/docker-compose.yml run --rm wpcli wp rewrite structure '/%postname%/' --hard
+```
+
 Das Admin-Passwort ist ein reines Dev-Stack-Passwort (nicht geheim, nur lokal). Die WordPress-Version steuert das Image-Tag (`wordpress:php8.4-apache` = aktuelles Release).
 
 ## Integrationstests
