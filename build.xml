@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="DinkyCalWP" default="package">
+
+    <property name="project.dir" value="dinkycal-wp"/>
+    <property name="export.dir" value=".export"/>
+
+    <!-- Build package - build-package.php extracts the version from the plugin header -->
+    <target name="package">
+        <echo message="Running build script to create plugin package..." />
+        <exec executable="php">
+            <arg path="build-package.php"/>
+        </exec>
+    </target>
+
+    <target name="export" description="Copies all plugin files flat into the target folder">
+        <copy todir="${export.dir}">
+            <fileset dir="${project.dir}">
+                <include name="**/*"/>
+                <type type="file"/>
+            </fileset>
+            <mapper type="flatten"/>
+        </copy>
+    </target>
+
+</project>

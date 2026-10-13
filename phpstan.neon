@@ -1,0 +1,8 @@
+parameters:
+    level: 6
+    paths:
+        - dinkycal-wp
+    excludePaths:
+        - dinkycal-wp/languages
+    bootstrapFiles:
+        - tests/phpstan-bootstrap.php

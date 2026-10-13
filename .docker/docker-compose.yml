@@ -1,0 +1,76 @@
+name: dinkycal-wp-dev
+
+# Disposable dev / test instance for the DinkyCal WP plugin (WordPress + MySQL).
+#
+#   http://dinkycal-wp.localhost/   via the shared dev-proxy Traefik (needs the external network below)
+#   http://localhost:8093/          direct fallback
+#
+# Start:  docker compose -f .docker/docker-compose.yml up -d
+# Reset:  docker compose -f .docker/docker-compose.yml down -v
+# See README.md in this folder for the one-time WordPress install.
+
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - db_data:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:php8.4-apache
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "${HTTP_PORT:-8093}:80"
+    networks:
+      - default
+      - dev-proxy
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: dev-proxy
+      traefik.http.routers.dinkycal-wp.entrypoints: web
+      traefik.http.routers.dinkycal-wp.rule: Host(`dinkycal-wp.localhost`)
+      traefik.http.services.dinkycal-wp.loadbalancer.server.port: "80"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DEBUG: 1
+      WORDPRESS_CONFIG_EXTRA: |
+        define('SCRIPT_DEBUG', true);
+        define('WP_ENVIRONMENT_TYPE', 'local');
+    volumes:
+      - wp_data:/var/www/html
+      - ../dinkycal-wp:/var/www/html/wp-content/plugins/dinkycal-wp
+      - ..:/repo:ro
+
+  # WP-CLI against the same site: docker compose -f .docker/docker-compose.yml run --rm wpcli wp <command>
+  wpcli:
+    image: wordpress:cli-php8.4
+    profiles: ["tools"]
+    depends_on:
+      - db
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+    volumes:
+      - wp_data:/var/www/html
+      - ../dinkycal-wp:/var/www/html/wp-content/plugins/dinkycal-wp
+
+volumes:
+  db_data:
+  wp_data:
+
+networks:
+  dev-proxy:
+    external: true

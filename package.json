@@ -1,0 +1,12 @@
+{
+  "name": "dinkycal-wp-e2e",
+  "private": true,
+  "description": "Playwright E2E suite for the DinkyCal WP plugin. Not part of the shipped plugin package.",
+  "scripts": {
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.55.0"
+  }
+}
