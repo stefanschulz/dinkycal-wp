@@ -24,6 +24,14 @@ Für die öffentliche Terminliste (`/termine/`) und die E2E-Tests braucht die In
 docker compose -f .docker/docker-compose.yml run --rm wpcli wp rewrite structure '/%postname%/' --hard
 ```
 
+Damit die Terminseite in der Website-Navigation der Dev-Instanz erreichbar ist (wiederholbar, ändert nichts doppelt):
+
+```bash
+MSYS_NO_PATHCONV=1 docker compose -f .docker/docker-compose.yml run --rm wpcli wp eval-file /repo/.docker/add-events-nav-link.php
+```
+
+Auf einer echten Website legt man den Eintrag einmal selbst an: Block-Theme → Website-Editor → Navigation → Link hinzufügen → Adresse der Terminseite (`/termine/`); klassisches Theme → Design → Menüs → Eigener Link. Das Plugin ändert Menüs nicht von selbst.
+
 Das Admin-Passwort ist ein reines Dev-Stack-Passwort (nicht geheim, nur lokal). Die WordPress-Version steuert das Image-Tag (`wordpress:php8.4-apache` = aktuelles Release).
 
 ## Integrationstests

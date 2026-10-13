@@ -80,6 +80,7 @@ Stand der Tests: 29 Unit, 122 Integration, 21 E2E – lokal grün. Die CI auf Gi
 
 - Die Listen-Darstellung im Theme (Datumsbox, Pillen, Zeitstrahl wie im Click-Dummy) folgt in M8 als `skin-schallwende.css`; bis dahin zeigt das Plugin nur das neutrale Basis-CSS.
 - Die Suche umfasst zusätzlich das Feld „Mitwirkende“ (Abweichung von Spec `04`, begründet in `ARCHITECTURE.md`).
+- Menüeintrag „Events“ im Frontend: auf der Dev-Instanz per `.docker/add-events-nav-link.php`; auf der echten Website legt ihn der Betreiber im Menü an (Anleitung folgt in `USER_GUIDE.md`, M8). Das Plugin verändert keine Menüs.
 - Die Dev-Instanz braucht für `/termine/` sprechende Adressen (`wp rewrite structure …`, siehe `.docker/README.md`).
 
 ## Nächste Schritte
