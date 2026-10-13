@@ -1,0 +1,29 @@
+/* DinkyCal WP - category screen: the list alone, or the add form alone (like events and venues). */
+
+body.dinkycal-cat-list #col-left {
+	display: none;
+}
+
+body.dinkycal-cat-list #col-right {
+	float: none;
+	width: 100%;
+	padding: 0;
+}
+
+body.dinkycal-cat-add #col-right,
+body.dinkycal-cat-add .search-form,
+body.dinkycal-cat-add #col-left .form-wrap > h2 {
+	display: none;
+}
+
+body.dinkycal-cat-add #col-left {
+	float: none;
+	width: 100%;
+	max-width: 40rem;
+	padding: 0;
+}
+
+body.dinkycal-cat-add .dinkycal-cat-back {
+	display: inline-block;
+	margin: 0 0 1em;
+}

@@ -38,6 +38,10 @@ msgstr "Konzerte & Festivals"
 msgid "Club"
 msgstr "Verein"
 
+#: src/Admin/CategoryScreen.php:92
+msgid "← All categories"
+msgstr "← Alle Kategorien"
+
 #: src/Admin/DuplicateAction.php:57
 msgid "You are not allowed to copy this event."
 msgstr "Du darfst diesen Termin nicht kopieren."
@@ -113,13 +117,13 @@ msgid "Cancel"
 msgstr "Abbrechen"
 
 #: src/Admin/EventBulk.php:192 src/Admin/EventList.php:60
-#: src/Admin/EventMetabox.php:282 src/Admin/ImportExportPage.php:444
+#: src/Admin/EventMetabox.php:291 src/Admin/ImportExportPage.php:444
 #: templates/events-filter.php:28 blocks/events/edit.js:61
 #: blocks/next-event/edit.js:62
 msgid "Category"
 msgstr "Kategorie"
 
-#: src/Admin/EventBulk.php:192 src/Admin/EventMetabox.php:284
+#: src/Admin/EventBulk.php:192 src/Admin/EventMetabox.php:293
 msgid "— none —"
 msgstr "— keine —"
 
@@ -136,7 +140,7 @@ msgstr ""
 "Der Ort wird bei den Terminen entfernt. Name und Adresse bleiben in jedem "
 "Termin als Freitext erhalten."
 
-#: src/Admin/EventBulk.php:213 src/Admin/EventMetabox.php:349
+#: src/Admin/EventBulk.php:213 src/Admin/EventMetabox.php:358
 msgid "Tour"
 msgstr "Tour"
 
@@ -164,7 +168,7 @@ msgstr "Datum"
 msgid "Status"
 msgstr "Status"
 
-#: src/Admin/EventList.php:94 src/Admin/EventMetabox.php:303
+#: src/Admin/EventList.php:94 src/Admin/EventMetabox.php:312
 msgid "Club event"
 msgstr "Vereinsveranstaltung"
 
@@ -391,11 +395,11 @@ msgstr "Eintritt und Tickets"
 msgid "Admission"
 msgstr "Eintritt"
 
-#: src/Admin/EventMetabox.php:191
+#: src/Admin/EventMetabox.php:193
 msgid "Admission amount (optional)"
 msgstr "Eintrittsbetrag (optional)"
 
-#: src/Admin/EventMetabox.php:192
+#: src/Admin/EventMetabox.php:201
 msgid ""
 "A number such as 15 or 15,50 (0 = free). Visitors read the text above; the "
 "amount is only for search engines."
@@ -403,15 +407,15 @@ msgstr ""
 "Eine Zahl wie 15 oder 15,50 (0 = frei). Besucher lesen den Text oben; der "
 "Betrag dient nur den Suchmaschinen."
 
-#: src/Admin/EventMetabox.php:194
+#: src/Admin/EventMetabox.php:203
 msgid "Main button label"
 msgstr "Beschriftung des Hauptbuttons"
 
-#: src/Admin/EventMetabox.php:195
+#: src/Admin/EventMetabox.php:204
 msgid "Main button link"
 msgstr "Link des Hauptbuttons"
 
-#: src/Admin/EventMetabox.php:197
+#: src/Admin/EventMetabox.php:206
 msgid ""
 "For example \"Tickets\" with a link, or \"Registration\" with "
 "mailto:name@example.org"
@@ -419,72 +423,72 @@ msgstr ""
 "Zum Beispiel „Tickets“ mit einem Link oder „Anmeldung“ mit "
 "mailto:name@example.org"
 
-#: src/Admin/EventMetabox.php:221
+#: src/Admin/EventMetabox.php:230
 msgid "More links"
 msgstr "Weitere Links"
 
-#: src/Admin/EventMetabox.php:232
+#: src/Admin/EventMetabox.php:241
 msgid "Add another link"
 msgstr "Weiteren Link hinzufügen"
 
-#: src/Admin/EventMetabox.php:233
+#: src/Admin/EventMetabox.php:242
 msgid "Organizer, artists, programme. Only http:// and https:// addresses."
 msgstr ""
 "Veranstalter, Künstler, Programm. Nur Adressen mit http:// und https://."
 
-#: src/Admin/EventMetabox.php:250
+#: src/Admin/EventMetabox.php:259
 msgid "Link label"
 msgstr "Linkbeschriftung"
 
-#: src/Admin/EventMetabox.php:256
+#: src/Admin/EventMetabox.php:265
 msgid "Link address"
 msgstr "Linkadresse"
 
-#: src/Admin/EventMetabox.php:260
+#: src/Admin/EventMetabox.php:269
 msgid "Remove"
 msgstr "Entfernen"
 
-#: src/Admin/EventMetabox.php:280
+#: src/Admin/EventMetabox.php:289
 msgid "Classification"
 msgstr "Einordnung"
 
-#: src/Admin/EventMetabox.php:305
+#: src/Admin/EventMetabox.php:314
 msgid "Club events are marked with a club label."
 msgstr "Vereinsveranstaltungen werden mit einem Vereinslabel gekennzeichnet."
 
-#: src/Admin/EventMetabox.php:315
+#: src/Admin/EventMetabox.php:324
 msgid "Notice"
 msgstr "Hinweis"
 
-#: src/Admin/EventMetabox.php:317
+#: src/Admin/EventMetabox.php:326
 msgid "Notice for visitors"
 msgstr "Hinweis für Besucher"
 
-#: src/Admin/EventMetabox.php:319
+#: src/Admin/EventMetabox.php:328
 msgid "No notice"
 msgstr "Kein Hinweis"
 
-#: src/Admin/EventMetabox.php:333
+#: src/Admin/EventMetabox.php:342
 msgid "Own notice text (optional)"
 msgstr "Eigener Hinweistext (optional)"
 
-#: src/Admin/EventMetabox.php:335
+#: src/Admin/EventMetabox.php:344
 msgid "The event stays visible, with a coloured notice."
 msgstr "Der Termin bleibt sichtbar, mit einem farbigen Hinweis."
 
-#: src/Admin/EventMetabox.php:351
+#: src/Admin/EventMetabox.php:360
 msgid "Part of a tour"
 msgstr "Teil einer Tour"
 
-#: src/Admin/EventMetabox.php:353
+#: src/Admin/EventMetabox.php:362
 msgid "Not part of a tour"
 msgstr "Nicht Teil einer Tour"
 
-#: src/Admin/EventMetabox.php:356
+#: src/Admin/EventMetabox.php:365
 msgid "Start a new tour with this event"
 msgstr "Neue Tour mit diesem Termin beginnen"
 
-#: src/Admin/EventMetabox.php:364
+#: src/Admin/EventMetabox.php:373
 msgid ""
 "A tour groups the same programme on several dates, for example in different "
 "cities. The detail page then lists the other dates. To leave a tour, choose "
@@ -494,11 +498,11 @@ msgstr ""
 "Beispiel in verschiedenen Städten. Die Detailseite listet dann die weiteren "
 "Termine. Um eine Tour zu verlassen, wähle „Nicht Teil einer Tour“."
 
-#: src/Admin/EventMetabox.php:385
+#: src/Admin/EventMetabox.php:394
 msgid "Other dates of this tour"
 msgstr "Weitere Termine dieser Tour"
 
-#: src/Admin/EventMetabox.php:479
+#: src/Admin/EventMetabox.php:488
 msgid "Please enter a date. The event was saved as a draft."
 msgstr "Bitte gib ein Datum ein. Der Termin wurde als Entwurf gespeichert."
 

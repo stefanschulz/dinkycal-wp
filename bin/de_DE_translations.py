@@ -427,6 +427,7 @@ CTX = {
 
 # --- M9 -----------------------------------------------------------------------------------------------------------
 T.update({
+    "← All categories": "← Alle Kategorien",
     "Set category…": "Kategorie setzen …",
     "Set venue…": "Ort setzen …",
     "Remove venue…": "Ort entfernen …",

@@ -7,6 +7,7 @@
 
 namespace Dinkycal\WP;
 
+use Dinkycal\WP\Admin\CategoryScreen;
 use Dinkycal\WP\Admin\DuplicateAction;
 use Dinkycal\WP\Admin\EventBulk;
 use Dinkycal\WP\Admin\EventList;
@@ -101,6 +102,7 @@ final class Plugin {
 			( new EventMetabox() )->register();
 			( new EventList() )->register();
 			( new EventBulk() )->register();
+			( new CategoryScreen() )->register();
 			( new DuplicateAction() )->register();
 			( new VenueMetabox() )->register();
 			( new VenueList() )->register();

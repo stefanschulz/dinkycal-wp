@@ -9,6 +9,7 @@
 - Map after a click (Settings > Map): privacy notice and "Show map" button; Leaflet is shipped with the plugin, OpenStreetMap is contacted only after the click.
 - Optional numeric admission amount; with it the structured data contain an `offers` entry (currency filter `dinkycal_currency`).
 - Editors' handbook under Events > Handbook.
+- Categories: the list shows only an "Add New Category" button; the form opens on a page of its own (like events and venues) and returns to the list after saving.
 - `bin/convert-legacy-events.py`: converts the old schallwende "Termine" pages (2016–2026) into an import file (checked with all pages: 489 events, 171 venues).
 
 ## 0.9.0 – unreleased (M8: skin, privacy, translation, documentation)
