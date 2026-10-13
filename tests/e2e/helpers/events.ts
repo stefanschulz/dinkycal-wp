@@ -1,5 +1,5 @@
 import { execSync } from 'child_process';
-import { expect, Page } from '@playwright/test';
+import { APIRequestContext, APIResponse, expect, Page } from '@playwright/test';
 
 export const PREFIX = 'E2E ';
 
@@ -90,4 +90,15 @@ export async function update(page: Page): Promise<void> {
 export async function listRow(page: Page, title: string, view = 'all') {
     await page.goto(`/wp-admin/edit.php?post_type=dinkycal_event&dinkycal_view=${view}&s=${encodeURIComponent(PREFIX)}`);
     return page.locator('#the-list tr', { hasText: title });
+}
+
+/**
+ * GET without a browser. Node does not resolve *.localhost, so the request goes to the published port of the
+ * dev stack (E2E_API_URL, default http://127.0.0.1:8093) with the site's Host header.
+ */
+export async function apiGet(request: APIRequestContext, path: string, headers: Record<string, string> = {}): Promise<APIResponse> {
+    const base = process.env.E2E_API_URL ?? 'http://127.0.0.1:8093';
+    const host = new URL(process.env.E2E_BASE_URL ?? 'http://dinkycal-wp.localhost').host;
+
+    return request.get(base + path, { headers: { Host: host, ...headers }, maxRedirects: 0 });
 }

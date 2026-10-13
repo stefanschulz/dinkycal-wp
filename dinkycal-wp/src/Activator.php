@@ -24,6 +24,7 @@ final class Activator {
 	 */
 	public static function activate(): void {
 		Plugin::register_content_types();
+		Rewrite::add_rules();
 		Capabilities::grant();
 		self::seed_terms();
 

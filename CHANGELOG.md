@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0 – unreleased (M5: calendar feed and structured data)
+
+- Subscribable iCalendar feed `/termine/feed.ics` (also `?dinkycal_feed=ics`): published events only (cancelled ones with `STATUS:CANCELLED`), default range = events of the last twelve months plus all upcoming ones; parameters `kategorie`, `verein`, `scope=upcoming|past|all`, `limit`. `ETag`, `Last-Modified`, `304 Not Modified`, `Cache-Control: public, max-age=900`; `X-Robots-Tag: noindex`.
+- iCalendar rules ported from DinkyCal: floating times, all-day and multi-day events, events past midnight, RFC 5545 escaping, UTF-8 safe line folding, stable `UID` (`dinkycal-<id>@<host>`).
+- Single file `/termine/<slug>/ics/` (also `?format=ics`) and an "Add to calendar" link on the detail page that works without JavaScript; the link also carries `data-dinkycal-ics`, `data-uid`, `data-start`, `data-end`, `data-title`, `data-loc` for themes. Unpublished or protected events answer 404.
+- "Subscribe to the calendar (iCal)" link on the archive.
+- schema.org `MusicEvent` as JSON-LD on detail pages (empty keys left out, `EventCancelled`/`EventPostponed`, one `PerformingGroup` with the whole performers text, `organizer` for club events, no `offers` for free-text prices; filter `dinkycal_jsonld`).
+- Optional Open Graph and description metadata on detail pages; switches itself off when Yoast SEO, Rank Math, The SEO Framework or All in One SEO is active; filter `dinkycal_open_graph`.
+- Text for machine-readable output (titles, venues, categories) is HTML-decoded: no `&amp;` in calendars or structured data.
+
 ## 0.5.0 – unreleased (M4: event detail page)
 
 - Detail page `/termine/<slug>/`: title, lead line (date · venue), visible notice for cancelled / sold-out / changed / postponed events (`role="alert"` or `status`), image with caption, facts list (date, time, venue, performers, admission, info links – only filled rows), description, plain OpenStreetMap search link (nothing is loaded from OSM; `map_mode` = off hides it), main button (ticket / registration), link back to all events and up to three further upcoming events as cards.

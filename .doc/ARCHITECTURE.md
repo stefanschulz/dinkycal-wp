@@ -68,6 +68,16 @@ Transient je Benutzer. Der Block-Editor speichert Meta-Boxen per POST, der auf e
 - Slugs (`Frontend/Slugs`): `wp_unique_post_slug_is_bad_flat_slug` sperrt reservierte Wörter; `wp_unique_post_slug` bevorzugt `<slug>-<datum>`; weil der Block-Editor erst den Beitrag und danach das Formular mit dem Datum speichert, ersetzt `Slugs::apply_date_suffix()` nach dem Speichern der Metabox eine von WordPress erzeugte Zahl (`-2`) durch das Datum – ein vom Redakteur selbst gewählter Slug bleibt unangetastet.
 - „Zum Kalender hinzufügen“ erscheint auf der Detailseite erst mit M5 (Einzel-ICS).
 
+## Kalender und strukturierte Daten (M5)
+
+- **`Feeds/IcalWriter`** ist rein (Arrays rein, Text raus) und aus DinkyCal `IcalExporter` portiert; `Feeds/IcalEvent` übersetzt einen Termin-Beitrag in dieses Array (UID, Ort, Beschreibung, Kategorien). Derselbe Writer bedient Feed, Einzel-ICS und später den Admin-Export (M7).
+- **Feed:** `Feeds/FeedEndpoint` hängt sich in `template_redirect` ein; `response()` liefert Status, Header und Text (testbar), `maybe_serve()` gibt sie aus und beendet die Anfrage. Der ETag ist ein MD5 des Textes (verrät nichts Internes), `Last-Modified` das jüngste `post_modified_gmt`. Standardumfang: Termine mit Ende ≥ heute − 12 Monate (benannte `from`-Klausel von `EventQuery`).
+- **Adressen:** `Rewrite` registriert `^termine/feed\.ics/?$` und `^termine/([^/]+)/ics/?$` mit Priorität „top“; geflusht wird nur bei Aktivierung (und – sobald die Einstellungsseite existiert – beim Ändern von `archive_slug`/`feed_slug`). Ohne sprechende Adressen gelten `?dinkycal_feed=ics` und `?format=ics`.
+- **Einzel-ICS:** `Feeds/SingleIcs`. Nicht veröffentlichte, passwortgeschützte oder datumslose Termine ergeben die normale 404-Seite.
+- **Maschinenlesbare Texte** (Titel, Orte, Kategorien) werden mit `IcalWriter::html_to_text()` entschlüsselt: WordPress speichert Begriffsnamen (und Titel von Nutzern ohne `unfiltered_html`) HTML-maskiert, im Kalender soll `&` stehen, nicht `&amp;`. Dafür wird der rohe `post_title` benutzt, nicht `get_the_title()` (das würde typografische Entities erzeugen).
+- **JSON-LD** (`Schema/JsonLd`): Aufbau nach Spec `05` §4, `endDate` nach denselben Regeln wie `DTEND`; Ausgabe in `wp_head` nur für veröffentlichte Detailseiten; `</` wird als `<\/` ausgegeben.
+- **Open Graph** (`Frontend/OpenGraph`): kleines optionales Modul, schaltet sich bei aktivem SEO-Plugin selbst ab.
+
 ## Tests
 
 `tests/Integration/IntegrationTestCase` registriert Beitragstypen und Meta vor jedem Test neu und legt vor jeder Testklasse die Standardkategorien an – `WP_UnitTestCase` entfernt beides nach jedem Test bzw. jeder Klasse. E2E-Tests (`tests/e2e/editor-tasks.spec.ts`) bilden die Redakteursaufgaben im echten Block-Editor ab und räumen über WP-CLI im Docker-Stack auf (nur lokal).

@@ -12,6 +12,7 @@
  *     @type array       $links       Info links: label, url.
  *     @type array|null  $alert       Notice: text, role.
  *     @type string      $map_url     OpenStreetMap search link ('' = none).
+ *     @type array|null  $calendar    "Add to calendar": url and data attributes.
  *     @type array|null  $figure      Featured image: html, caption.
  *     @type string      $content     Description (filtered).
  *     @type string[]    $related     Cards of further events.
@@ -22,10 +23,18 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$dinkycal_view  = $context['view'];
-$dinkycal_meta  = $dinkycal_view['meta'];
-$dinkycal_class = implode( ' ', array_merge( array( 'dinkycal-event-single' ), $context['modifiers'] ) );
-$dinkycal_lead  = array_filter( array( $dinkycal_view['start_text'], $dinkycal_view['venue_title'] ), static fn ( $part ) => '' !== $part );
+$dinkycal_view           = $context['view'];
+$dinkycal_meta           = $dinkycal_view['meta'];
+$dinkycal_class          = implode( ' ', array_merge( array( 'dinkycal-event-single' ), $context['modifiers'] ) );
+$dinkycal_calendar_attrs = '';
+
+if ( null !== $context['calendar'] ) {
+	foreach ( $context['calendar']['attributes'] as $dinkycal_attr => $dinkycal_attr_value ) {
+		$dinkycal_calendar_attrs .= ' ' . esc_attr( $dinkycal_attr ) . ( '' !== $dinkycal_attr_value ? '="' . esc_attr( $dinkycal_attr_value ) . '"' : '' );
+	}
+}
+
+$dinkycal_lead = array_filter( array( $dinkycal_view['start_text'], $dinkycal_view['venue_title'] ), static fn ( $part ) => '' !== $part );
 ?>
 <article class="<?php echo esc_attr( $dinkycal_class ); ?>">
 	<header>
@@ -100,6 +109,9 @@ $dinkycal_lead  = array_filter( array( $dinkycal_view['start_text'], $dinkycal_v
 
 		<aside class="dinkycal-event-actions" aria-label="<?php echo esc_attr__( 'Actions', 'dinkycal' ); ?>">
 			<h2><?php esc_html_e( 'Join in', 'dinkycal' ); ?></h2>
+			<?php if ( null !== $context['calendar'] ) : ?>
+				<a class="dinkycal-btn" href="<?php echo esc_url( $context['calendar']['url'] ); ?>"<?php echo $dinkycal_calendar_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when built. ?>><?php esc_html_e( 'Add to calendar', 'dinkycal' ); ?></a>
+			<?php endif; ?>
 			<?php if ( null !== $context['ticket'] ) : ?>
 				<a class="dinkycal-btn dinkycal-btn--primary" rel="noopener" href="<?php echo esc_url( $context['ticket']['url'] ); ?>"><?php echo esc_html( $context['ticket']['label'] ); ?></a>
 			<?php endif; ?>

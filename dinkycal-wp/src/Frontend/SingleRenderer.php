@@ -7,6 +7,9 @@
 
 namespace Dinkycal\WP\Frontend;
 
+use Dinkycal\WP\Feeds\IcalEvent;
+use Dinkycal\WP\Feeds\IcalWriter;
+use Dinkycal\WP\Feeds\SingleIcs;
 use Dinkycal\WP\Meta\Validation;
 use Dinkycal\WP\PostTypes\EventPostType;
 use Dinkycal\WP\Query\EventQuery;
@@ -56,11 +59,40 @@ final class SingleRenderer {
 			'links'       => self::links( $meta ),
 			'alert'       => self::alert( $view ),
 			'map_url'     => self::map_url( $view ),
+			'calendar'    => self::calendar( $post, $view ),
 			'figure'      => self::figure( $post ),
 			'content'     => self::content( $post ),
 			'related'     => self::related( $post ),
 			'archive_url' => Renderer::archive_url(),
 			'modifiers'   => EventView::modifiers( $view ),
+		);
+	}
+
+	/**
+	 * "Add to calendar": link to the single iCalendar file, plus the values for themes that build the entry in the browser.
+	 *
+	 * @param \WP_Post             $post Event.
+	 * @param array<string, mixed> $view Event view model.
+	 * @return array{url: string, attributes: array<string, string>}|null
+	 */
+	private static function calendar( \WP_Post $post, array $view ): ?array {
+		if ( '' === $view['date_from'] ) {
+			return null;
+		}
+
+		$data  = IcalEvent::data( $post );
+		$range = IcalWriter::range( $data );
+
+		return array(
+			'url'        => SingleIcs::url( $post ),
+			'attributes' => array(
+				'data-dinkycal-ics' => '',
+				'data-uid'          => (string) $data['uid'],
+				'data-start'        => $range['start'],
+				'data-end'          => $range['end'],
+				'data-title'        => (string) $data['summary'],
+				'data-loc'          => (string) $data['location'],
+			),
 		);
 	}
 

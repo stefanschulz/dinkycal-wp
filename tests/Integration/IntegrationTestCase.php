@@ -39,6 +39,9 @@ abstract class IntegrationTestCase extends WP_UnitTestCase
     {
         parent::set_up();
 
+        // Styles enqueued by earlier tests would otherwise still count as enqueued (also as dependencies).
+        wp_styles()->queue = [];
+
         // WP_UnitTestCase unregisters custom post types and registered meta after every test; the plugin
         // only registers them once on `init`, so register them again for each test.
         \Dinkycal\WP\Plugin::register_content_types();

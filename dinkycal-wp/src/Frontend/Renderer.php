@@ -7,6 +7,7 @@
 
 namespace Dinkycal\WP\Frontend;
 
+use Dinkycal\WP\Feeds\FeedEndpoint;
 use Dinkycal\WP\Meta\Fields;
 use Dinkycal\WP\Meta\Validation;
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
@@ -228,6 +229,7 @@ final class Renderer {
 			'chips'       => $config['show_filter'] ? self::chips_html( $params, $base_url ) : '',
 			'pagination'  => $config['show_pagination'] ? self::pagination_html( $query, $params, $base_url ) : '',
 			'archive_url' => self::archive_url(),
+			'feed_url'    => ! empty( $config['archive'] ) ? FeedEndpoint::url() : '',
 		);
 
 		return Templates::render( 'events-list', $context );

@@ -1,6 +1,6 @@
 # DinkyCal WP – Projektstatus
 
-**Version**: 0.5.0 (M4) · **Stand**: 2026-10-13
+**Version**: 0.6.0 (M5) · **Stand**: 2026-10-13
 
 ## Meilensteine
 
@@ -11,8 +11,9 @@
 | M2 Orte | ✔ umgesetzt |
 | M3 Frontend-Liste | ✔ umgesetzt |
 | M4 Detailseite | ✔ umgesetzt |
-| M5 Kalender & strukturierte Daten | offen – als Nächstes |
-| M6–M8 | offen |
+| M5 Kalender & strukturierte Daten | ✔ umgesetzt (manuelle Abnahmepunkte offen, siehe unten) |
+| M6 „Nächster Termin“ und Mini-Liste | offen – als Nächstes |
+| M7–M8 | offen |
 | M9 Ausbau (Phase 2) | offen |
 
 ## M0 – Abnahme (Spec `09`)
@@ -103,6 +104,28 @@ Stand der Tests: 29 Unit, 145 Integration, 28 E2E – lokal grün. Die CI auf Gi
 - „Zum Kalender hinzufügen“ fehlt auf der Detailseite bis M5 (braucht den Einzel-ICS-Endpunkt).
 - Zeitformat: die Detailseite folgt dem WordPress-Zeitformat (auf der Dev-Instanz `7:30 pm`); für „19:30 Uhr“ das Format `H:i \U\h\r` einstellen.
 
+## M5 – Abnahme (Spec `09`)
+
+| Kriterium | Ergebnis |
+|---|---|
+| Feed mit Kopf, Kopfzeilen (ETag, Last-Modified, 304, Cache-Control), Faltung, Escaping, Umlaute | ✔ `IcalWriterTest` (Unit, inkl. Falten an jeder Zeichengrenze), `CalendarOutputTest`, E2E mit echten HTTP-Anfragen |
+| Ganztägig, mehrtägig, über Mitternacht, schwebende Zeiten, `STATUS`, stabile UID | ✔ Unit/Integration, E2E |
+| Abgesagte Termine mit `STATUS:CANCELLED`; Entwürfe, Papierkorb, Passwortschutz, private Termine nie im Feed | ✔ Integration + E2E |
+| Einzel-ICS, „Zum Kalender hinzufügen“ ohne JavaScript, `data-*`-Attribute, 404 bei Unveröffentlichtem | ✔ Integration + E2E (inkl. Download im Browser ohne JS) |
+| JSON-LD: leere Felder entfallen, Statuswerte, Endzeit-Regeln, `</script>`-sicher | ✔ Integration + E2E (geparstes JSON im echten Seitenkopf) |
+| Feed abonnierbar in Apple Kalender, Google Kalender, Thunderbird; Änderungen erscheinen nach dem Aktualisierungsintervall | **offen – manuell** (braucht eine von außen erreichbare Adresse bzw. Handarbeit am Gerät) |
+| JSON-LD besteht den Rich-Results-Test | **offen – manuell** (Google-Dienst; das Plugin selbst macht keine externen Anfragen) |
+| ICS-Validator (icalendar.org o. ä.) | **offen – manuell**; strukturell geprüft (CRLF, ≤ 75 Oktette, BEGIN/END balanciert) |
+
+Stand der Tests: 49 Unit, 177 Integration, 36 E2E – lokal grün. Die CI auf GitHub ist noch nicht gelaufen.
+
+**Hinweise**
+
+- Beim Praxistest am echten Feed fiel auf, dass WordPress Begriffsnamen als `&amp;` speichert – im Kalender stand `Concerts &amp; Festivals`. Behoben und per Test abgesichert (siehe `ARCHITECTURE.md`).
+- Feed-/Archiv-Slug aus den Einstellungen wirken erst nach dem Flushen der Rewrite-Regeln; die Einstellungsseite (Spec `03` §6) existiert noch nicht und wird das beim Speichern erledigen.
+- In der Spalte „Dabei sein“ stehen Kalender-Link, Hauptbutton und „Alle Termine“ untereinander; die Gestaltung folgt im Skin (M8).
+
 ## Nächste Schritte
 
-1. M5: ICS-Abo-Feed (`/termine/feed.ics`), Einzel-ICS (`/termine/<slug>/ics/`) mit „Zum Kalender hinzufügen“ auf der Detailseite, JSON-LD (`MusicEvent`), optional Open-Graph-Metadaten. `IcalWriter` wird aus DinkyCal `IcalExporter` portiert.
+1. M6: Block `dinkycal/next-event` (nächster nicht abgesagter Termin, Hero-Karte; ohne Termin keine Ausgabe, Datums-TTL-Hook `dinkycal_cache_ttl`), Block `dinkycal/event` (ein gewählter Termin als Karte), Shortcode `[dinkycal_event id=…]`.
+2. Einstellungsseite (Spec `03` §6) – steht in keinem Meilenstein explizit; Vorschlag: zusammen mit M7 (Import/Export) umsetzen, da dort auch die Admin-Unterseiten entstehen.

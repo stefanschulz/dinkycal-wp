@@ -15,6 +15,7 @@
  *     @type string $chips      Chip navigation markup.
  *     @type string $pagination Pagination markup.
  *     @type string $archive_url URL of the event archive.
+ *     @type string $feed_url   URL of the iCalendar feed ('' = no link).
  * }
  */
 
@@ -50,6 +51,10 @@ $dinkycal_list   = $context['card'] ? 'dinkycal-card-list' : 'dinkycal-event-lis
 			?>
 		</ol>
 	<?php endforeach; ?>
+
+	<?php if ( '' !== $context['feed_url'] ) : ?>
+		<p class="dinkycal-feed-link"><a href="<?php echo esc_url( $context['feed_url'] ); ?>"><?php esc_html_e( 'Subscribe to the calendar (iCal)', 'dinkycal' ); ?></a></p>
+	<?php endif; ?>
 
 	<?php echo $context['pagination']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in its template. ?>
 </section>

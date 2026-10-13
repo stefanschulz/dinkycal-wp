@@ -65,4 +65,13 @@ final class Settings {
 
 		return '' === $slug ? 'termine' : $slug;
 	}
+
+	/**
+	 * File name of the iCalendar feed below the archive, sanitized, never empty.
+	 */
+	public static function feed_slug(): string {
+		$slug = (string) preg_replace( '/[^a-z0-9._-]/', '', strtolower( (string) self::get( 'feed_slug' ) ) );
+
+		return '' === $slug ? 'feed.ics' : $slug;
+	}
 }
