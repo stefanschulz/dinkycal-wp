@@ -17,6 +17,9 @@ use Dinkycal\WP\Admin\VenueList;
 use Dinkycal\WP\Admin\VenueMetabox;
 use Dinkycal\WP\Admin\VenuePicker;
 use Dinkycal\WP\Admin\VenueTrash;
+use Dinkycal\WP\Frontend\Archive;
+use Dinkycal\WP\Frontend\Blocks\EventsBlock;
+use Dinkycal\WP\Frontend\Shortcodes;
 use Dinkycal\WP\Meta\EventMeta;
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
 use Dinkycal\WP\PostTypes\EventPostType;
@@ -53,6 +56,9 @@ final class Plugin {
 		add_action( 'init', array( new VenueMeta(), 'register' ) );
 		( new Search() )->register();
 		( new VenueTrash() )->register();
+		( new Archive() )->register();
+		( new Shortcodes() )->register();
+		add_action( 'init', array( new EventsBlock(), 'register' ) );
 		( new PublishGuard() )->register();
 
 		if ( is_admin() ) {

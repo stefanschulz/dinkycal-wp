@@ -1,0 +1,158 @@
+/*
+ * DinkyCal WP - neutral base styles. Layout only, no brand colours: the theme styles the dinkycal-* classes.
+ * All colours come from CSS variables with fallbacks. Disable with:
+ * add_filter( 'dinkycal_enqueue_styles', '__return_false' );
+ */
+.dinkycal-events {
+	--dinkycal-gap: 1rem;
+	--dinkycal-border: currentColor;
+	--dinkycal-muted: inherit;
+	--dinkycal-badge-bg: transparent;
+}
+
+.dinkycal-event-list,
+.dinkycal-card-list,
+.dinkycal-pagination-list {
+	margin: 0 0 var(--dinkycal-gap);
+	padding: 0;
+	list-style: none;
+}
+
+.dinkycal-event {
+	display: flex;
+	gap: var(--dinkycal-gap);
+	align-items: flex-start;
+	padding: var(--dinkycal-gap) 0;
+	border-bottom: 1px solid var(--dinkycal-border);
+}
+
+.dinkycal-event-datebox {
+	flex: 0 0 5rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	line-height: 1.2;
+}
+
+.dinkycal-event-day {
+	font-size: 2rem;
+	font-weight: 700;
+}
+
+.dinkycal-event-body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.dinkycal-event-body p {
+	margin: 0.2em 0;
+}
+
+.dinkycal-event-title {
+	margin: 0 0.5em 0 0;
+	display: inline;
+	font-size: 1.15em;
+}
+
+.dinkycal-badge {
+	display: inline-block;
+	padding: 0 0.5em;
+	border: 1px solid var(--dinkycal-border);
+	background: var(--dinkycal-badge-bg);
+	font-size: 0.8em;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.dinkycal-event--cancelled .dinkycal-event-title a {
+	text-decoration: line-through;
+}
+
+.dinkycal-card-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+	gap: var(--dinkycal-gap);
+}
+
+.dinkycal-card {
+	display: block;
+	padding: var(--dinkycal-gap);
+	border: 1px solid var(--dinkycal-border);
+}
+
+.dinkycal-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0 0 var(--dinkycal-gap);
+}
+
+.dinkycal-chip {
+	padding: 0.25em 0.9em;
+	border: 1px solid var(--dinkycal-border);
+	border-radius: 2em;
+	text-decoration: none;
+}
+
+.dinkycal-chip[aria-current="true"] {
+	font-weight: 700;
+	text-decoration: underline;
+}
+
+.dinkycal-filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem var(--dinkycal-gap);
+	align-items: flex-end;
+	margin: 0 0 var(--dinkycal-gap);
+}
+
+.dinkycal-filter p {
+	margin: 0;
+}
+
+.dinkycal-filter label {
+	display: block;
+}
+
+.dinkycal-month-heading {
+	margin: var(--dinkycal-gap) 0 0;
+}
+
+.dinkycal-pagination-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.dinkycal-pagination .page-numbers {
+	display: inline-block;
+	min-width: 2rem;
+	min-height: 2rem;
+	padding: 0.25rem 0.5rem;
+	text-align: center;
+	box-sizing: border-box;
+}
+
+.dinkycal-pagination .page-numbers[aria-current="page"] {
+	font-weight: 700;
+}
+
+@media (max-width: 36rem) {
+	.dinkycal-event {
+		flex-direction: column;
+	}
+
+	.dinkycal-event-datebox {
+		flex-direction: row;
+		gap: 0.5rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dinkycal-events * {
+		animation: none !important;
+		transition: none !important;
+	}
+}

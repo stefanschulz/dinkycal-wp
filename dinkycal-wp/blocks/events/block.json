@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "dinkycal/events",
+  "title": "Events",
+  "category": "widgets",
+  "icon": "calendar-alt",
+  "description": "A list of upcoming or past events. Same output as the [dinkycal_events] shortcode.",
+  "keywords": ["events", "calendar", "dates"],
+  "textdomain": "dinkycal",
+  "editorScript": "file:./edit.js",
+  "render": "file:./render.php",
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "scope": { "type": "string", "default": "upcoming", "enum": ["upcoming", "past"] },
+    "category": { "type": "string", "default": "" },
+    "clubOnly": { "type": "boolean", "default": false },
+    "limit": { "type": "number", "default": 5 },
+    "showFilter": { "type": "boolean", "default": false },
+    "showSearch": { "type": "boolean", "default": false },
+    "showPagination": { "type": "boolean", "default": false },
+    "groupByMonth": { "type": "boolean", "default": false },
+    "showDetailsLink": { "type": "boolean", "default": false },
+    "showImage": { "type": "boolean", "default": false },
+    "showPerformers": { "type": "boolean", "default": true },
+    "layout": { "type": "string", "default": "list", "enum": ["list", "cards"] },
+    "archive": { "type": "boolean", "default": false }
+  }
+}

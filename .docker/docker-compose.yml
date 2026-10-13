@@ -66,6 +66,7 @@ services:
     volumes:
       - wp_data:/var/www/html
       - ../dinkycal-wp:/var/www/html/wp-content/plugins/dinkycal-wp
+      - ..:/repo:ro
 
 volumes:
   db_data:

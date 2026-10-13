@@ -30,7 +30,7 @@ final class EventQuery {
 	 * Build `WP_Query` arguments.
 	 *
 	 * Supported `$params`: `scope` (upcoming|past|all), `from`/`to` (YYYY-MM-DD, only narrow the scope),
-	 * `search`, `category` (slug), `venue` (ID), `club` (bool), `notice` (type), `include_undated` (bool, admin),
+	 * `search`, `category` (slug), `venue` (ID), `club` (bool), `notice` (type), `include_undated` (bool, admin), `hide_cancelled` (bool),
 	 * `limit`, `paged`, `post_status`.
 	 *
 	 * @param array<string, mixed> $params Query parameters.
@@ -87,6 +87,21 @@ final class EventQuery {
 			);
 		}
 
+		if ( ! empty( $params['hide_cancelled'] ) ) {
+			$meta_query[] = array(
+				'relation' => 'OR',
+				array(
+					'key'     => Fields::key( 'notice' ),
+					'compare' => 'NOT EXISTS',
+				),
+				array(
+					'key'     => Fields::key( 'notice' ),
+					'value'   => 'cancelled',
+					'compare' => '!=',
+				),
+			);
+		}
+
 		if ( ! empty( $params['notice'] ) && is_string( $params['notice'] ) ) {
 			$meta_query[] = array(
 				'key'   => Fields::key( 'notice' ),
@@ -109,6 +124,19 @@ final class EventQuery {
 			),
 		);
 
+		$meta_query['dinkycal_time'] = array(
+			'relation'           => 'OR',
+			'dinkycal_time_from' => array(
+				'key'     => Fields::key( 'time_from' ),
+				'compare' => 'EXISTS',
+				'type'    => 'TIME',
+			),
+			'dinkycal_no_time'   => array(
+				'key'     => Fields::key( 'time_from' ),
+				'compare' => 'NOT EXISTS',
+			),
+		);
+
 		$direction = $desc ? 'DESC' : 'ASC';
 
 		$args = array(
@@ -117,6 +145,7 @@ final class EventQuery {
 			'meta_query'          => $meta_query, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 			'orderby'             => array(
 				'dinkycal_date_from' => $direction,
+				'dinkycal_time_from' => $direction,
 				'title'              => 'ASC',
 			),
 			'ignore_sticky_posts' => true,
