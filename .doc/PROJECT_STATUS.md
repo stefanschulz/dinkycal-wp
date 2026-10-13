@@ -29,7 +29,7 @@ Bekannt: Der Integrationslauf meldet eine PHPUnit-Deprecation aus der WordPress-
 
 | Kriterium | Ergebnis |
 |---|---|
-| Alle Validierungsregeln aus `02` per Test abgedeckt | ✔ `ValidationTest` (17 Tests) |
+| Alle Validierungsregeln aus `02` per Test abgedeckt | ✔ `ValidationTest` (16 Tests) |
 | Termin mit allen Feldern speichern, ändern, abgesagt markieren, duplizieren, Papierkorb | ✔ Integrationstests + E2E im echten Block-Editor (Aufgaben 1–5 des Testdrehbuchs; Aufgabe 6 „Vereinsveranstaltung“ nur auf Integrationsebene: Häkchen speichern, Bulk an/aus – im Browser noch nicht) |
 | Veröffentlichen ohne Datum wird abgefangen | ✔ Integration (Metabox, Bulk Edit) + E2E (Entwurf, Meldung nach Neuladen) |
 | Speichern über Autosave/Quick-Edit/Revision zerstört keine Meta | ✔ `EventSavingTest` |
