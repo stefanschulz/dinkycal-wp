@@ -87,6 +87,7 @@ final class SettingsPage {
 		$this->field( 'display', 'show_cancelled_in_lists', __( 'Cancelled events in lists', 'dinkycal' ), 'checkbox', __( 'Keep cancelled events visible (with their notice). Switch off to hide them from lists; their own page and the calendar feed still show them.', 'dinkycal' ) );
 		$this->field( 'addresses', 'archive_slug', __( 'Address of the event list', 'dinkycal' ), 'text', __( 'For example "termine" gives /termine/. The addresses are updated when you save.', 'dinkycal' ) );
 		$this->field( 'addresses', 'feed_slug', __( 'Name of the calendar feed', 'dinkycal' ), 'text', __( 'The iCalendar file below the event list address, for example feed.ics.', 'dinkycal' ) );
+		$this->field( 'addresses', 'legacy_redirects', __( 'Redirect old addresses', 'dinkycal' ), 'checkbox', __( 'Send visitors of the old website addresses (/news/Termine.html, /news/Termine2024.html, /atom/Termine.xml) to the new event list, archive and feed.', 'dinkycal' ) );
 		$this->field(
 			'design',
 			'skin',

@@ -31,6 +31,7 @@ final class Settings {
 			'archive_slug'            => 'termine',
 			'feed_slug'               => 'feed.ics',
 			'map_mode'                => 'link',
+			'legacy_redirects'        => false,
 			'skin'                    => 'none',
 			'club_event_label'        => '',
 			'uninstall_delete_data'   => false,
@@ -103,6 +104,8 @@ final class Settings {
 		$clean['archive_slug'] = '' === $archive || in_array( $archive, array( 'wp-admin', 'wp-content', 'wp-json', 'feed', 'page' ), true ) ? (string) $defaults['archive_slug'] : $archive;
 		$feed                  = (string) preg_replace( '/[^a-z0-9._-]/', '', strtolower( isset( $input['feed_slug'] ) && is_scalar( $input['feed_slug'] ) ? (string) $input['feed_slug'] : '' ) );
 		$clean['feed_slug']    = '' === $feed || str_starts_with( $feed, '.' ) ? (string) $defaults['feed_slug'] : $feed;
+
+		$clean['legacy_redirects'] = ! empty( $input['legacy_redirects'] );
 
 		$map               = isset( $input['map_mode'] ) && is_string( $input['map_mode'] ) ? $input['map_mode'] : '';
 		$clean['map_mode'] = in_array( $map, array( 'off', 'link' ), true ) ? $map : (string) $defaults['map_mode'];
