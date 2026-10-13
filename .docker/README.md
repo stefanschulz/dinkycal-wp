@@ -66,3 +66,13 @@ Der Plugin-Ordner ist live aus dem Repo eingebunden. `wp plugin uninstall dinkyc
 docker compose -f .docker/docker-compose.yml run --rm wpcli wp plugin deactivate dinkycal-wp
 docker compose -f .docker/docker-compose.yml run --rm wpcli wp plugin uninstall dinkycal-wp --skip-delete
 ```
+
+## Demo-Inhalte
+
+`seed-demo.php` legt Beispieltermine (inkl. abgesagt, ausverkauft, verschoben, mehrtägig, Archiv, Entwurf, mit Bild) und die Seiten `/demo-startseite/`, `/demo-bloecke/`, `/demo-shortcodes/`, `/demo-leer/` an (alle Blöcke und Shortcodes in üblichen Varianten). Wiederholbar; ersetzt nur Inhalte mit „Demo“ im Titel:
+
+```bash
+docker compose -f .docker/docker-compose.yml run --rm -T wpcli wp eval-file /repo/.docker/seed-demo.php
+```
+
+Vor den E2E-Tests entfernen (sie erwarten eine leere Datenbank): alle `dinkycal_event`/`dinkycal_venue`-Beiträge inkl. Papierkorb löschen.
