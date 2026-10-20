@@ -20,6 +20,11 @@ services:
       MYSQL_ROOT_PASSWORD: root
     volumes:
       - db_data:/var/lib/mysql
+    networks:
+      default:
+        # The shared dev-proxy network has other projects' databases that also answer to "db".
+        aliases:
+          - dinkycal-wp-db
 
   wordpress:
     image: wordpress:php8.4-apache
@@ -38,7 +43,7 @@ services:
       traefik.http.routers.dinkycal-wp.rule: Host(`dinkycal-wp.localhost`)
       traefik.http.services.dinkycal-wp.loadbalancer.server.port: "80"
     environment:
-      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_HOST: dinkycal-wp-db
       WORDPRESS_DB_NAME: wordpress
       WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress
@@ -60,7 +65,7 @@ services:
       - db
     user: "33:33"
     environment:
-      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_HOST: dinkycal-wp-db
       WORDPRESS_DB_NAME: wordpress
       WORDPRESS_DB_USER: wordpress
       WORDPRESS_DB_PASSWORD: wordpress

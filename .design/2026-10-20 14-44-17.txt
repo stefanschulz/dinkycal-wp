@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="2022px" height="2022px" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g transform="matrix(1,0,0,1,-114.572,-114.03)">
+        <ellipse cx="1125.126" cy="1124.709" rx="1010.554" ry="1010.679" style="fill:rgb(27,35,44);"/>
+        <circle cx="1125.126" cy="1126.967" r="937.5" style="fill:rgb(224,161,61);"/>
+        <ellipse cx="1125.126" cy="1124.709" rx="850.157" ry="850.263" style="fill:rgb(27,35,44);"/>
+    </g>
+</svg>

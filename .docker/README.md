@@ -40,7 +40,7 @@ Einmalig (Testbibliothek + Test-Datenbank, siehe `bin/install-wp-tests.sh`):
 
 ```bash
 docker compose -f .docker/docker-compose.yml exec -T db mysql -uroot -proot -e "CREATE DATABASE IF NOT EXISTS wordpress_test; GRANT ALL PRIVILEGES ON wordpress_test.* TO 'wordpress'@'%'; FLUSH PRIVILEGES;"
-MSYS_NO_PATHCONV=1 docker compose -f .docker/docker-compose.yml exec -T wordpress bash /repo/bin/install-wp-tests.sh wordpress_test wordpress wordpress db
+MSYS_NO_PATHCONV=1 docker compose -f .docker/docker-compose.yml exec -T wordpress bash /repo/bin/install-wp-tests.sh wordpress_test wordpress wordpress dinkycal-wp-db
 ```
 
 Dann jederzeit:

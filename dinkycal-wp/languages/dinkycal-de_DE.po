@@ -17,12 +17,13 @@ msgstr "DinkyCal WP"
 #. Description of the plugin
 #: dinkycal-wp.php
 msgid ""
-"Lean event management for WordPress: events, venues, list/detail output, "
-"blocks, iCal feed and schema.org data. No external requests."
+"Slim event calendar: events, tags, reusable venues, tours, blocks, iCalendar"
+" feed and schema.org data. No cookies; nothing is loaded from third parties "
+"unless a visitor clicks for a map."
 msgstr ""
-"Schlanke Terminverwaltung für WordPress: Termine, Orte, Liste und "
-"Detailseite, Blöcke, iCal-Feed und schema.org-Daten. Keine externen "
-"Anfragen."
+"Schlanker Terminkalender: Termine, Tags, wiederverwendbare Orte, Touren, "
+"Blöcke, iCalendar-Feed und schema.org-Daten. Keine Cookies; von Dritten wird"
+" nichts geladen, solange Besucher nicht für eine Karte klicken."
 
 #. Author of the plugin
 #: dinkycal-wp.php

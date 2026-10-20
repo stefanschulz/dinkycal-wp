@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="DinkyCal" width="100%" height="100%" role="img" viewBox="0 0 100 100" style="fill-rule:evenodd;stroke-linecap:round;stroke-linejoin:round">
+  <title>DinkyCal</title>
+  <path d="M32 12V27M68 12V27" style="fill:none;stroke:currentColor;stroke-width:9px"/>
+  <path d="M21 24H79A9 9 0 0 1 88 33V81A9 9 0 0 1 79 90H21A9 9 0 0 1 12 81V33A9 9 0 0 1 21 24ZM25 32H75A5 5 0 0 1 80 37V45A5 5 0 0 1 75 50H25A5 5 0 0 1 20 45V37A5 5 0 0 1 25 32Z" fill="currentColor"/>
+</svg>

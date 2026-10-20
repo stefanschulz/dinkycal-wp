@@ -8,7 +8,7 @@ import polib
 
 T = {
     "DinkyCal WP": "DinkyCal WP",
-    "Lean event management for WordPress: events, venues, list/detail output, blocks, iCal feed and schema.org data. No external requests.": "Schlanke Terminverwaltung für WordPress: Termine, Orte, Liste und Detailseite, Blöcke, iCal-Feed und schema.org-Daten. Keine externen Anfragen.",
+    "Slim event calendar: events, tags, reusable venues, tours, blocks, iCalendar feed and schema.org data. No cookies; nothing is loaded from third parties unless a visitor clicks for a map.": "Schlanker Terminkalender: Termine, Tags, wiederverwendbare Orte, Touren, Blöcke, iCalendar-Feed und schema.org-Daten. Keine Cookies; von Dritten wird nichts geladen, solange Besucher nicht für eine Karte klicken.",
     "Stefan Schulz": "Stefan Schulz",
     "Concerts & Festivals": "Konzerte & Festivals",
     "Club": "Verein",

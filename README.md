@@ -1,19 +1,32 @@
 # DinkyCal WP
 
-Lean event management for WordPress (GPL-3.0-or-later): events, venues, categories, list and detail pages, blocks and shortcodes, iCalendar feed, schema.org data – no external requests, no cookies, no bookings. The WordPress edition of DinkyCal (Joomla); data can be exchanged in the DinkyCal JSON/ZIP format. Built for the schallwende e. V. website.
+Event calendars on a WordPress site tend to bring more than the job needs: a booking suite, tracking scripts, map and font services that load for every visitor, when all you want is a tidy list of dates and venues. DinkyCal WP is a slim plugin to manage and show events, with categories, free-form tags, reusable venues, tours that group the same show across several dates, a detail page per event, blocks and shortcodes, an iCalendar feed to subscribe to, schema.org data for search engines, and German and English included. Nothing is requested from third parties unless a visitor clicks for a map, and no cookies are set. Data moves in and out in the same format as DinkyCal for Joomla, so a calendar can travel between both and back without losing its venues, tours or images.
 
-**Status:** phases 1 and 2 implemented (milestones M0–M9, except the optional block-editor sidebar). Requires WordPress ≥ 7.0 and PHP ≥ 8.2. German (de_DE) translation included.
+GPL-3.0-or-later. Built for the schallwende e. V. website. Requires WordPress 7.0 or newer and PHP 8.2 or newer.
+
+## Features
+
+- Manage events with start and end dates, optional times, categories, any number of tags, a featured image, a description, ticket and info links, and flag them with a notice badge (cancelled, sold out, programme change, postponed).
+- Keep a shared pool of venues with an address: entered once, reused often; spot duplicates and unused venues, and merge them without losing a single event. A map is a plain link to OpenStreetMap, or loads only after a click.
+- Group the same show on several dates into a tour: every date keeps its own venue and description, and each date's page lists the other upcoming dates of the tour.
+- Show the calendar your way: an event list with upcoming or past entries, category and club filters, search, date range, month grouping, paging, and a list or card layout; place events anywhere with blocks (event list, next event, single event) or shortcodes.
+- Get readable URLs from WordPress permalinks, with the date added to the address when two events share a title, an iCalendar feed to subscribe to, an add-to-calendar link on every event, an RSS/Atom feed, and schema.org data for search engines.
+- Work comfortably as an editor: duplicate an event as a draft, change many events at once (category, venue, tour, tags), a handbook inside the admin, and a German translation included.
+- Keep visitors' data to themselves: no cookies, and nothing is requested from third parties until a visitor asks for a map.
+- Move data in and out: export to JSON or a ZIP with the images, to iCalendar for other calendar apps, and import it again, with a dry run first, also from WP-CLI.
+- The format is shared with the Joomla sister extension DinkyCal, so a calendar can move between the two systems.
 
 ## Install
-Download `dinkycal-wp-<version>.zip` (see `php build-package.php`, SHA-256 file alongside), upload it under *Plugins → Add New → Upload*, activate. Events appear under **Events**; the list is at `/termine/` and the calendar feed at `/termine/feed.ics`.
+Download `dinkycal-wp-<version>.zip` (see `php build-package.php`, SHA-256 file alongside), upload it under *Plugins → Add New → Upload*, activate. Events appear under **Events**; the list is at `/termine/` (the address can be changed in the settings), the calendar feed at `/termine/feed.ics`.
 
 ## Documentation
-- Editors: [.doc/USER_GUIDE.md](.doc/USER_GUIDE.md) (German)
+- Editors: [.doc/USER_GUIDE.md](.doc/USER_GUIDE.md) (German; also shown under *Events → Handbook*)
 - Theme authors: [.doc/THEME_GUIDE.md](.doc/THEME_GUIDE.md) – markup contract, overrides, hooks, skin
+- Exchange format: [.doc/AUSTAUSCHFORMAT.md](.doc/AUSTAUSCHFORMAT.md)
 - Developers: [.doc/DEVELOPER_GUIDE.md](.doc/DEVELOPER_GUIDE.md), [.doc/ARCHITECTURE.md](.doc/ARCHITECTURE.md)
 - Plan and status: [.doc/PLAN.md](.doc/PLAN.md), [.doc/PROJECT_STATUS.md](.doc/PROJECT_STATUS.md), [CHANGELOG.md](CHANGELOG.md)
 
 The plugin itself lives in [`dinkycal-wp/`](dinkycal-wp/); `php build-package.php` zips it for installation.
 
 ## Privacy
-No requests to third parties when a page is viewed (no fonts, maps, analytics), no cookies. The "find the venue on a map" link opens OpenStreetMap only when clicked. A suggested paragraph for the privacy policy is offered in *Settings → Privacy*.
+No requests to third parties when a page is viewed (no fonts, maps, analytics), no cookies. The "find the venue on a map" link opens OpenStreetMap only when clicked; the optional click-to-load map contacts OpenStreetMap only after the visitor has seen a notice and clicked. A suggested paragraph for the privacy policy is offered in *Settings → Privacy*.
