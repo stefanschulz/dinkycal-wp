@@ -58,3 +58,5 @@ wp-config.php
 
 # Placeholder that Docker creates for the handbook bind mount (the release build copies the real file)
 /dinkycal-wp/docs/
+
+.claude/handoff/
