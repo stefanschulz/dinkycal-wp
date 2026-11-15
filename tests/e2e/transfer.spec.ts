@@ -197,7 +197,8 @@ test('settings: a page with the same address is reported', async ({ page }) => {
         await page.getByLabel('Address of the event list').fill('konzerte');
         await page.getByRole('button', { name: 'Save Changes' }).click();
 
-        await expect(page.locator('.notice-warning')).toContainText('already uses the address /konzerte/');
+        // Other notices (for example a WordPress update) can be warnings too: look for ours.
+        await expect(page.locator('.notice-warning', { hasText: 'already uses the address /konzerte/' })).toBeVisible();
     } finally {
         await page.goto('/wp-admin/edit.php?post_type=dinkycal_event&page=dinkycal-settings');
         await page.getByLabel('Address of the event list').fill('termine');
