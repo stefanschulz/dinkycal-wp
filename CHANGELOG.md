@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.2 – unreleased (image paths as agreed with DinkyCal J!)
+
+- Exported images are written as `images/uploads/<path in the uploads folder>` (in the ZIP below `media/`), so they stay apart from DinkyCal J!'s own images. The import removes the prefix again; DinkyCal style paths (`images/events/a.jpg`) and older WordPress exports (`images/2026/10/a.jpg`) import as before.
+
 ## 0.11.1 – unreleased (alignment with DinkyCal J! 1.7.1)
 
 - Tour keys follow the shared exchange format: 1 to 32 letters and digits, case kept (before, only 16 hexadecimal characters were accepted, so other keys were dropped on import).

@@ -345,8 +345,10 @@ final class TransferArchiveTest extends IntegrationTestCase
 
     public function testExportedImagesTravelInTheZipAndComeBack(): void
     {
-        $entry = 'images/' . $this->folder . '/poster.png';
-        Service::import($this->zip($this->export_document([$this->export_event(1, ['title' => 'Round', 'image' => $entry])]), [$entry => $this->png()]), false);
+        // A Joomla style archive (images/<folder>/…) comes in; WordPress writes its own files as images/uploads/<path>.
+        $joomla = 'images/' . $this->folder . '/poster.png';
+        $entry  = 'images/uploads/' . $this->folder . '/poster.png';
+        Service::import($this->zip($this->export_document([$this->export_event(1, ['title' => 'Round', 'image' => $joomla])]), [$joomla => $this->png()]), false);
 
         $zip = $this->write_tmp('', 'zip');
         $counts = Service::export_zip($zip);
@@ -360,7 +362,7 @@ final class TransferArchiveTest extends IntegrationTestCase
         $this->assertArrayHasKey($entry, $reader->media());
         $this->assertSame(hash('sha256', $this->png()), $reader->media()[$entry]['sha256']);
 
-        // Into an empty library: the image is restored under the same portable path.
+        // Into an empty library: the image is restored where it was in the uploads folder (the prefix is removed again).
         foreach (Posts::all(EventPostType::NAME) as $post) {
             $thumbnail = (int) get_post_thumbnail_id($post);
             wp_delete_post($post->ID, true);

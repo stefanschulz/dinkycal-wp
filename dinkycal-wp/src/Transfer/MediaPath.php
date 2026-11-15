@@ -14,12 +14,19 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Archives are untrusted input on import, so one shared definition of "a path we are willing to read or
  * write" keeps export and import consistent. Portable paths look like DinkyCal's: `images/<folder>/<file>`.
- * In WordPress they are the path inside the uploads folder with `images/` in front
- * (`2026/10/poster.jpg` is `images/2026/10/poster.jpg`).
+ * WordPress files are written as `images/uploads/<path inside the uploads folder>` (`2026/10/poster.jpg` is
+ * `images/uploads/2026/10/poster.jpg`), so they stay apart from DinkyCal's own images in Joomla (agreed with
+ * DinkyCal J!, see `.doc/AUSTAUSCHFORMAT.md`). On import that prefix is removed again; any other `images/<path>`
+ * (DinkyCal style, `images/events/a.jpg`) lands at `<path>` in the uploads folder.
  */
 final class MediaPath {
 
 	public const PREFIX = 'images/';
+
+	/**
+	 * Where files of the WordPress uploads folder live in an archive.
+	 */
+	public const UPLOADS_PREFIX = 'images/uploads/';
 
 	/**
 	 * SVG is left out on purpose: it can carry script.
@@ -44,7 +51,7 @@ final class MediaPath {
 	 * @param string $attached_file Value of `_wp_attached_file` (relative to the uploads folder).
 	 */
 	public static function from_attached_file( string $attached_file ): ?string {
-		return self::normalize( self::PREFIX . ltrim( str_replace( '\\', '/', $attached_file ), '/' ) );
+		return self::normalize( self::UPLOADS_PREFIX . ltrim( str_replace( '\\', '/', $attached_file ), '/' ) );
 	}
 
 	/**
@@ -53,6 +60,10 @@ final class MediaPath {
 	 * @param string $portable Portable path (already normalized).
 	 */
 	public static function to_attached_file( string $portable ): string {
+		if ( str_starts_with( $portable, self::UPLOADS_PREFIX ) ) {
+			return substr( $portable, strlen( self::UPLOADS_PREFIX ) );
+		}
+
 		return substr( $portable, strlen( self::PREFIX ) );
 	}
 

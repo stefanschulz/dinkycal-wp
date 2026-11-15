@@ -74,9 +74,16 @@ final class MediaPathTest extends TestCase
     {
         $portable = MediaPath::from_attached_file('2026/10/poster.jpg');
 
-        $this->assertSame('images/2026/10/poster.jpg', $portable);
+        $this->assertSame('images/uploads/2026/10/poster.jpg', $portable, 'WordPress files are told apart from DinkyCal J! images');
         $this->assertSame('2026/10/poster.jpg', MediaPath::to_attached_file((string) $portable));
+        $this->assertSame('uploads/a.jpg', MediaPath::to_attached_file((string) MediaPath::from_attached_file('uploads/a.jpg')), 'only one prefix is removed');
         $this->assertNull(MediaPath::from_attached_file('2026/10/poster.svg'));
         $this->assertNull(MediaPath::from_attached_file('../secret.jpg'));
+    }
+
+    public function testDinkyCalStylePathsLandInTheUploadsFolderAsTheyAre(): void
+    {
+        $this->assertSame('events/2023/a.jpg', MediaPath::to_attached_file('images/events/2023/a.jpg'));
+        $this->assertSame('2026/10/a.jpg', MediaPath::to_attached_file('images/uploads/2026/10/a.jpg'));
     }
 }

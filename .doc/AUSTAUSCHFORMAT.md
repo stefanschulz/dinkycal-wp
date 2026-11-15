@@ -1,4 +1,4 @@
-# Austauschformat `dinkycal-export` (Stand 0.11.0)
+# Austauschformat `dinkycal-export` (Stand 0.11.2)
 
 Gemeinsames Format von DinkyCal J! (Joomla) und DinkyCal WP. **Maßgeblich ist `P:\dev\dinkycal\.doc\export-format.md`** (Joomla-Projekt, Stand 1.7.1); diese Seite fasst zusammen, was für die WordPress-Seite zählt, und hält fest, wie DinkyCal WP die Regeln umsetzt. Bei Abweichungen gilt das Joomla-Dokument.
 
@@ -19,7 +19,7 @@ Gemeinsames Format von DinkyCal J! (Joomla) und DinkyCal WP. **Maßgeblich ist `
   "format": "dinkycal-export",
   "format_version": 1,
   "generator": "dinkycal-wp",
-  "component_version": "0.11.1",
+  "component_version": "0.11.2",
   "exported_at": "2026-10-13T17:00:00Z",
   "categories": [ { "id": 1, "title": "…", "alias": "…", "description": "", "published": 1, "ordering": 1, "created": null, "modified": null } ],
   "tags":       [ { "id": 5, "title": "Open air", "alias": "open-air", "description": "" } ],
@@ -53,7 +53,7 @@ Standard beim Export aus DinkyCal WP: „verschoben“ wird „Programmänderung
 
 Entschieden ist noch nichts; WP stellt sich darauf ein, sobald J! festlegt.
 
-1. **Bildpfade.** WP schreibt Bilder unter `images/<Pfad unterhalb von uploads>` (z. B. `images/2026/10/foto.jpg`), im ZIP unter `media/images/…`. J! schlägt `images/uploads/<Jahr>/<Monat>/<Datei>` vor. Beides ist gültig (J! akzeptiert jeden Pfad unter `images/`); mit dem Präfix `uploads/` wären WP-Bilder in Joomla klar von eigenen getrennt. Umstellen würde WP in `Transfer/MediaPath`; der Rückweg (J! → WP) legt `images/…` in der Mediathek ab.
+1. **Bildpfade – entschieden (0.11.2).** WP schreibt Bilder als `images/uploads/<Pfad unterhalb von uploads>` (z. B. `images/uploads/2026/10/foto.jpg`), im ZIP unter `media/images/uploads/…`, wie J! es vorgeschlagen hat; so sind WP-Bilder in Joomla von eigenen getrennt. Beim Import entfernt WP das Präfix `images/uploads/` wieder (ein WP-Export landet am alten Platz der Mediathek); jeder andere Pfad `images/<Pfad>` (J!-Stil, z. B. `images/events/a.jpg`) landet als `<Pfad>` im Uploads-Ordner. Ältere WP-Exporte (`images/2026/10/…`) lassen sich weiter importieren.
 2. **Slugs bei Touren.** Mehrere Termine mit gleichem `alias`: WP macht daraus eindeutige Slugs (`<slug>-<Datum>`), der Alias ist nur ein Vorschlag.
 3. **Beschreibungs-HTML.** WP bereinigt mit `wp_kses_post`, J! mit dem Joomla-Textfilter; das Ergebnis kann abweichen.
 4. **Club.** J! kennt kein Sonder-Tag „Club“. Die WP-Seite schreibt das Club-Tag als normales Tag und im Kompatibilitätsmodus zusätzlich die Club-Kategorie.
