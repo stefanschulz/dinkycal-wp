@@ -262,4 +262,26 @@ final class TagTest extends IntegrationTestCase
         $this->assertTrue(Tags::is_club($id));
         $this->assertSame(DINKYCAL_VERSION, get_option(\Dinkycal\WP\Plugin::DB_VERSION_OPTION));
     }
+
+    public function testUnknownTagReferencesAreReportedAndSkipped(): void
+    {
+        $document         = $this->export_document([$this->export_event(1, ['title' => 'Dangling', 'tag_ids' => [1, 42]])]);
+        $document['tags'] = [['id' => 1, 'title' => 'Open air', 'alias' => 'open-air', 'description' => '']];
+
+        $result = $this->import_document($document);
+
+        $this->assertArrayHasKey('tag_unknown', $result['warnings']);
+        $this->assertTrue(has_term('open-air', TagTaxonomy::NAME, $this->eventByTitle('Dangling')->ID));
+    }
+
+    public function testTourKeysOfTheSharedFormatSurviveTheImport(): void
+    {
+        $this->import_document($this->export_document([
+            $this->export_event(1, ['title' => 'Tour A', 'tour' => 'Abc123xyz', 'date_from' => '2027-02-01', 'date_to' => '2027-02-01']),
+            $this->export_event(2, ['title' => 'Tour B', 'tour' => 'Abc123xyz', 'date_from' => '2027-02-02', 'date_to' => '2027-02-02']),
+        ]));
+
+        $this->assertSame('Abc123xyz', \Dinkycal\WP\Meta\EventMeta::get($this->eventByTitle('Tour A')->ID)['tour']);
+        $this->assertSame(2, \Dinkycal\WP\Tours\Tours::count('Abc123xyz'));
+    }
 }

@@ -112,7 +112,7 @@ final class EventBulkTest extends IntegrationTestCase
     {
         $a = $this->create_event();
 
-        $this->assertSame(0, EventBulk::apply('tour', 'nope', [$a]));
+        $this->assertSame(0, EventBulk::apply('tour', 'not a key!', [$a]));
         $this->assertSame('', EventMeta::get($a)['tour']);
     }
 

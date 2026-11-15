@@ -132,9 +132,12 @@ final class ValidationTest extends IntegrationTestCase
 
     public function testTourKeyMustBe16LowercaseHexCharacters(): void
     {
-        $this->assertSame('0123456789abcdef', Validation::tour('0123456789ABCDEF'));
-        $this->assertSame('', Validation::tour('xyz'));
-        $this->assertSame('', Validation::tour('0123456789abcde'));
+        $this->assertSame('0123456789ABCDEF', Validation::tour('0123456789ABCDEF'), 'the key is kept as written');
+        $this->assertSame('xyz', Validation::tour('xyz'), 'the shared format allows 1 to 32 letters and digits');
+        $this->assertSame('a1', Validation::tour(' a1 '));
+        $this->assertSame('', Validation::tour(str_repeat('a', 33)));
+        $this->assertSame('', Validation::tour('not a key!'));
+        $this->assertSame('', Validation::tour(''));
     }
 
     public function testVenueMustExistAndReplacesFreeText(): void

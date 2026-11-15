@@ -8,6 +8,7 @@
 namespace Dinkycal\WP\Query;
 
 use Dinkycal\WP\Meta\Fields;
+use Dinkycal\WP\Meta\Validation;
 use Dinkycal\WP\PostTypes\EventPostType;
 use Dinkycal\WP\Tags;
 use Dinkycal\WP\Time;
@@ -81,7 +82,7 @@ final class EventQuery {
 			);
 		}
 
-		if ( ! empty( $params['tour'] ) && is_string( $params['tour'] ) && 1 === preg_match( '/^[0-9a-f]{16}$/', $params['tour'] ) ) {
+		if ( ! empty( $params['tour'] ) && is_string( $params['tour'] ) && '' !== Validation::tour( $params['tour'] ) ) {
 			$meta_query[] = array(
 				'key'   => Fields::key( 'tour' ),
 				'value' => $params['tour'],

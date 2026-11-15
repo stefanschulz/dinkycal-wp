@@ -236,6 +236,7 @@ final class Exporter {
 		return array(
 			'format'            => self::FORMAT,
 			'format_version'    => self::FORMAT_VERSION,
+			'generator'         => 'dinkycal-wp',
 			'component_version' => DINKYCAL_VERSION,
 			'exported_at'       => gmdate( 'Y-m-d\TH:i:s\Z' ),
 			'categories'        => $categories,

@@ -1,6 +1,6 @@
 # Austauschformat `dinkycal-export` (Stand 0.11.0)
 
-Gemeinsames Format von DinkyCal (Joomla) und DinkyCal WP. Diese Seite beschreibt es so, dass beide Seiten es unabhängig umsetzen können.
+Gemeinsames Format von DinkyCal J! (Joomla) und DinkyCal WP. **Maßgeblich ist `P:\dev\dinkycal\.doc\export-format.md`** (Joomla-Projekt, Stand 1.7.1); diese Seite fasst zusammen, was für die WordPress-Seite zählt, und hält fest, wie DinkyCal WP die Regeln umsetzt. Bei Abweichungen gilt das Joomla-Dokument.
 
 ## Regeln der Weiterentwicklung
 
@@ -9,7 +9,8 @@ Gemeinsames Format von DinkyCal (Joomla) und DinkyCal WP. Diese Seite beschreibt
 3. Fehlt ein optionaler Abschnitt, bedeutet das „nichts“ (keine Tags, keine Touren …), nie einen Fehler.
 4. Zuordnung über **Alias** (Fallback: Titel), nie über die IDs der Datei – diese gelten nur innerhalb der Datei.
 5. Der Import **ergänzt nur** und überschreibt nie. Ein schon vorhandener Termin (Schlüssel Titel|Daten|Beginn|Ort) wird nicht verändert, auch nicht um Tags.
-6. `ext` ist für Angaben, die die Joomla-Seite nicht kennt. Sobald Joomla eine Angabe unterstützt, wandert sie aus `ext` in ein eigenes Feld; die neuere Software liest zur Not beide.
+6. Tour-Schlüssel sind 1 bis 32 Buchstaben und Ziffern (`^[A-Za-z0-9]{1,32}$`), Groß-/Kleinschreibung bleibt erhalten; beide Programme erzeugen 16 Hexzeichen, nehmen aber jeden gültigen Schlüssel an.
+7. `ext` ist für Angaben, die die Joomla-Seite nicht kennt. Sobald Joomla eine Angabe unterstützt, wandert sie aus `ext` in ein eigenes Feld; die neuere Software liest zur Not beide.
 
 ## Kopf und Abschnitte
 
@@ -17,7 +18,8 @@ Gemeinsames Format von DinkyCal (Joomla) und DinkyCal WP. Diese Seite beschreibt
 {
   "format": "dinkycal-export",
   "format_version": 1,
-  "component_version": "0.11.0",
+  "generator": "dinkycal-wp",
+  "component_version": "0.11.1",
   "exported_at": "2026-10-13T17:00:00Z",
   "categories": [ { "id": 1, "title": "…", "alias": "…", "description": "", "published": 1, "ordering": 1, "created": null, "modified": null } ],
   "tags":       [ { "id": 5, "title": "Open air", "alias": "open-air", "description": "" } ],
@@ -26,7 +28,7 @@ Gemeinsames Format von DinkyCal (Joomla) und DinkyCal WP. Diese Seite beschreibt
 }
 ```
 
-Pflicht sind `categories`, `venues` und `events`. **Neu: `tags`** (optional).
+Pflicht sind `categories`, `venues` und `events`. **Neu: `tags`** (optional). Optional im Kopf: `generator` (`dinkycal-wp` bzw. `dinkycal-joomla`), nur zur Herkunftsangabe; Leser dürfen es ignorieren.
 
 ## Tags (neu)
 
@@ -35,9 +37,9 @@ Pflicht sind `categories`, `venues` und `events`. **Neu: `tags`** (optional).
 - Import: Tags werden über den `alias` gesucht (Fallback: Titel, daraus der Alias) und bei Bedarf angelegt. Unbekannte IDs in `tag_ids` werden übersprungen.
 - **Club-Veranstaltungen** sind in DinkyCal WP das Tag, dessen Alias in den Einstellungen steht (Standard `verein`). Ältere Dateien sagen es anders; der Import erkennt alle Wege: `tag_ids` (Alias = Club-Tag), `ext.club_event` = `true` und – im Kompatibilitätsmodus – die Club-Kategorie (Einstellung `map_category_to_club`).
 
-### Umsetzung in DinkyCal (Joomla)
+### Umsetzung in DinkyCal J! (Joomla, ab 1.7.0)
 
-Empfehlung: das **Joomla-Tag-System** (`com_tags`, Tabelle `#__tags`, Zuordnung `#__contentitem_tag_map`) nutzen statt einer eigenen Tabelle. Export: `tags` = Tags, die mindestens ein Termin trägt (`alias`, `title`); `tag_ids` aus der Zuordnung. Import: Tag per Alias suchen, sonst anlegen, Zuordnung ergänzen. Joomla-Tags sind hierarchisch; in der Datei zählt nur der Alias, die Hierarchie wird nicht übertragen.
+J! hat **eigene Tags** (eigene Tabelle, eindeutiger Alias; *nicht* das Tag-System `com_tags`). Im Format zählt nur der Alias. Der Status eines Tags (veröffentlicht/unveröffentlicht) und eine Hierarchie werden nicht übertragen: importierte Tags sind veröffentlicht und flach. J! schreibt alle Tags, die nicht im Papierkorb liegen, auch unbenutzte. Beim Import gilt auf beiden Seiten: `tag_ids` werden nur für Termine ausgewertet, die der Import neu anlegt; unbekannte `tag_ids` werden gemeldet und übersprungen.
 
 ## Kompatibilitätsmodus (DinkyCal WP → ältere DinkyCal-Versionen)
 
@@ -46,3 +48,12 @@ Standard beim Export aus DinkyCal WP: „verschoben“ wird „Programmänderung
 ## `ext` (Angaben ohne Entsprechung in DinkyCal Joomla)
 
 `performers`, `price`, `price_amount` (optional, Dezimalstring), `ticket` (`label`, `url`), `links` (Liste), `club_event` (Wahrheitswert, nur Rückwärtskompatibilität), `notice` (Originalart, z. B. `postponed`).
+
+## Offene Punkte mit DinkyCal J!
+
+Entschieden ist noch nichts; WP stellt sich darauf ein, sobald J! festlegt.
+
+1. **Bildpfade.** WP schreibt Bilder unter `images/<Pfad unterhalb von uploads>` (z. B. `images/2026/10/foto.jpg`), im ZIP unter `media/images/…`. J! schlägt `images/uploads/<Jahr>/<Monat>/<Datei>` vor. Beides ist gültig (J! akzeptiert jeden Pfad unter `images/`); mit dem Präfix `uploads/` wären WP-Bilder in Joomla klar von eigenen getrennt. Umstellen würde WP in `Transfer/MediaPath`; der Rückweg (J! → WP) legt `images/…` in der Mediathek ab.
+2. **Slugs bei Touren.** Mehrere Termine mit gleichem `alias`: WP macht daraus eindeutige Slugs (`<slug>-<Datum>`), der Alias ist nur ein Vorschlag.
+3. **Beschreibungs-HTML.** WP bereinigt mit `wp_kses_post`, J! mit dem Joomla-Textfilter; das Ergebnis kann abweichen.
+4. **Club.** J! kennt kein Sonder-Tag „Club“. Die WP-Seite schreibt das Club-Tag als normales Tag und im Kompatibilitätsmodus zusätzlich die Club-Kategorie.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.1 – unreleased (alignment with DinkyCal J! 1.7.1)
+
+- Tour keys follow the shared exchange format: 1 to 32 letters and digits, case kept (before, only 16 hexadecimal characters were accepted, so other keys were dropped on import).
+- The export header carries the optional `generator` (`dinkycal-wp`); the import reports `tag_ids` that point to no tag of the file.
+- `.doc/AUSTAUSCHFORMAT.md` now follows the Joomla document `export-format.md` and lists the open points (image paths, slugs of tours, HTML filtering, club).
+
 ## 0.11.0 – unreleased (tags instead of the club flag)
 
 - Events can carry any number of **tags** (taxonomy `dinkycal_tag`, standard tag box in the editor, management under Events > Tags). They appear as pills (three at most in lists, all on the detail page). Shortcodes and blocks filter with `tag="open-air"`.

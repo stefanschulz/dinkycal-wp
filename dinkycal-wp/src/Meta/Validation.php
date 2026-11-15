@@ -367,14 +367,15 @@ final class Validation {
 	}
 
 	/**
-	 * Tour key (16 lowercase hex characters) or empty string.
+	 * Tour key as the shared exchange format defines it (1 to 32 letters and digits, case kept) or an empty string.
+	 * DinkyCal makes 16 hexadecimal characters, but other keys must survive a round trip.
 	 *
 	 * @param mixed $value Raw value.
 	 */
 	public static function tour( mixed $value ): string {
-		$value = strtolower( trim( self::to_string( $value ) ) );
+		$value = trim( self::to_string( $value ) );
 
-		return 1 === preg_match( '/^[0-9a-f]{16}$/', $value ) ? $value : '';
+		return 1 === preg_match( '/^[A-Za-z0-9]{1,32}$/', $value ) ? $value : '';
 	}
 
 	/**

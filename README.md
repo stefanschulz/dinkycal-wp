@@ -9,12 +9,12 @@ GPL-3.0-or-later. Built for the schallwende e. V. website. Requires WordPress 7.
 - Manage events with start and end dates, optional times, categories, any number of tags, a featured image, a description, ticket and info links, and flag them with a notice badge (cancelled, sold out, programme change, postponed).
 - Keep a shared pool of venues with an address: entered once, reused often; spot duplicates and unused venues, and merge them without losing a single event. A map is a plain link to OpenStreetMap, or loads only after a click.
 - Group the same show on several dates into a tour: every date keeps its own venue and description, and each date's page lists the other upcoming dates of the tour.
-- Show the calendar your way: an event list with upcoming or past entries, category and club filters, search, date range, month grouping, paging, and a list or card layout; place events anywhere with blocks (event list, next event, single event) or shortcodes.
+- Show the calendar your way: an event list with upcoming or past entries, category, tag and club filters, search, date range, month grouping, paging, and a list or card layout; place events anywhere with blocks (event list, next event, single event) or shortcodes.
 - Get readable URLs from WordPress permalinks, with the date added to the address when two events share a title, an iCalendar feed to subscribe to, an add-to-calendar link on every event, an RSS/Atom feed, and schema.org data for search engines.
 - Work comfortably as an editor: duplicate an event as a draft, change many events at once (category, venue, tour, tags), a handbook inside the admin, and a German translation included.
 - Keep visitors' data to themselves: no cookies, and nothing is requested from third parties until a visitor asks for a map.
 - Move data in and out: export to JSON or a ZIP with the images, to iCalendar for other calendar apps, and import it again, with a dry run first, also from WP-CLI.
-- The format is shared with the Joomla sister extension DinkyCal, so a calendar can move between the two systems.
+- The format is shared with the Joomla sister extension DinkyCal J!, tags and tours included, so a calendar can move between the two systems.
 
 ## Install
 Download `dinkycal-wp-<version>.zip` (see `php build-package.php`, SHA-256 file alongside), upload it under *Plugins → Add New → Upload*, activate. Events appear under **Events**; the list is at `/termine/` (the address can be changed in the settings), the calendar feed at `/termine/feed.ics`.

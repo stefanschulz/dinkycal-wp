@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: DinkyCal WP 0.11.0\n"
+"Project-Id-Version: DinkyCal WP 0.11.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dinkycal-wp\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-20T12:56:04+00:00\n"
+"POT-Creation-Date: 2026-11-15T15:50:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: dinkycal\n"
@@ -59,71 +59,71 @@ msgstr ""
 msgid "Copy saved as a draft. Please check the data and publish it."
 msgstr ""
 
-#: src/Admin/EventBulk.php:56
+#: src/Admin/EventBulk.php:57
 msgid "Set category…"
 msgstr ""
 
-#: src/Admin/EventBulk.php:57
+#: src/Admin/EventBulk.php:58
 msgid "Set venue…"
 msgstr ""
 
-#: src/Admin/EventBulk.php:58
+#: src/Admin/EventBulk.php:59
 msgid "Remove venue…"
 msgstr ""
 
-#: src/Admin/EventBulk.php:59
+#: src/Admin/EventBulk.php:60
 msgid "Put into a tour…"
 msgstr ""
 
-#: src/Admin/EventBulk.php:60
+#: src/Admin/EventBulk.php:61
 msgid "Remove from tour…"
 msgstr ""
 
-#: src/Admin/EventBulk.php:93
-#: src/Admin/EventBulk.php:173
+#: src/Admin/EventBulk.php:94
+#: src/Admin/EventBulk.php:174
 msgid "Change events"
 msgstr ""
 
-#: src/Admin/EventBulk.php:125
+#: src/Admin/EventBulk.php:126
 msgid "Set category"
 msgstr ""
 
-#: src/Admin/EventBulk.php:126
+#: src/Admin/EventBulk.php:127
 msgid "Set venue"
 msgstr ""
 
-#: src/Admin/EventBulk.php:127
+#: src/Admin/EventBulk.php:128
 msgid "Remove venue"
 msgstr ""
 
-#: src/Admin/EventBulk.php:128
+#: src/Admin/EventBulk.php:129
 msgid "Put into a tour"
 msgstr ""
 
-#: src/Admin/EventBulk.php:129
+#: src/Admin/EventBulk.php:130
 msgid "Remove from tour"
 msgstr ""
 
-#: src/Admin/EventBulk.php:143
-#: src/Admin/EventBulk.php:237
+#: src/Admin/EventBulk.php:144
+#: src/Admin/EventBulk.php:238
 msgid "Nothing to change: select events first."
 msgstr ""
 
 #. translators: %d: number of events
-#: src/Admin/EventBulk.php:152
+#: src/Admin/EventBulk.php:153
 #, php-format
 msgid "%d event will be changed."
 msgid_plural "%d events will be changed."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/EventBulk.php:174
+#: src/Admin/EventBulk.php:175
 #: src/Admin/VenueMerge.php:123
 #: src/Admin/VenueTrash.php:194
 msgid "Cancel"
 msgstr ""
 
-#: src/Admin/EventBulk.php:192
+#: src/Admin/EventBulk.php:193
 #: src/Admin/EventList.php:63
 #: src/Admin/EventMetabox.php:290
 #: src/Admin/ImportExportPage.php:444
@@ -133,38 +133,38 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: src/Admin/EventBulk.php:192
+#: src/Admin/EventBulk.php:193
 #: src/Admin/EventMetabox.php:292
 msgid "— none —"
 msgstr ""
 
-#: src/Admin/EventBulk.php:201
+#: src/Admin/EventBulk.php:202
 #: src/Admin/EventList.php:62
 #: src/Admin/VenuePicker.php:83
 #: templates/event-single.php:85
 msgid "Venue"
 msgstr ""
 
-#: src/Admin/EventBulk.php:210
+#: src/Admin/EventBulk.php:211
 msgid "The venue is removed from the events. Its name and address stay in each event as free text."
 msgstr ""
 
-#: src/Admin/EventBulk.php:213
+#: src/Admin/EventBulk.php:214
 #: src/Admin/EventMetabox.php:351
 msgid "Tour"
 msgstr ""
 
-#: src/Admin/EventBulk.php:213
+#: src/Admin/EventBulk.php:214
 msgid "A new tour with these events"
 msgstr ""
 
-#: src/Admin/EventBulk.php:222
+#: src/Admin/EventBulk.php:223
 msgid "The events leave their tour. The other dates of the tour stay together."
 msgstr ""
 
 #: src/Admin/EventList.php:60
 #: src/Admin/ImportExportPage.php:591
-#: src/Transfer/Report.php:123
+#: src/Transfer/Report.php:124
 msgid "Title"
 msgstr ""
 
@@ -811,17 +811,17 @@ msgid "Please check"
 msgstr ""
 
 #: src/Admin/ImportExportPage.php:591
-#: src/Transfer/Report.php:123
+#: src/Transfer/Report.php:124
 msgid "Type"
 msgstr ""
 
 #: src/Admin/ImportExportPage.php:591
-#: src/Transfer/Report.php:123
+#: src/Transfer/Report.php:124
 msgid "What"
 msgstr ""
 
 #: src/Admin/ImportExportPage.php:591
-#: src/Transfer/Report.php:123
+#: src/Transfer/Report.php:124
 msgid "Detail"
 msgstr ""
 
@@ -1580,13 +1580,13 @@ msgid "The file %s could not be written."
 msgstr ""
 
 #. translators: %s: file name
-#: src/Transfer/Exporter.php:414
+#: src/Transfer/Exporter.php:415
 #, php-format
 msgid "The archive %s could not be created."
 msgstr ""
 
 #. translators: %s: file name
-#: src/Transfer/Exporter.php:432
+#: src/Transfer/Exporter.php:433
 #, php-format
 msgid "The archive %s could not be written."
 msgstr ""
@@ -1615,23 +1615,23 @@ msgstr ""
 msgid "Website"
 msgstr ""
 
-#: src/Transfer/Importer.php:823
+#: src/Transfer/Importer.php:825
 msgid "unreadable or too large"
 msgstr ""
 
-#: src/Transfer/Importer.php:829
+#: src/Transfer/Importer.php:831
 msgid "checksum mismatch"
 msgstr ""
 
-#: src/Transfer/Importer.php:835
+#: src/Transfer/Importer.php:837
 msgid "not a valid image"
 msgstr ""
 
-#: src/Transfer/Importer.php:867
+#: src/Transfer/Importer.php:869
 msgid "unusable file name"
 msgstr ""
 
-#: src/Transfer/Importer.php:892
+#: src/Transfer/Importer.php:894
 msgid "name collision"
 msgstr ""
 
@@ -1668,82 +1668,86 @@ msgid "Tag without a name skipped"
 msgstr ""
 
 #: src/Transfer/Report.php:33
-msgid "Tour key removed (it is not a 16-character hexadecimal key)"
+msgid "Tag not found in the file; the event does not get it"
 msgstr ""
 
 #: src/Transfer/Report.php:34
-msgid "Image not imported"
+msgid "Tour key removed (only 1 to 32 letters and digits are allowed)"
 msgstr ""
 
 #: src/Transfer/Report.php:35
-msgid "A different image was already there: the new one got a name with a checksum"
+msgid "Image not imported"
 msgstr ""
 
 #: src/Transfer/Report.php:36
+msgid "A different image was already there: the new one got a name with a checksum"
+msgstr ""
+
+#: src/Transfer/Report.php:37
 msgid "Image is not part of the archive and not in the media library"
 msgstr ""
 
-#: src/Transfer/Report.php:48
+#: src/Transfer/Report.php:49
 msgid "Categories created"
 msgstr ""
 
-#: src/Transfer/Report.php:49
+#: src/Transfer/Report.php:50
 msgid "Categories already there"
 msgstr ""
 
-#: src/Transfer/Report.php:50
+#: src/Transfer/Report.php:51
 msgid "Tags created"
 msgstr ""
 
-#: src/Transfer/Report.php:51
+#: src/Transfer/Report.php:52
 msgid "Tags already there"
 msgstr ""
 
-#: src/Transfer/Report.php:52
+#: src/Transfer/Report.php:53
 msgid "Venues created"
 msgstr ""
 
-#: src/Transfer/Report.php:53
+#: src/Transfer/Report.php:54
 msgid "Venues already there"
 msgstr ""
 
-#: src/Transfer/Report.php:54
+#: src/Transfer/Report.php:55
 msgid "Venues turned into free text (placeholder or no address)"
 msgstr ""
 
-#: src/Transfer/Report.php:55
+#: src/Transfer/Report.php:56
 msgid "Events created"
 msgstr ""
 
-#: src/Transfer/Report.php:56
+#: src/Transfer/Report.php:57
 msgid "Events already there (left alone)"
 msgstr ""
 
-#: src/Transfer/Report.php:57
+#: src/Transfer/Report.php:58
 msgid "Images added to the media library"
 msgstr ""
 
-#: src/Transfer/Report.php:58
+#: src/Transfer/Report.php:59
 msgid "Images already there"
 msgstr ""
 
-#: src/Transfer/Report.php:59
+#: src/Transfer/Report.php:60
 msgid "Images stored under a new name"
 msgstr ""
 
-#: src/Transfer/Report.php:60
+#: src/Transfer/Report.php:61
 msgid "Images that could not be imported"
 msgstr ""
 
-#: src/Transfer/Report.php:61
+#: src/Transfer/Report.php:62
 msgid "Images missing from the archive"
 msgstr ""
 
-#: src/Transfer/Report.php:89
+#: src/Transfer/Report.php:90
 msgid "Not imported"
 msgstr ""
 
-#: src/Transfer/Report.php:123
+#: src/Transfer/Report.php:124
 msgid "ID in the file"
 msgstr ""
 

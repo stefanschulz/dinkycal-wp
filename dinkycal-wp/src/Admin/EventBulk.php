@@ -8,6 +8,7 @@
 namespace Dinkycal\WP\Admin;
 
 use Dinkycal\WP\Meta\Fields;
+use Dinkycal\WP\Meta\Validation;
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
 use Dinkycal\WP\PostTypes\EventPostType;
 use Dinkycal\WP\PostTypes\VenuePostType;
@@ -261,11 +262,11 @@ final class EventBulk {
 	 */
 	public static function apply( string $kind, string $value, array $ids ): int {
 		$changed = 0;
-		$tour    = 'new' === $value ? Tours::new_key() : strtolower( $value );
+		$tour    = 'new' === $value ? Tours::new_key() : $value;
 		$venue   = absint( $value );
 		$term    = absint( $value );
 
-		if ( 'tour' === $kind && 1 !== preg_match( '/^[0-9a-f]{16}$/', $tour ) ) {
+		if ( 'tour' === $kind && '' === Validation::tour( $tour ) ) {
 			return 0;
 		}
 

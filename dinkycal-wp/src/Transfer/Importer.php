@@ -579,6 +579,8 @@ final class Importer {
 		foreach ( isset( $row['tag_ids'] ) && is_array( $row['tag_ids'] ) ? $row['tag_ids'] : array() as $tag_id ) {
 			if ( isset( $tag_slugs[ $this->int( $tag_id ) ] ) ) {
 				$event_tags[] = $tag_slugs[ $this->int( $tag_id ) ];
+			} else {
+				$this->warn( $result, 'tag_unknown', $id, $title, $this->str( $tag_id ) );
 			}
 		}
 
