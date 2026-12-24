@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.1 – unreleased
+## 1.0.1 – 2026-12-24
 
 Updates for DinkyCal WP now appear in WordPress under Plugins and can be installed there.
 
