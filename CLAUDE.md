@@ -13,3 +13,11 @@ Das auszuliefernde Plugin liegt in `dinkycal-wp/`; Werkzeug, Tests, Build im Rep
 - Sicherheit: Nonce + Capability + Sanitize/Escape überall; `defined('ABSPATH') || exit;` in jeder PHP-Datei.
 - Zeit: nur `Time::today()` (WP-Zeitzone); ICS-Zeiten schwebend.
 - Arbeitsweise: Meilensteine M0–M9 (Spec 09, `.doc/PLAN.md`), je Meilenstein eine Abnahmecheckliste in `.doc/PROJECT_STATUS.md`. **Direkt auf `main` arbeiten, keine Feature-Branches** (Entscheidung des Auftraggebers, 2026-10-13). Bei Unklarheit zurückfragen (Spec 10, Abschn. 6).
+
+## Changelog und Release Notes
+
+- Jeder Versionsabschnitt in CHANGELOG.md beginnt direkt unter der Versionsüberschrift mit ein bis zwei Sätzen für Anwender, vor der ersten Zwischenüberschrift (### Added usw.).
+- Die Sätze sagen, was sich für Anwender ändert. Keine Klassen-, Datei- oder Funktionsnamen, keine Interna, keine Aufzählung, höchstens etwa 250 Zeichen.
+- Sie stehen in der Sprache des Changelogs.
+- Darunter folgen die Details wie bisher, knapp: eine Zeile je Änderung.
+- Diese Sätze erscheinen unverändert als Beitrag auf der Website. Sie dürfen nichts versprechen, was das Release nicht enthält.

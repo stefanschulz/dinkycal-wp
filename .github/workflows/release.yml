@@ -1,0 +1,53 @@
+name: Release
+
+# Runs when a version tag is pushed (v1.0.0). The release description is the section of that
+# version in CHANGELOG.md without its heading. Tests are not repeated here: tag a commit whose CI passed.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: GitHub release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: zip
+
+      - name: Check the version and extract the release notes
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          header="$(sed -nE 's/^[[:space:]]*\*[[:space:]]*Version:[[:space:]]*([0-9.]+).*/\1/p' dinkycal-wp/dinkycal-wp.php | head -n 1)"
+
+          if [ "$version" != "$header" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match the plugin header version $header."
+            exit 1
+          fi
+
+          awk -v version="$version" '
+            { sub(/\r$/, "") }
+            /^## / { if (found) exit; found = ($2 == version); next }
+            found && (printed || NF) { print; printed = 1 }
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md has no text for version $version."
+            exit 1
+          fi
+
+      - run: php build-package.php
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dinkycal-wp-*.zip dinkycal-wp-*.zip.sha256 \
+            --verify-tag \
+            --title "DinkyCal WP ${GITHUB_REF_NAME#v}" \
+            --notes-file "$RUNNER_TEMP/notes.md"
