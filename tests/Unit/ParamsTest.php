@@ -12,7 +12,7 @@ final class ParamsTest extends TestCase
     public function testDefaultsWhenNothingIsGiven(): void
     {
         $this->assertSame(
-            ['scope' => '', 'category' => '', 'club' => false, 'search' => '', 'from' => '', 'to' => '', 'paged' => 1],
+            ['scope' => '', 'category' => '', 'tag' => '', 'club' => false, 'search' => '', 'from' => '', 'to' => '', 'paged' => 1],
             Params::parse([])
         );
     }
@@ -76,6 +76,14 @@ final class ParamsTest extends TestCase
         $this->assertSame(1, $params['paged']);
     }
 
+    public function testTagParameter(): void
+    {
+        $this->assertSame('open-air', Params::parse(['schlagwort' => 'Open-Air'])['tag']);
+        $this->assertSame('', Params::parse(['schlagwort' => 'a b'])['tag']);
+        $this->assertSame('', Params::parse(['tag' => 'open-air'])['tag'], 'the WordPress name is left alone');
+        $this->assertTrue(Params::has_filters(Params::parse(['schlagwort' => 'open-air'])));
+    }
+
     public function testToQueryLeavesOutDefaults(): void
     {
         $parsed = Params::parse([]);
@@ -86,8 +94,8 @@ final class ParamsTest extends TestCase
         $this->assertSame(['ansicht' => 'kommend'], Params::to_query(array_merge($parsed, ['scope' => 'upcoming']), 'past'));
 
         $this->assertSame(
-            ['kategorie' => 'verein', 'verein' => '1', 'q' => 'jazz', 'von' => '2026-01-01', 'bis' => '2026-02-01', 'seite' => '2'],
-            Params::to_query(['scope' => '', 'category' => 'verein', 'club' => true, 'search' => 'jazz', 'from' => '2026-01-01', 'to' => '2026-02-01', 'paged' => 2])
+            ['kategorie' => 'verein', 'schlagwort' => 'open-air', 'verein' => '1', 'q' => 'jazz', 'von' => '2026-01-01', 'bis' => '2026-02-01', 'seite' => '2'],
+            Params::to_query(['scope' => '', 'category' => 'verein', 'tag' => 'open-air', 'club' => true, 'search' => 'jazz', 'from' => '2026-01-01', 'to' => '2026-02-01', 'paged' => 2])
         );
     }
 

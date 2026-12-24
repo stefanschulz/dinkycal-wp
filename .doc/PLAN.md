@@ -27,6 +27,8 @@ Die Spec steht; die folgenden Punkte sind **Anpassungen aus dem Auftrag** (Struk
 | A9 | Block-Vorlagen | Spec nennt WP ≥ 6.6 | Mit WP ≥ 7.0 steht `register_block_template()` zur Verfügung; **kein** Fallback für ältere Versionen | Entscheidung 2 |
 | A10 | Reservierte Slugs | – | `/termine/feed.ics`, `/termine/kategorie/…`, `/termine/<slug>/ics/` sind Rewrite-Regeln mit Vorrang vor `/termine/<slug>/`; Termine dürfen daher nie den Slug `feed.ics` oder `kategorie` bekommen (Slug-Filter `wp_unique_post_slug`) | Rewrite-Konflikt |
 | A11 | URL-Parameter | `seite=N` | Plugin-Links nutzen `seite`; WordPress' `/page/N/` und `paged` werden zusätzlich akzeptiert | Kompatibilität mit Theme/Pagination-Blöcken |
+| A12 | Tag-Filter | nicht vorgesehen (`04`) | Parameter `schlagwort` und Auswahlfeld in der Liste, Pillen verlinken auf die Tag-Seite (`tag` belegt WordPress selbst) | Abgleich mit DinkyCal J!, Auftraggeber 2026-12-24 |
+| A13 | Kategorie | freiwillig (`02`) | Pflicht beim Veröffentlichen (Formular, Schnell-/Mehrfachbearbeitung, Stapel „Veröffentlichen“); Import und schon veröffentlichte Termine bleiben unberührt | wie DinkyCal J! 1.5.5, Auftraggeber 2026-12-24 |
 
 ## 3. Projektstruktur
 

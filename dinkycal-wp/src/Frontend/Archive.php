@@ -9,6 +9,7 @@ namespace Dinkycal\WP\Frontend;
 
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
 use Dinkycal\WP\PostTypes\EventPostType;
+use Dinkycal\WP\PostTypes\TagTaxonomy;
 use Dinkycal\WP\Query\EventQuery;
 use Dinkycal\WP\Settings\Settings;
 
@@ -28,17 +29,18 @@ final class Archive {
 	public function register(): void {
 		add_action( 'pre_get_posts', array( $this, 'pre_get_posts' ) );
 		add_action( 'init', array( $this, 'register_block_template' ), 20 );
+		add_filter( 'taxonomy_template_hierarchy', array( $this, 'template_hierarchy' ) );
 		add_filter( 'template_include', array( $this, 'classic_template' ) );
 		add_filter( 'wp_robots', array( $this, 'robots' ) );
 	}
 
 	/**
-	 * Whether a query is the event archive or an event category archive.
+	 * Whether a query is the event archive or the page of an event category or tag.
 	 *
 	 * @param \WP_Query $query Query.
 	 */
 	private function is_event_archive( \WP_Query $query ): bool {
-		return $query->is_post_type_archive( EventPostType::NAME ) || $query->is_tax( CategoryTaxonomy::NAME );
+		return $query->is_post_type_archive( EventPostType::NAME ) || $query->is_tax( array( CategoryTaxonomy::NAME, TagTaxonomy::NAME ) );
 	}
 
 	/**
@@ -52,12 +54,15 @@ final class Archive {
 		}
 
 		$request = Params::from_request();
-		$is_tax  = $query->is_tax( CategoryTaxonomy::NAME );
-		$paged   = $request['paged'] > 1 ? $request['paged'] : max( 1, (int) $query->get( 'paged' ) );
-		$args    = EventQuery::args(
+		// The term of a category or tag page is already part of the query.
+		$fixed_category = '' !== (string) $query->get( CategoryTaxonomy::NAME );
+		$fixed_tag      = '' !== (string) $query->get( TagTaxonomy::NAME );
+		$paged          = $request['paged'] > 1 ? $request['paged'] : max( 1, (int) $query->get( 'paged' ) );
+		$args           = EventQuery::args(
 			array(
 				'scope'          => '' !== $request['scope'] ? $request['scope'] : Renderer::default_scope(),
-				'category'       => $is_tax ? '' : $request['category'],
+				'category'       => $fixed_category ? '' : $request['category'],
+				'tag'            => $fixed_tag ? '' : $request['tag'],
 				'club'           => $request['club'],
 				'search'         => $request['search'],
 				'from'           => $request['from'],
@@ -106,16 +111,43 @@ final class Archive {
 	}
 
 	/**
+	 * Show category and tag pages with the event archive template unless the theme has one for the taxonomy.
+	 *
+	 * @param string[] $templates Template file names, most specific first.
+	 * @return string[]
+	 */
+	public function template_hierarchy( array $templates ): array {
+		if ( ! is_tax( array( CategoryTaxonomy::NAME, TagTaxonomy::NAME ) ) || in_array( self::TEMPLATE_SLUG . '.php', $templates, true ) ) {
+			return $templates;
+		}
+
+		$generic = array_search( 'taxonomy.php', $templates, true );
+		array_splice( $templates, false === $generic ? count( $templates ) : (int) $generic, 0, array( self::TEMPLATE_SLUG . '.php' ) );
+
+		return $templates;
+	}
+
+	/**
 	 * Fallback for classic themes without their own `archive-dinkycal_event.php`.
 	 *
 	 * @param string $template Template chosen by WordPress.
 	 */
 	public function classic_template( string $template ): string {
-		if ( wp_is_block_theme() || ! is_post_type_archive( EventPostType::NAME ) ) {
+		$is_tax = is_tax( array( CategoryTaxonomy::NAME, TagTaxonomy::NAME ) );
+
+		if ( wp_is_block_theme() || ! ( $is_tax || is_post_type_archive( EventPostType::NAME ) ) ) {
 			return $template;
 		}
 
-		if ( '' !== locate_template( array( self::TEMPLATE_SLUG . '.php' ) ) ) {
+		$own  = array( self::TEMPLATE_SLUG . '.php' );
+		$term = $is_tax ? get_queried_object() : null;
+
+		if ( $term instanceof \WP_Term ) {
+			$own[] = 'taxonomy-' . $term->taxonomy . '-' . $term->slug . '.php';
+			$own[] = 'taxonomy-' . $term->taxonomy . '.php';
+		}
+
+		if ( '' !== locate_template( $own ) ) {
 			return $template;
 		}
 
@@ -129,7 +161,7 @@ final class Archive {
 	 * @return array<string, bool|string>
 	 */
 	public function robots( array $robots ): array {
-		if ( ( is_post_type_archive( EventPostType::NAME ) || is_tax( CategoryTaxonomy::NAME ) ) && Params::is_noindex( Params::from_request() ) ) {
+		if ( ( is_post_type_archive( EventPostType::NAME ) || is_tax( array( CategoryTaxonomy::NAME, TagTaxonomy::NAME ) ) ) && Params::is_noindex( Params::from_request() ) ) {
 			$robots['noindex'] = true;
 			$robots['follow']  = true;
 			unset( $robots['index'] );

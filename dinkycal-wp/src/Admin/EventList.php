@@ -494,7 +494,7 @@ final class EventList {
 
 			switch ( $action ) {
 				case 'dinkycal_publish':
-					if ( ! current_user_can( 'publish_post', $post_id ) || '' === EventMeta::get( $post_id )['date_from'] ) {
+					if ( ! current_user_can( 'publish_post', $post_id ) || '' === EventMeta::get( $post_id )['date_from'] || ( 'publish' !== get_post_status( $post_id ) && ! PublishGuard::has_category( $post_id ) ) ) {
 						++$skipped;
 						continue 2;
 					}
@@ -556,7 +556,7 @@ final class EventList {
 		if ( $skipped > 0 ) {
 			$text .= ' ' . sprintf(
 				/* translators: %d: number of events */
-				_n( '%d event was skipped (missing date or permission).', '%d events were skipped (missing date or permission).', $skipped, 'dinkycal' ),
+				_n( '%d event was skipped (missing date, category or permission).', '%d events were skipped (missing date, category or permission).', $skipped, 'dinkycal' ),
 				$skipped
 			);
 		}

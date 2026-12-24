@@ -72,7 +72,7 @@ final class Tags {
 	 * Tags of an event, club tag first, then alphabetical.
 	 *
 	 * @param int $event_id Event ID.
-	 * @return list<array{name: string, slug: string, club: bool}>
+	 * @return list<array{name: string, slug: string, club: bool, url: string}>
 	 */
 	public static function of_event( int $event_id ): array {
 		$terms = get_the_terms( $event_id, TagTaxonomy::NAME );
@@ -83,10 +83,12 @@ final class Tags {
 		}
 
 		foreach ( $terms as $term ) {
+			$link   = get_term_link( $term );
 			$tags[] = array(
 				'name' => wp_specialchars_decode( $term->name, ENT_QUOTES ),
 				'slug' => $term->slug,
 				'club' => self::club_slug() === $term->slug,
+				'url'  => is_string( $link ) ? $link : '',
 			);
 		}
 

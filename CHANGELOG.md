@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.0 – 2026-12-24
+
+The first stable release: manage events and venues and show them as lists, detail pages and calendar feeds, without cookies or third-party requests until you ask for a map. Import and export use the format of DinkyCal for Joomla.
+
+### Added
+- Events with dates, times, categories, tags, image, links and notice badges; shared venues with duplicate check and merge.
+- Tours that group the same show across several dates.
+- Event list and detail pages, blocks and shortcodes.
+- Filter the list by tag; tag labels link to the tag's page; category and tag pages show the event list.
+- Publishing requires a date and a category; the editor says why an event stayed a draft.
+- iCalendar and RSS/Atom feeds, add-to-calendar links, schema.org data.
+- Import and export as JSON, ZIP with images or iCalendar, with dry run, also via WP-CLI.
+- German translation and a handbook for editors.
+
 ## 0.11.2 – unreleased (image paths as agreed with DinkyCal J!)
 
 - Exported images are written as `images/uploads/<path in the uploads folder>` (in the ZIP below `media/`), so they stay apart from DinkyCal J!'s own images. The import removes the prefix again; DinkyCal style paths (`images/events/a.jpg`) and older WordPress exports (`images/2026/10/a.jpg`) import as before.

@@ -183,13 +183,17 @@ final class EventListTest extends IntegrationTestCase
     {
         $draft   = $this->create_event([], ['post_status' => 'draft']);
         $undated = $this->create_event(['date_from' => ''], ['post_status' => 'draft']);
+        $loose   = $this->create_event([], ['post_status' => 'draft']);
+        $this->categorise($draft);
+        $this->categorise($undated);
 
-        $url = $this->list->handle_bulk_actions('http://example.org/', 'dinkycal_publish', [$draft, $undated]);
+        $url = $this->list->handle_bulk_actions('http://example.org/', 'dinkycal_publish', [$draft, $undated, $loose]);
 
         $this->assertSame('publish', get_post_status($draft));
         $this->assertSame('draft', get_post_status($undated), 'events without a date are skipped');
+        $this->assertSame('draft', get_post_status($loose), 'events without a category are skipped');
         $this->assertStringContainsString('dinkycal_bulk_changed=1', $url);
-        $this->assertStringContainsString('dinkycal_bulk_skipped=1', $url);
+        $this->assertStringContainsString('dinkycal_bulk_skipped=2', $url);
 
         $this->list->handle_bulk_actions('http://example.org/', 'dinkycal_club_on', [$draft]);
         $this->assertTrue(Tags::is_club($draft));

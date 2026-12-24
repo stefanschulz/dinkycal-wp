@@ -1,6 +1,10 @@
 # DinkyCal WP – Projektstatus
 
-**Version**: 0.11.0 (Tags statt Club-Flag) · **Stand**: 2026-10-13
+**Version**: 1.0.0 (Release vorbereitet, noch nicht getaggt) · **Stand**: 2026-12-24
+
+## Release 1.0.0
+
+Geprüft am 2026-12-24 (WordPress 7.2): phpcs und PHPStan sauber, 80 Unit-, 387 Integrations- und 80 E2E-Tests grün, ZIP gebaut. Aus dem [Funktionsabgleich](FUNKTIONSABGLEICH.md) nachgezogen: Tag-Filter und Tag-/Kategorie-Seiten, Kategorie als Pflicht, sichtbare Meldungen im Block-Editor. Offene manuelle Prüfungen: Skin im echten Schallwende-Theme, Laientest, ICS-Validator, Rich-Results-Test, redaktionelle Sichtung der Alttermine, Gegenprobe mit DinkyCal J! 1.7.1.
 
 ## Meilensteine
 

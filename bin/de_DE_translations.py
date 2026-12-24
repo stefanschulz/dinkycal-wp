@@ -83,6 +83,12 @@ T = {
     "Own notice text (optional)": "Eigener Hinweistext (optional)",
     "The event stays visible, with a coloured notice.": "Der Termin bleibt sichtbar, mit einem farbigen Hinweis.",
     "Please enter a date. The event was saved as a draft.": "Bitte gib ein Datum ein. Der Termin wurde als Entwurf gespeichert.",
+    "Category *": "Kategorie *",
+    "All tags": "Alle Tags",
+    "Tag": "Tag",
+    "Please choose a category. The event was saved as a draft.": "Bitte wähle eine Kategorie. Der Termin wurde als Entwurf gespeichert.",
+    "This event has no category. Please choose one.": "Dieser Termin hat keine Kategorie. Bitte wähle eine aus.",
+    "\"%s\" has no category and stays a draft. Please choose a category first.": "„%s“ hat keine Kategorie und bleibt ein Entwurf. Bitte wähle zuerst eine Kategorie.",
     "Event list": "Terminliste",
     "The list shows upcoming events first. Use \"Archive\" for past events and \"All\" for everything. Events without a date appear at the top of \"Upcoming\" so they are not forgotten.": "Die Liste zeigt zuerst kommende Termine. „Archiv“ zeigt vergangene Termine, „Alle“ alles. Termine ohne Datum stehen oben bei „Kommende“, damit sie nicht vergessen werden.",
     "Search finds words in the title, the description, the performers, the venue name and the free-text location. Type id:12 to find the event with the number 12.": "Die Suche findet Wörter im Titel, in der Beschreibung, bei den Mitwirkenden, im Ortsnamen und im Freitext-Ort. Mit id:12 findest du den Termin mit der Nummer 12.",
@@ -369,7 +375,7 @@ T = {
 # Strings with placeholders (msgid -> translation); plural entries as lists [singular, plural].
 FMT = {
     "%d event changed.": ["%d Termin geändert.", "%d Termine geändert."],
-    "%d event was skipped (missing date or permission).": ["%d Termin wurde übersprungen (Datum oder Berechtigung fehlt).", "%d Termine wurden übersprungen (Datum oder Berechtigung fehlt)."],
+    "%d event was skipped (missing date, category or permission).": ["%d Termin wurde übersprungen (Datum, Kategorie oder Berechtigung fehlt).", "%d Termine wurden übersprungen (Datum, Kategorie oder Berechtigung fehlt)."],
     "Duplicate \"%s\" as a draft": "„%s“ als Entwurf duplizieren",
     "%d venues found": "%d Orte gefunden",
     "The export was saved on the server as %s.": "Der Export wurde auf dem Server als %s gespeichert.",

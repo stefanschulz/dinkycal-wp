@@ -12,6 +12,7 @@ use Dinkycal\WP\Meta\Fields;
 use Dinkycal\WP\Meta\Validation;
 use Dinkycal\WP\PostTypes\CategoryTaxonomy;
 use Dinkycal\WP\PostTypes\EventPostType;
+use Dinkycal\WP\PostTypes\TagTaxonomy;
 use Dinkycal\WP\PostTypes\VenuePostType;
 use Dinkycal\WP\Query\EventQuery;
 use Dinkycal\WP\Settings\Settings;
@@ -128,6 +129,7 @@ final class Renderer {
 		$params  = array(
 			'scope'    => '' !== $request['scope'] ? $request['scope'] : $config['scope'],
 			'category' => '' !== $request['category'] ? $request['category'] : $config['category'],
+			'tag'      => '' !== $request['tag'] ? $request['tag'] : $config['tag'],
 			'club'     => $request['club'] || $config['club'],
 			'search'   => $request['search'],
 			'from'     => $request['from'],
@@ -141,7 +143,7 @@ final class Renderer {
 					'scope'          => $params['scope'],
 					'category'       => $params['category'],
 					'club'           => $params['club'],
-					'tag'            => $config['tag'],
+					'tag'            => $params['tag'],
 					'search'         => $params['search'],
 					'from'           => $params['from'],
 					'to'             => $params['to'],
@@ -172,6 +174,18 @@ final class Renderer {
 				'paged' => max( 1, (int) $wp_query->get( 'paged' ) ),
 			)
 		);
+
+		// On a category or tag page the term is a filter like any other, so form, chips and paging keep it.
+		foreach ( array(
+			'category' => CategoryTaxonomy::NAME,
+			'tag'      => TagTaxonomy::NAME,
+		) as $key => $taxonomy ) {
+			$slug = (string) $wp_query->get( $taxonomy );
+
+			if ( '' !== $slug ) {
+				$params[ $key ] = $slug;
+			}
+		}
 
 		return self::render_list( $config, $wp_query, $params, self::base_url( true ) );
 	}
@@ -309,15 +323,6 @@ final class Renderer {
 			}
 		}
 
-		if ( is_tax( CategoryTaxonomy::NAME ) ) {
-			$term = get_queried_object();
-			$link = $term instanceof \WP_Term ? get_term_link( $term ) : '';
-
-			if ( is_string( $link ) ) {
-				return $link;
-			}
-		}
-
 		return self::archive_url();
 	}
 
@@ -329,7 +334,7 @@ final class Renderer {
 	 * @param array<string, mixed> $override Values replacing the active ones.
 	 */
 	private static function url( string $base_url, array $params, array $override = array() ): string {
-		/** @var array{scope: string, category: string, club: bool, search: string, from: string, to: string, paged: int} $merged */
+		/** @var array{scope: string, category: string, tag: string, club: bool, search: string, from: string, to: string, paged: int} $merged */
 		$merged = array_merge( $params, $override );
 
 		return add_query_arg( Params::to_query( $merged, self::default_scope() ), $base_url );
@@ -412,12 +417,20 @@ final class Renderer {
 			)
 		);
 
+		$tags = get_terms(
+			array(
+				'taxonomy'   => TagTaxonomy::NAME,
+				'hide_empty' => true,
+			)
+		);
+
 		return Templates::render(
 			'events-filter',
 			array(
 				'action'      => $base_url,
 				'params'      => $params,
 				'categories'  => is_array( $terms ) ? $terms : array(),
+				'tags'        => is_array( $tags ) ? $tags : array(),
 				'show_search' => (bool) $config['show_search'],
 				'hidden'      => Params::to_query(
 					array_merge(

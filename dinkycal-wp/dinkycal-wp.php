@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       DinkyCal WP
  * Description:       Slim event calendar: events, tags, reusable venues, tours, blocks, iCalendar feed and schema.org data. No cookies; nothing is loaded from third parties unless a visitor clicks for a map.
- * Version:           0.11.2
+ * Version:           1.0.0
  * Requires at least: 7.0
  * Requires PHP:      8.2
  * Author:            Stefan Schulz

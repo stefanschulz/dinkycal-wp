@@ -47,7 +47,7 @@ $dinkycal_lead = array_filter( array( $dinkycal_view['start_text'], $dinkycal_vi
 		<?php if ( array() !== $dinkycal_view['tags'] ) : ?>
 			<p class="dinkycal-tags">
 				<?php foreach ( $dinkycal_view['tags'] as $dinkycal_pill ) : ?>
-					<span class="dinkycal-badge dinkycal-badge--tag<?php echo $dinkycal_pill['club'] ? ' dinkycal-badge--club' : ''; ?> dinkycal-badge--tag-<?php echo esc_attr( sanitize_html_class( $dinkycal_pill['slug'] ) ); ?>"><?php echo esc_html( $dinkycal_pill['name'] ); ?></span>
+					<a class="dinkycal-badge dinkycal-badge--tag<?php echo $dinkycal_pill['club'] ? ' dinkycal-badge--club' : ''; ?> dinkycal-badge--tag-<?php echo esc_attr( sanitize_html_class( $dinkycal_pill['slug'] ) ); ?>" href="<?php echo esc_url( $dinkycal_pill['url'] ); ?>"><?php echo esc_html( $dinkycal_pill['name'] ); ?></a>
 				<?php endforeach; ?>
 			</p>
 		<?php endif; ?>

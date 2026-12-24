@@ -121,9 +121,8 @@ msgid "Cancel"
 msgstr "Abbrechen"
 
 #: src/Admin/EventBulk.php:193 src/Admin/EventList.php:63
-#: src/Admin/EventMetabox.php:290 src/Admin/ImportExportPage.php:444
-#: templates/events-filter.php:28 blocks/events/edit.js:62
-#: blocks/next-event/edit.js:62
+#: src/Admin/ImportExportPage.php:444 templates/events-filter.php:28
+#: blocks/events/edit.js:62 blocks/next-event/edit.js:62
 msgid "Category"
 msgstr "Kategorie"
 
@@ -180,11 +179,11 @@ msgstr "Status"
 msgid "No date"
 msgstr "Kein Datum"
 
-#: src/Admin/EventList.php:200 src/Frontend/Renderer.php:350
+#: src/Admin/EventList.php:200 src/Frontend/Renderer.php:355
 msgid "Upcoming"
 msgstr "Kommende"
 
-#: src/Admin/EventList.php:201 src/Frontend/Renderer.php:376
+#: src/Admin/EventList.php:201 src/Frontend/Renderer.php:381
 msgid "Archive"
 msgstr "Archiv"
 
@@ -251,7 +250,7 @@ msgstr "Nur Vereinsveranstaltungen"
 msgid "Non-club events only"
 msgstr "Nur Veranstaltungen ohne Vereinsbezug"
 
-#: src/Admin/EventList.php:450 templates/events-filter.php:38
+#: src/Admin/EventList.php:450 templates/events-filter.php:49
 msgid "From"
 msgstr "Von"
 
@@ -284,10 +283,12 @@ msgstr[1] "%d Termine geändert."
 
 #. translators: %d: number of events
 #: src/Admin/EventList.php:559
-msgid "%d event was skipped (missing date or permission)."
-msgid_plural "%d events were skipped (missing date or permission)."
-msgstr[0] "%d Termin wurde übersprungen (Datum oder Berechtigung fehlt)."
-msgstr[1] "%d Termine wurden übersprungen (Datum oder Berechtigung fehlt)."
+msgid "%d event was skipped (missing date, category or permission)."
+msgid_plural "%d events were skipped (missing date, category or permission)."
+msgstr[0] ""
+"%d Termin wurde übersprungen (Datum, Kategorie oder Berechtigung fehlt)."
+msgstr[1] ""
+"%d Termine wurden übersprungen (Datum, Kategorie oder Berechtigung fehlt)."
 
 #. translators: %s: event title
 #: src/Admin/EventList.php:583
@@ -468,6 +469,10 @@ msgstr "Entfernen"
 msgid "Classification"
 msgstr "Einordnung"
 
+#: src/Admin/EventMetabox.php:290
+msgid "Category *"
+msgstr "Kategorie *"
+
 #: src/Admin/EventMetabox.php:307
 msgid ""
 "Tags (for example \"Club\" or \"Open air\") are entered in the \"Tags\" box "
@@ -522,9 +527,17 @@ msgstr ""
 msgid "Other dates of this tour"
 msgstr "Weitere Termine dieser Tour"
 
-#: src/Admin/EventMetabox.php:479
+#: src/Admin/EventMetabox.php:474
 msgid "Please enter a date. The event was saved as a draft."
 msgstr "Bitte gib ein Datum ein. Der Termin wurde als Entwurf gespeichert."
+
+#: src/Admin/EventMetabox.php:477
+msgid "Please choose a category. The event was saved as a draft."
+msgstr "Bitte wähle eine Kategorie. Der Termin wurde als Entwurf gespeichert."
+
+#: src/Admin/EventMetabox.php:479
+msgid "This event has no category. Please choose one."
+msgstr "Dieser Termin hat keine Kategorie. Bitte wähle eine aus."
 
 #: src/Admin/Handbook.php:36 src/Admin/Handbook.php:37
 #: src/Admin/Handbook.php:71
@@ -926,7 +939,14 @@ msgstr ""
 "Terminen sind redaktionelle Inhalte."
 
 #. translators: %s: event title
-#: src/Admin/PublishGuard.php:59
+#: src/Admin/PublishGuard.php:116
+msgid "\"%s\" has no category and stays a draft. Please choose a category first."
+msgstr ""
+"„%s“ hat keine Kategorie und bleibt ein Entwurf. Bitte wähle zuerst eine "
+"Kategorie."
+
+#. translators: %s: event title
+#: src/Admin/PublishGuard.php:161
 msgid ""
 "\"%s\" has no date and stays a draft. Please enter a date under \"Event "
 "details\" first."
@@ -934,7 +954,7 @@ msgstr ""
 "„%s“ hat kein Datum und bleibt ein Entwurf. Bitte trage zuerst unter "
 "„Termindetails“ ein Datum ein."
 
-#: src/Admin/PublishGuard.php:80
+#: src/Admin/PublishGuard.php:182
 msgid ""
 "The date here is only the publication date. Enter the date of the event "
 "under \"Event details\"."
@@ -1362,23 +1382,23 @@ msgstr "Mit: %s"
 msgid "Admission: %s"
 msgstr "Eintritt: %s"
 
-#: src/Frontend/Archive.php:95
+#: src/Frontend/Archive.php:100
 msgid "Event archive"
 msgstr "Terminarchiv"
 
-#: src/Frontend/Archive.php:96
+#: src/Frontend/Archive.php:101
 msgid "Lists upcoming and past events with filters."
 msgstr "Listet kommende und vergangene Termine mit Filtern."
 
-#: src/Frontend/Renderer.php:363
+#: src/Frontend/Renderer.php:368
 msgid "Club events"
 msgstr "Vereinsveranstaltungen"
 
-#: src/Frontend/Renderer.php:459
+#: src/Frontend/Renderer.php:472
 msgid "← Previous"
 msgstr "← Zurück"
 
-#: src/Frontend/Renderer.php:460
+#: src/Frontend/Renderer.php:473
 msgid "Next →"
 msgstr "Weiter →"
 
@@ -2015,11 +2035,19 @@ msgstr "Termine suchen"
 msgid "Search"
 msgstr "Suchen"
 
-#: templates/events-filter.php:42
+#: templates/events-filter.php:39
+msgid "Tag"
+msgstr "Tag"
+
+#: templates/events-filter.php:41
+msgid "All tags"
+msgstr "Alle Tags"
+
+#: templates/events-filter.php:53
 msgid "To"
 msgstr "Bis"
 
-#: templates/events-filter.php:45
+#: templates/events-filter.php:56
 msgid "Show events"
 msgstr "Termine anzeigen"
 

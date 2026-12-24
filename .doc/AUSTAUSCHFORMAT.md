@@ -1,4 +1,4 @@
-# Austauschformat `dinkycal-export` (Stand 0.11.2)
+# Austauschformat `dinkycal-export` (Stand 1.0.0)
 
 Gemeinsames Format von DinkyCal J! (Joomla) und DinkyCal WP. **Maßgeblich ist `P:\dev\dinkycal\.doc\export-format.md`** (Joomla-Projekt, Stand 1.7.1); diese Seite fasst zusammen, was für die WordPress-Seite zählt, und hält fest, wie DinkyCal WP die Regeln umsetzt. Bei Abweichungen gilt das Joomla-Dokument.
 
@@ -19,7 +19,7 @@ Gemeinsames Format von DinkyCal J! (Joomla) und DinkyCal WP. **Maßgeblich ist `
   "format": "dinkycal-export",
   "format_version": 1,
   "generator": "dinkycal-wp",
-  "component_version": "0.11.2",
+  "component_version": "1.0.0",
   "exported_at": "2026-10-13T17:00:00Z",
   "categories": [ { "id": 1, "title": "…", "alias": "…", "description": "", "published": 1, "ordering": 1, "created": null, "modified": null } ],
   "tags":       [ { "id": 5, "title": "Open air", "alias": "open-air", "description": "" } ],

@@ -7,10 +7,10 @@ Dieses Handbuch richtet sich an Menschen, die Termine pflegen. Technik steht in 
 ### Einen Termin anlegen
 1. Im Menü **Termine → Neu hinzufügen** wählen.
 2. Titel eintragen, bei Bedarf eine Beschreibung.
-3. Unter **Termindetails** mindestens das **Datum** eintragen. Uhrzeit, Ort, Mitwirkende, Eintritt und Tickets sind freiwillig.
+3. Unter **Termindetails** mindestens das **Datum** eintragen und eine **Kategorie** wählen. Uhrzeit, Ort, Mitwirkende, Eintritt und Tickets sind freiwillig.
 4. **Veröffentlichen** klicken – der Termin ist sofort online.
 
-Wichtig: Das Veröffentlichungsdatum in der Seitenleiste ist **nicht** das Datum der Veranstaltung. Ein Termin ohne Datum wird nur als Entwurf gespeichert.
+Wichtig: Das Veröffentlichungsdatum in der Seitenleiste ist **nicht** das Datum der Veranstaltung. Ein Termin ohne Datum oder ohne Kategorie wird nur als Entwurf gespeichert. Ältere, schon veröffentlichte Termine ohne Kategorie bleiben online; beim Speichern erinnert eine Meldung daran.
 
 Beispiel „Sommerfest": Titel *Sommerfest*, Datum von *18.07.2027*, Beginn *15:00*, Ende *20:00*, Ort *Gasthaus Goeke* (im Feld suchen und auswählen) – veröffentlichen.
 
@@ -32,7 +32,7 @@ Unter **Eintritt und Tickets** steht neben dem Text „Eintritt“ (den Besucher
 Unter **Eintritt und Tickets**: bei **Beschriftung des Hauptbuttons** z. B. „Tickets“ oder „Anmeldung“, bei **Link des Hauptbuttons** die Adresse (`https://…`) oder eine E-Mail-Adresse als `mailto:name@example.org`. Auf der Termin-Seite erscheint ein auffälliger Button.
 
 ### Tags vergeben (zum Beispiel „Club“)
-Neben der Kategorie (genau eine: Konzert, Party, Messe …) kann ein Termin beliebig viele **Tags** tragen: zusätzliche Eigenschaften wie „Club“, „Open Air“ oder „Familie“. Im Editor trägst du sie im Feld **Tags** in der rechten Seitenleiste ein (Tippen, Vorschlag wählen oder Neues mit Enter anlegen). Auf der Website erscheinen die Tags als Pillen (in Listen höchstens drei, auf der Terminseite alle; „Club“ steht vorn). Tags verwaltest du unter **Termine → Tags**.
+Neben der Kategorie (genau eine: Konzert, Party, Messe …) kann ein Termin beliebig viele **Tags** tragen: zusätzliche Eigenschaften wie „Club“, „Open Air“ oder „Familie“. Im Editor trägst du sie im Feld **Tags** in der rechten Seitenleiste ein (Tippen, Vorschlag wählen oder Neues mit Enter anlegen). Auf der Website erscheinen die Tags als Pillen (in Listen höchstens drei, auf der Terminseite alle; „Club“ steht vorn). Ein Klick auf eine Pille zeigt alle Termine mit diesem Tag; in der Terminliste kann man außerdem im Feld **Tag** filtern. Tags verwaltest du unter **Termine → Tags**.
 
 Das Tag, das für **Vereinsveranstaltungen** steht, legt die Einstellung **Club-Tag** fest (Standard: „Club“ mit der Adresse `verein`). Es steuert den Filter „Vereinsveranstaltungen“ in der Terminliste der Website, den Veranstalter in den Daten für Suchmaschinen und die Zuordnung beim Export/Import. Die Aufgabe „Markiere das Grillfest als Vereinsveranstaltung“ heißt jetzt: dem Termin das Tag „Club“ geben.
 
@@ -57,7 +57,7 @@ Eine **Tour** ist dasselbe Programm an mehreren Terminen, etwa in verschiedenen 
 - **Block „Termine“** in jede Seite einfügen (Optionen in der Seitenleiste: Anzahl, Kategorie, Liste oder Karten …).
 - **Block „Nächster Termin“** (z. B. Startseite): zeigt den nächsten nicht abgesagten Termin; gibt es keinen, bleibt die Stelle leer.
 - **Block „Einzelner Termin“**: ein ausgesuchter Termin als Karte.
-- **Nach Tag filtern:** Block-Einstellung „Tag (Adresse)“ oder Shortcode `[dinkycal_events tag="open-air"]` (auch bei „Nächster Termin“); `club="1"` ist die Kurzform für das Club-Tag.
+- **Nach Tag filtern:** Besucher wählen in der Terminliste das Feld **Tag** oder klicken auf eine Pille (Adresse `/termine/tag/open-air/`). Für eigene Seiten: Block-Einstellung „Tag (Adresse)“ oder Shortcode `[dinkycal_events tag="open-air"]` (auch bei „Nächster Termin“); `club="1"` ist die Kurzform für das Club-Tag.
 - **Shortcodes** für Seiten ohne Block-Editor: `[dinkycal_events limit="6" category="konzerte"]`, `[dinkycal_next_event label="Nächstes Konzert"]`, `[dinkycal_event id="12"]`.
 - **Kalender-Abo:** `/termine/feed.ics` – diese Adresse kann in Outlook, Apple Kalender oder Google Kalender abonniert werden.
 - **Nachrichten-Feed (RSS/Atom):** `/termine/feed/` bzw. `/termine/feed/atom/` – kommende Termine, früheste zuerst, mit dem Datum im Titel („17.10. – Awakenings All-Dayer“).
@@ -90,6 +90,7 @@ Das Plugin lädt nichts von fremden Servern (keine Schriften, Karten, Statistik)
 | Beobachtung | Ursache / Lösung |
 |---|---|
 | „Bitte gib ein Datum ein“ – Termin ist ein Entwurf | Datum unter *Termindetails* eintragen, dann veröffentlichen |
+| „Bitte wähle eine Kategorie“ – Termin ist ein Entwurf | Unter *Termindetails* → *Einordnung* eine Kategorie wählen, dann veröffentlichen |
 | Termin fehlt in der Liste | Datum in der Vergangenheit (dann unter *Archiv*), Entwurf oder Papierkorb |
 | Ort doppelt vorhanden | Beim Anlegen erscheint eine Warnung; unter *Orte* prüfen |
 | `/termine/` zeigt „Seite nicht gefunden“ | Einstellungen speichern oder *Einstellungen → Permalinks → Speichern* |

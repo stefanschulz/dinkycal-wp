@@ -40,7 +40,7 @@ test('a similar venue triggers a duplicate warning but is saved', async ({ page 
     await page.fill('#dinkycal-venue-address', 'Elsewhere 1');
     await publish(page);
 
-    await expect(page.locator('.components-snackbar, .components-notice').filter({ hasText: 'already exists' }).first()).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('.components-snackbar, .components-notice, .editor-notices').filter({ hasText: 'already exists' }).first()).toBeVisible({ timeout: 15000 });
 
     await page.goto(`/wp-admin/edit.php?post_type=dinkycal_venue&s=${encodeURIComponent(PREFIX)}`);
     await expect(page.locator('#the-list tr', { hasText: VENUE + ' (DE)' })).toContainText('Published');

@@ -63,6 +63,8 @@ export async function openNewEvent(page: Page): Promise<void> {
     await page.goto('/wp-admin/post-new.php?post_type=dinkycal_event');
     await dismissWelcome(page);
     await page.locator('#dinkycal-date_from').waitFor({ state: 'visible' });
+    // A category is required for publishing.
+    await page.selectOption('#dinkycal-category', { index: 1 });
 }
 
 export async function openNewVenue(page: Page): Promise<void> {

@@ -4,7 +4,7 @@
  * Everything works without this script; it only adds comfort:
  * - repeatable info-link rows (add / remove)
  * - the custom notice text field only shows when a notice is selected
- * - block editor: reload after saving an event that has no date, so the server-side
+ * - block editor: reload after saving an event that has no date or category, so the server-side
  *   "back to draft" and its message become visible
  */
 (function () {
@@ -120,9 +120,12 @@
 
             if (wasSaving && !saving && !savingMetaBoxes) {
                 var dateField = document.getElementById('dinkycal-date_from');
+                var categoryField = document.getElementById('dinkycal-category');
                 var status = editor.getCurrentPostAttribute('status');
+                var noDate = dateField && dateField.value === '';
+                var noCategory = categoryField && categoryField.options.length > 1 && categoryField.value === '0';
 
-                if (dateField && dateField.value === '' && status === 'publish') {
+                if ((noDate || noCategory) && status === 'publish') {
                     window.location.reload();
                 }
             }
@@ -170,6 +173,23 @@
     }
 
     /**
+     * The block editor hides classic admin notices: repeat ours (for example "saved as a draft") as editor notices.
+     */
+    function initPageNotices() {
+        if (!config.blockEditor || !window.wp || !window.wp.data) {
+            return;
+        }
+
+        document.querySelectorAll('.dinkycal-notice').forEach(function (element) {
+            var level = ['error', 'warning', 'success'].find(function (name) {
+                return element.classList.contains('notice-' + name);
+            }) || 'info';
+
+            window.wp.data.dispatch('core/notices').createNotice(level, element.textContent.trim(), { isDismissible: true });
+        });
+    }
+
+    /**
      * The block editor keeps the meta boxes in a collapsed panel at the bottom. The event details are the
      * main form for editors, so make the panel open by default, with a height that leaves room for the
      * title and description. Only defaults: whatever the user chooses later is remembered by WordPress.
@@ -198,5 +218,6 @@
         initLinks();
         initNotice();
         initBlockEditorReload();
+        initPageNotices();
     });
 }());

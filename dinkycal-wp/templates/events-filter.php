@@ -6,7 +6,7 @@
  *
  * @package Dinkycal\WP
  *
- * @var array<string, mixed> $context `action`, `params`, `categories`, `show_search`, `hidden` (query arguments to carry along).
+ * @var array<string, mixed> $context `action`, `params`, `categories`, `tags`, `show_search`, `hidden` (query arguments to carry along).
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -30,6 +30,17 @@ $dinkycal_params = $context['params'];
 				<option value=""><?php esc_html_e( 'All categories', 'dinkycal' ); ?></option>
 				<?php foreach ( $context['categories'] as $dinkycal_term ) : ?>
 					<option value="<?php echo esc_attr( $dinkycal_term->slug ); ?>"<?php selected( $dinkycal_params['category'], $dinkycal_term->slug ); ?>><?php echo esc_html( $dinkycal_term->name ); ?></option>
+				<?php endforeach; ?>
+			</select>
+		</p>
+	<?php endif; ?>
+	<?php if ( array() !== $context['tags'] ) : ?>
+		<p class="dinkycal-filter-field">
+			<label for="dinkycal-schlagwort"><?php esc_html_e( 'Tag', 'dinkycal' ); ?></label>
+			<select id="dinkycal-schlagwort" name="schlagwort">
+				<option value=""><?php esc_html_e( 'All tags', 'dinkycal' ); ?></option>
+				<?php foreach ( $context['tags'] as $dinkycal_term ) : ?>
+					<option value="<?php echo esc_attr( $dinkycal_term->slug ); ?>"<?php selected( $dinkycal_params['tag'], $dinkycal_term->slug ); ?>><?php echo esc_html( $dinkycal_term->name ); ?></option>
 				<?php endforeach; ?>
 			</select>
 		</p>

@@ -156,6 +156,13 @@
 	vertical-align: middle;
 }
 
+/* Tag pills are links: keep the pill colour instead of the link colour. */
+.dinkycal-events a.dinkycal-badge,
+.dinkycal-event-single a.dinkycal-badge,
+.dinkycal-next a.dinkycal-badge {
+	color: var(--dk-on-yellow);
+}
+
 .dinkycal-badge--cancelled,
 .dinkycal-badge--soldout {
 	background: var(--dk-red);

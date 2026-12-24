@@ -68,6 +68,48 @@ final class ArchiveTest extends IntegrationTestCase
         $this->assertSame(['Club', 'Other'], $this->visit('&von=garbage&bis=2026-99-99&seite=-1'));
     }
 
+    public function testTagFilterAndTermPagesListEventsByEventDate(): void
+    {
+        $this->create_event(['date_from' => '2026-12-20', 'tags' => ['open-air']], ['post_title' => 'Later']);
+        $this->categorise($this->create_event(['date_from' => '2026-12-05', 'tags' => ['open-air']], ['post_title' => 'Sooner']), 'verein');
+        $this->create_event(['date_from' => '2026-11-05', 'tags' => ['open-air']], ['post_title' => 'Past']);
+        $this->create_event(['date_from' => '2026-12-10'], ['post_title' => 'Untagged']);
+
+        $this->assertSame(['Sooner', 'Later'], $this->visit('&schlagwort=open-air'));
+        $this->assertSame(['Sooner', 'Later'], $this->visit_url('/?dinkycal_tag=open-air'));
+        $this->assertSame(['Past'], $this->visit_url('/?dinkycal_tag=open-air&ansicht=archiv'));
+        $this->assertSame(['Sooner'], $this->visit_url('/?dinkycal_category=verein'));
+
+        // Another category or tag chosen on a term page: the term of the page stays.
+        $this->assertSame(['Sooner', 'Later'], $this->visit_url('/?dinkycal_tag=open-air&schlagwort=other'));
+    }
+
+    public function testTermPagesUseTheArchiveTemplate(): void
+    {
+        $this->create_event(['date_from' => '2026-12-05', 'tags' => ['open-air']]);
+        $this->go_to(home_url('/?dinkycal_tag=open-air'));
+
+        $templates = apply_filters('taxonomy_template_hierarchy', ['taxonomy-dinkycal_tag-open-air.php', 'taxonomy-dinkycal_tag.php', 'taxonomy.php']);
+
+        $this->assertSame(
+            ['taxonomy-dinkycal_tag-open-air.php', 'taxonomy-dinkycal_tag.php', 'archive-dinkycal_event.php', 'taxonomy.php'],
+            $templates
+        );
+
+        $html = Renderer::archive();
+        $this->assertStringContainsString('<option value="open-air" selected', $html);
+    }
+
+    /** @return string[] titles of the main query */
+    private function visit_url(string $path): array
+    {
+        $this->go_to(home_url($path));
+
+        global $wp_query;
+
+        return array_map(static fn ($post) => $post->post_title, $wp_query->posts);
+    }
+
     public function testDefaultScopeSettingAppliesWhenTheUrlNamesNone(): void
     {
         $this->create_event(['date_from' => '2026-12-05'], ['post_title' => 'Upcoming']);

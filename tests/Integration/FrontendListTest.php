@@ -87,7 +87,8 @@ final class FrontendListTest extends IntegrationTestCase
         $this->assertSame('Club', $xp->query('.//p[@class="dinkycal-event-category"]', $li)->item(0)->textContent);
 
         // Badges carry text, not only colour.
-        $this->assertSame('Club', $xp->query('.//span[contains(@class,"dinkycal-badge--club")]', $li)->item(0)->textContent);
+        $this->assertSame('Club', $xp->query('.//a[contains(@class,"dinkycal-badge--club")]', $li)->item(0)->textContent);
+        $this->assertStringContainsString('verein', $xp->query('.//a[contains(@class,"dinkycal-badge--club")]/@href', $li)->item(0)->nodeValue);
         $this->assertSame('Cancelled', $xp->query('.//span[contains(@class,"dinkycal-badge--cancelled")]', $li)->item(0)->textContent);
 
         // Exactly one link per title, plus the optional details link with an unambiguous label.

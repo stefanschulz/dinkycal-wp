@@ -189,15 +189,52 @@ final class EventSavingTest extends IntegrationTestCase
 
     public function testPublishingWithDateWorks(): void
     {
-        $post_id = $this->draft();
+        $post_id  = $this->draft();
+        $category = (int) term_exists('konzerte', CategoryTaxonomy::NAME)['term_id'];
 
         $_POST = [
-            'dinkycal'             => ['date_from' => '2027-03-01'],
+            'dinkycal'             => ['date_from' => '2027-03-01', 'category' => (string) $category],
             'dinkycal_event_nonce' => wp_create_nonce('dinkycal_save_event'),
         ];
         wp_update_post(['ID' => $post_id, 'post_status' => 'publish']);
 
         $this->assertSame('publish', get_post_status($post_id));
+    }
+
+    public function testPublishingWithoutCategoryFallsBackToDraftWithMessage(): void
+    {
+        $post_id = $this->draft();
+
+        $_POST = [
+            'dinkycal'             => ['date_from' => '2027-03-01', 'category' => '0'],
+            'dinkycal_event_nonce' => wp_create_nonce('dinkycal_save_event'),
+        ];
+        wp_update_post(['ID' => $post_id, 'post_status' => 'publish']);
+
+        $this->assertSame('draft', get_post_status($post_id));
+        $this->assertNotEmpty(array_filter($this->notices(), static fn ($n) => 'error' === $n['level']));
+    }
+
+    /** The block editor publishes first and sends the form in a second request. */
+    public function testFormSentAfterPublishingStillRequiresACategory(): void
+    {
+        $post_id = $this->create_event([], ['post_status' => 'draft']);
+        wp_update_post(['ID' => $post_id, 'post_status' => 'publish']);
+
+        $this->submit($post_id, ['date_from' => '2027-03-01']);
+
+        $this->assertSame('draft', get_post_status($post_id));
+    }
+
+    public function testPublishedEventWithoutCategoryStaysOnlineWithAWarning(): void
+    {
+        $post_id = $this->create_event();
+        delete_transient('dinkycal_published_' . $post_id);
+
+        $this->submit($post_id, ['date_from' => '2027-03-01']);
+
+        $this->assertSame('publish', get_post_status($post_id));
+        $this->assertNotEmpty(array_filter($this->notices(), static fn ($n) => 'warning' === $n['level']));
     }
 
     public function testBulkEditCannotPublishAnEventWithoutDate(): void
@@ -209,6 +246,29 @@ final class EventSavingTest extends IntegrationTestCase
         unset($_REQUEST['bulk_edit']);
 
         $this->assertSame('draft', get_post_status($post_id));
+    }
+
+    public function testQuickEditCannotPublishAnEventWithoutCategory(): void
+    {
+        $post_id = $this->create_event([], ['post_status' => 'draft']);
+
+        $_REQUEST['bulk_edit'] = 'Update';
+        wp_update_post(['ID' => $post_id, 'post_status' => 'publish']);
+        unset($_REQUEST['bulk_edit']);
+
+        $this->assertSame('draft', get_post_status($post_id));
+        $this->assertNotEmpty(array_filter($this->notices(), static fn ($n) => 'error' === $n['level']));
+    }
+
+    public function testQuickEditKeepsAnOlderPublishedEventWithoutCategory(): void
+    {
+        $post_id = $this->create_event();
+
+        $_REQUEST['bulk_edit'] = 'Update';
+        wp_update_post(['ID' => $post_id, 'post_title' => 'Renamed']);
+        unset($_REQUEST['bulk_edit']);
+
+        $this->assertSame('publish', get_post_status($post_id));
     }
 
     public function testFuturePublishDateNeverSchedulesAnEvent(): void

@@ -14,7 +14,7 @@ get_header();
 ?>
 <main id="primary" class="site-main dinkycal-archive">
 	<header class="page-header">
-		<h1 class="page-title"><?php post_type_archive_title(); ?></h1>
+		<h1 class="page-title"><?php is_tax() ? single_term_title() : post_type_archive_title(); ?></h1>
 	</header>
 	<?php echo \Dinkycal\WP\Frontend\Renderer::archive(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in its templates. ?>
 </main>

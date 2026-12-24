@@ -92,6 +92,14 @@ abstract class IntegrationTestCase extends WP_UnitTestCase
         return $id;
     }
 
+    /** Give an event one of the default categories (required for publishing in the admin). */
+    protected function categorise(int $event_id, string $slug = 'konzerte'): int
+    {
+        wp_set_object_terms($event_id, [$slug], \Dinkycal\WP\PostTypes\CategoryTaxonomy::NAME);
+
+        return $event_id;
+    }
+
     protected function create_venue(string $title, string $address = ''): int
     {
         $id = wp_insert_post(['post_type' => VenuePostType::NAME, 'post_status' => 'publish', 'post_title' => $title]);

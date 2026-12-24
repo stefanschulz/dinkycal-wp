@@ -26,6 +26,8 @@ Ein Ordner `<theme>/dinkycal/` überschreibt Plugin-Templates (Klassische Themes
 | `event-single.php` | Detailseite |
 | `events-chips.php`, `events-filter.php`, `events-pagination.php` | Filter-Chips, Suchformular, Seitenlinks |
 
+Kategorie- und Tag-Seiten (`/termine/kategorie/<slug>/`, `/termine/tag/<slug>/`) verwenden die Vorlage `archive-dinkycal_event`, sofern das Theme keine eigene `taxonomy-dinkycal_category` bzw. `taxonomy-dinkycal_tag` hat. Filterparameter der Liste: `ansicht`, `kategorie`, `schlagwort` (Tag), `verein`, `q`, `von`, `bis`, `seite`.
+
 Block-Themes können außerdem die registrierten Block-Vorlagen `archive-dinkycal_event` und `single-dinkycal_event` im Site-Editor ändern. Der Pfad eines Plugin-Templates ist per Filter `dinkycal_template_path` änderbar.
 
 ## 3. Klassen (Auswahl)
@@ -45,7 +47,7 @@ Block-Themes können außerdem die registrierten Block-Vorlagen `archive-dinkyca
 
 Weitere Klassen der Detailseite: `.dinkycal-tour` (Abschnitt „Weitere Termine dieser Tour“, Karten wie `.dinkycal-related`), `.dinkycal-map` (Klick-Karte: `.dinkycal-map-notice`, `.dinkycal-map-status`, `.dinkycal-map-canvas`; Button `[data-dinkycal-map-load]`).
 
-Tags: jedes Tag ist eine Pille `.dinkycal-badge.dinkycal-badge--tag.dinkycal-badge--tag-<slug>`; das Club-Tag trägt zusätzlich `.dinkycal-badge--club`. Listen zeigen höchstens drei (Club zuerst, dann alphabetisch), die Terminseite alle (`.dinkycal-tags`). `.dinkycal-event--club` bleibt als Modifier der Zeile für Club-Termine.
+Tags: jedes Tag ist eine verlinkte Pille (`<a>`, Ziel ist die Tag-Seite) `.dinkycal-badge.dinkycal-badge--tag.dinkycal-badge--tag-<slug>`; das Club-Tag trägt zusätzlich `.dinkycal-badge--club`. Listen zeigen höchstens drei (Club zuerst, dann alphabetisch), die Terminseite alle (`.dinkycal-tags`). `.dinkycal-event--club` bleibt als Modifier der Zeile für Club-Termine.
 
 Modifier an `.dinkycal-event`: `--club`, `--cancelled`, `--soldout`, `--changed`, `--postponed`. Hinweise sind immer **sichtbarer Text** (nicht nur Farbe oder Durchstreichung); nutze beim Gestalten keine reine Deckkraft, um Kontrast ≥ 4,5 : 1 zu halten.
 

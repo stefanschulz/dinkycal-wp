@@ -67,7 +67,7 @@ final class EventMetabox {
 			return;
 		}
 
-		$deps = $screen->is_block_editor() ? array( 'wp-data', 'wp-preferences' ) : array();
+		$deps = $screen->is_block_editor() ? array( 'wp-data', 'wp-notices', 'wp-preferences' ) : array();
 
 		wp_enqueue_style( 'dinkycal-admin', DINKYCAL_URL . 'assets/css/admin.css', array(), self::asset_version( 'assets/css/admin.css' ) );
 		wp_enqueue_script( 'dinkycal-venue-picker', DINKYCAL_URL . 'assets/js/venue-picker.js', array(), self::asset_version( 'assets/js/venue-picker.js' ), true );
@@ -287,8 +287,8 @@ final class EventMetabox {
 
 		$this->section_start( __( 'Classification', 'dinkycal' ) );
 
-		echo '<p class="dinkycal-field"><label for="dinkycal-category">' . esc_html__( 'Category', 'dinkycal' ) . '</label>';
-		echo '<select id="dinkycal-category" name="' . esc_attr( self::FORM_KEY ) . '[category]">';
+		echo '<p class="dinkycal-field"><label for="dinkycal-category">' . esc_html__( 'Category *', 'dinkycal' ) . '</label>';
+		echo '<select id="dinkycal-category" name="' . esc_attr( self::FORM_KEY ) . '[category]" aria-required="true">';
 		echo '<option value="0">' . esc_html__( '— none —', 'dinkycal' ) . '</option>';
 
 		if ( is_array( $terms ) ) {
@@ -452,21 +452,42 @@ final class EventMetabox {
 		}
 
 		Slugs::apply_date_suffix( $post_id );
-		$this->enforce_date_for_publishing( $post_id, $post, (string) ( $result['values']['date_from'] ?? '' ) );
+		$this->enforce_requirements_for_publishing( $post_id, $post, (string) ( $result['values']['date_from'] ?? '' ) );
 	}
 
 	/**
-	 * Move an event without a start date back to draft.
+	 * Move a published event without a start date back to draft; the same for a newly published one
+	 * without a category. An older event without a category stays online and gets a reminder.
 	 *
 	 * @param int      $post_id   Event ID.
 	 * @param \WP_Post $post      Event.
 	 * @param string   $date_from Validated start date.
 	 */
-	private function enforce_date_for_publishing( int $post_id, \WP_Post $post, string $date_from ): void {
-		if ( '' !== $date_from || ! in_array( get_post_status( $post_id ), array( 'publish', 'future', 'private' ), true ) ) {
+	private function enforce_requirements_for_publishing( int $post_id, \WP_Post $post, string $date_from ): void {
+		$just_published = PublishGuard::take_publication( $post_id );
+
+		if ( ! in_array( get_post_status( $post_id ), array( 'publish', 'future', 'private' ), true ) ) {
 			return;
 		}
 
+		if ( '' === $date_from ) {
+			$this->revert_to_draft( $post_id, __( 'Please enter a date. The event was saved as a draft.', 'dinkycal' ) );
+		} elseif ( ! PublishGuard::has_category( $post_id ) ) {
+			if ( $just_published ) {
+				$this->revert_to_draft( $post_id, __( 'Please choose a category. The event was saved as a draft.', 'dinkycal' ) );
+			} else {
+				Notices::add( 'warning', __( 'This event has no category. Please choose one.', 'dinkycal' ) );
+			}
+		}
+	}
+
+	/**
+	 * Set an event back to draft and say why.
+	 *
+	 * @param int    $post_id Event ID.
+	 * @param string $message Error message.
+	 */
+	private function revert_to_draft( int $post_id, string $message ): void {
 		remove_action( 'save_post_' . EventPostType::NAME, array( $this, 'save' ), 10 );
 		wp_update_post(
 			array(
@@ -476,7 +497,7 @@ final class EventMetabox {
 		);
 		add_action( 'save_post_' . EventPostType::NAME, array( $this, 'save' ), 10, 2 );
 
-		Notices::add( 'error', __( 'Please enter a date. The event was saved as a draft.', 'dinkycal' ) );
+		Notices::add( 'error', $message );
 	}
 
 	/**

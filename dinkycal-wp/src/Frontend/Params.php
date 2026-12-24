@@ -20,7 +20,7 @@ final class Params {
 	/**
 	 * Names of the public URL parameters.
 	 */
-	public const KEYS = array( 'ansicht', 'kategorie', 'verein', 'q', 'von', 'bis', 'seite' );
+	public const KEYS = array( 'ansicht', 'kategorie', 'schlagwort', 'verein', 'q', 'von', 'bis', 'seite' );
 
 	public const MAX_SEARCH_LENGTH = 100;
 	public const MAX_PAGE          = 1000;
@@ -29,13 +29,15 @@ final class Params {
 	 * Parse raw (already unslashed) request values.
 	 *
 	 * @param array<string, mixed> $raw Request values, keyed by URL parameter name.
-	 * @return array{scope: string, category: string, club: bool, search: string, from: string, to: string, paged: int}
+	 * @return array{scope: string, category: string, tag: string, club: bool, search: string, from: string, to: string, paged: int}
 	 */
 	public static function parse( array $raw ): array {
 		$value = static fn ( string $key ): string => isset( $raw[ $key ] ) && is_scalar( $raw[ $key ] ) ? trim( (string) $raw[ $key ] ) : '';
 
-		$category = strtolower( $value( 'kategorie' ) );
-		$category = 1 === preg_match( '/^[a-z0-9_-]{1,100}$/', $category ) ? $category : '';
+		$slug     = static fn ( string $key ): string => 1 === preg_match( '/^[a-z0-9_-]{1,100}$/', strtolower( $value( $key ) ) ) ? strtolower( $value( $key ) ) : '';
+		$category = $slug( 'kategorie' );
+		// Not `tag`: that name belongs to WordPress' own post tags.
+		$tag = $slug( 'schlagwort' );
 
 		$search = trim( (string) preg_replace( '/\s+/u', ' ', preg_replace( '/<[^>]*>/', '', $value( 'q' ) ) ) );
 		$search = mb_substr( $search, 0, self::MAX_SEARCH_LENGTH );
@@ -47,6 +49,7 @@ final class Params {
 		return array(
 			'scope'    => 'archiv' === $value( 'ansicht' ) ? 'past' : ( 'kommend' === $value( 'ansicht' ) ? 'upcoming' : '' ),
 			'category' => $category,
+			'tag'      => $tag,
 			'club'     => '1' === $value( 'verein' ),
 			'search'   => $search,
 			'from'     => Time::is_valid_date( $from ) ? $from : '',
@@ -58,7 +61,7 @@ final class Params {
 	/**
 	 * Parameters of the current request.
 	 *
-	 * @return array{scope: string, category: string, club: bool, search: string, from: string, to: string, paged: int}
+	 * @return array{scope: string, category: string, tag: string, club: bool, search: string, from: string, to: string, paged: int}
 	 */
 	public static function from_request(): array {
 		// Public, read-only list filters: no nonce needed. Every value is validated in parse().
@@ -76,7 +79,7 @@ final class Params {
 	/**
 	 * URL query arguments for a parameter set; defaults are left out.
 	 *
-	 * @param array{scope: string, category: string, club: bool, search: string, from: string, to: string, paged: int} $params        Parsed parameters.
+	 * @param array{scope: string, category: string, tag: string, club: bool, search: string, from: string, to: string, paged: int} $params        Parsed parameters.
 	 * @param string                                                                                                  $default_scope Scope that needs no parameter (`upcoming` or `past`).
 	 * @return array<string, string>
 	 */
@@ -89,6 +92,10 @@ final class Params {
 
 		if ( '' !== $params['category'] ) {
 			$query['kategorie'] = $params['category'];
+		}
+
+		if ( '' !== $params['tag'] ) {
+			$query['schlagwort'] = $params['tag'];
 		}
 
 		if ( $params['club'] ) {
@@ -117,16 +124,16 @@ final class Params {
 	/**
 	 * Whether a filter besides the scope is active (shows the "reset" link).
 	 *
-	 * @param array{scope: string, category: string, club: bool, search: string, from: string, to: string, paged: int} $params Parsed parameters.
+	 * @param array{scope: string, category: string, tag: string, club: bool, search: string, from: string, to: string, paged: int} $params Parsed parameters.
 	 */
 	public static function has_filters( array $params ): bool {
-		return '' !== $params['category'] || $params['club'] || '' !== $params['search'] || '' !== $params['from'] || '' !== $params['to'];
+		return '' !== $params['category'] || '' !== $params['tag'] || $params['club'] || '' !== $params['search'] || '' !== $params['from'] || '' !== $params['to'];
 	}
 
 	/**
 	 * Whether the parameters ask for a result that must not be indexed (search or date range).
 	 *
-	 * @param array{scope: string, category: string, club: bool, search: string, from: string, to: string, paged: int} $params Parsed parameters.
+	 * @param array{scope: string, category: string, tag: string, club: bool, search: string, from: string, to: string, paged: int} $params Parsed parameters.
 	 */
 	public static function is_noindex( array $params ): bool {
 		return '' !== $params['search'] || '' !== $params['from'] || '' !== $params['to'];

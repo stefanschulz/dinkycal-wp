@@ -29,7 +29,7 @@ $dinkycal_label   = '' !== $dinkycal_config['label'] ? $dinkycal_config['label']
 	<div class="dinkycal-event-body">
 		<<?php echo esc_html( $dinkycal_heading ); ?> class="dinkycal-event-title"><a href="<?php echo esc_url( $dinkycal_view['url'] ); ?>"><?php echo esc_html( $dinkycal_view['title'] ); ?></a></<?php echo esc_html( $dinkycal_heading ); ?>>
 		<?php foreach ( array_slice( $dinkycal_view['tags'], 0, 3 ) as $dinkycal_pill ) : ?>
-			<span class="dinkycal-badge dinkycal-badge--tag<?php echo $dinkycal_pill['club'] ? ' dinkycal-badge--club' : ''; ?> dinkycal-badge--tag-<?php echo esc_attr( sanitize_html_class( $dinkycal_pill['slug'] ) ); ?>"><?php echo esc_html( $dinkycal_pill['name'] ); ?></span>
+			<a class="dinkycal-badge dinkycal-badge--tag<?php echo $dinkycal_pill['club'] ? ' dinkycal-badge--club' : ''; ?> dinkycal-badge--tag-<?php echo esc_attr( sanitize_html_class( $dinkycal_pill['slug'] ) ); ?>" href="<?php echo esc_url( $dinkycal_pill['url'] ); ?>"><?php echo esc_html( $dinkycal_pill['name'] ); ?></a>
 		<?php endforeach; ?>
 		<?php if ( '' !== $dinkycal_view['notice_text'] ) : ?>
 			<span class="dinkycal-badge dinkycal-badge--<?php echo esc_attr( sanitize_html_class( $dinkycal_view['notice'] ) ); ?>"><?php echo esc_html( $dinkycal_view['notice_text'] ); ?></span>

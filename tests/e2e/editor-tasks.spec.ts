@@ -94,7 +94,7 @@ test('6. an event without a date cannot be published', async ({ page }) => {
     await clickPublish(page);
 
     // The server moves it back to draft; the page reloads and shows why.
-    await expect(page.locator('.dinkycal-notice.notice-error')).toContainText('Please enter a date', { timeout: 15000 });
+    await expect(page.locator('.components-notice, .editor-notices').filter({ hasText: 'Please enter a date' }).first()).toBeVisible({ timeout: 15000 });
 
     await page.goto(`/wp-admin/edit.php?post_type=dinkycal_event&post_status=draft&s=${encodeURIComponent(PREFIX + 'Ohne')}`);
     await expect(page.locator('#the-list tr', { hasText: 'Ohne Datum' })).toContainText('Draft');
@@ -115,4 +115,16 @@ test('the list shows archive, upcoming and search results', async ({ page }) => 
 
     await page.goto(`/wp-admin/edit.php?post_type=dinkycal_event&dinkycal_view=all&s=goeke`);
     await expect(page.locator('#the-list tr', { hasText: TITLE }).first()).toBeVisible();
+});
+
+test('publishing without a category leaves the event as a draft and says why', async ({ page }) => {
+    await openNewEvent(page);
+    await setTitle(page, PREFIX + 'Ohne Kategorie');
+    await page.fill('#dinkycal-date_from', '2027-09-01');
+    await page.selectOption('#dinkycal-category', '0');
+
+    await clickPublish(page);
+
+    await expect(page.locator('.components-notice, .editor-notices').filter({ hasText: 'Please choose a category' }).first()).toBeVisible({ timeout: 20000 });
+    expect(wp(`post list --post_type=dinkycal_event --post_status=draft --s="${PREFIX}Ohne Kategorie" --format=ids`)).not.toBe('');
 });
