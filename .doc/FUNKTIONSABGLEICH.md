@@ -1,6 +1,6 @@
 # Funktionsabgleich DinkyCal WP ↔ DinkyCal J!
 
-Stand: 2026-12-24 · **J! 1.7.4** (`P:\dev\dinkycal`) gegen **WP 1.0.0** (vorbereitet, noch nicht getaggt).
+Stand: 2026-12-24 · **J! 1.7.4** (`P:\dev\dinkycal`) gegen **WP 1.0.0** (veröffentlicht am 2026-12-24).
 Grundlage: Code beider Seiten, für Stapelbearbeitung, Website-Suche und Tag-Adresse zusätzlich Proben im Dev-System.
 Gewollte Abweichungen stehen in Spec `08`. Das Austauschformat behandelt [AUSTAUSCHFORMAT.md](AUSTAUSCHFORMAT.md).
 

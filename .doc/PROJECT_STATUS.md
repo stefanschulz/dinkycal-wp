@@ -1,6 +1,6 @@
 # DinkyCal WP – Projektstatus
 
-**Version**: 1.0.0 (Release vorbereitet, noch nicht getaggt) · **Stand**: 2026-12-24
+**Version**: 1.0.0 (veröffentlicht als `v1.0.0`) · **Stand**: 2026-12-24
 
 ## Release 1.0.0
 
