@@ -10,7 +10,7 @@
  * License URI:       https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain:       dinkycal
  * Domain Path:       /languages
- * Update URI:        false
+ * Update URI:        https://www.the-loom.de/extensions/dinkycal-wp/
  *
  * Concept and exchange format ported from DinkyCal (Joomla).
  *

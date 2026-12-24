@@ -29,4 +29,4 @@ Download `dinkycal-wp-<version>.zip` (see `php build-package.php`, SHA-256 file 
 The plugin itself lives in [`dinkycal-wp/`](dinkycal-wp/); `php build-package.php` zips it for installation.
 
 ## Privacy
-No requests to third parties when a page is viewed (no fonts, maps, analytics), no cookies. The "find the venue on a map" link opens OpenStreetMap only when clicked; the optional click-to-load map contacts OpenStreetMap only after the visitor has seen a notice and clicked. A suggested paragraph for the privacy policy is offered in *Settings → Privacy*.
+No requests to third parties when a page is viewed (no fonts, maps, analytics), no cookies. The "find the venue on a map" link opens OpenStreetMap only when clicked; the optional click-to-load map contacts OpenStreetMap only after the visitor has seen a notice and clicked. In the admin, WordPress’ update check reads a version file from www.the-loom.de; nothing about the site is sent with it. A suggested paragraph for the privacy policy is offered in *Settings → Privacy*.

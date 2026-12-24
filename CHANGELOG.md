@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 – unreleased
+
+Updates for DinkyCal WP now appear in WordPress under Plugins and can be installed there.
+
+### Added
+- Update check against the-loom.de; nothing about your site is sent with the request.
+
 ## 1.0.0 – 2026-12-24
 
 The first stable release: manage events and venues and show them as lists, detail pages and calendar feeds, without cookies or third-party requests until you ask for a map. Import and export use the format of DinkyCal for Joomla.

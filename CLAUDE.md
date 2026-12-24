@@ -8,7 +8,7 @@ Referenz-Code (nur lesen): `P:\dev\dinkycal`. Referenz-Design (nur lesen): `P:\t
 Das auszuliefernde Plugin liegt in `dinkycal-wp/`; Werkzeug, Tests, Build im Repo-Root; Projektdoku in `.doc/`.
 
 ## Regeln
-- Keine externen Requests. Keine Buchungen/Serien/Konten. Namen aus Spec 01/02/04 (Beitragstypen, Meta-Keys, Hooks, CSS-Klassen) sind verbindlich.
+- Keine externen Requests (einzige Ausnahme: die Update-Prüfung im Backend bei www.the-loom.de, `Updater`; ohne Angaben zur Website). Keine Buchungen/Serien/Konten. Namen aus Spec 01/02/04 (Beitragstypen, Meta-Keys, Hooks, CSS-Klassen) sind verbindlich.
 - Code/Commits Englisch, UI-Quelltext Englisch + de_DE, Doku Deutsch. WordPress-Extra, PHPStan 6, PHPUnit + Playwright. PHP ≥ 8.2, WP ≥ 7.0.
 - Sicherheit: Nonce + Capability + Sanitize/Escape überall; `defined('ABSPATH') || exit;` in jeder PHP-Datei.
 - Zeit: nur `Time::today()` (WP-Zeitzone); ICS-Zeiten schwebend.

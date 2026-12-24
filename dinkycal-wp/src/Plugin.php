@@ -96,6 +96,7 @@ final class Plugin {
 		add_action( 'init', array( new EventsBlock(), 'register' ) );
 		add_action( 'init', array( new NextEventBlock(), 'register' ) );
 		add_action( 'init', array( new EventBlock(), 'register' ) );
+		Updater::register();
 		( new PublishGuard() )->register();
 
 		if ( is_admin() ) {

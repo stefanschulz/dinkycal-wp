@@ -47,7 +47,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" dinkycal-wp-*.zip dinkycal-wp-*.zip.sha256 \
+          gh release create "$GITHUB_REF_NAME" dinkycal-wp-*.zip dinkycal-wp-*.zip.sha256 extendant.json \
             --verify-tag \
             --title "DinkyCal WP ${GITHUB_REF_NAME#v}" \
             --notes-file "$RUNNER_TEMP/notes.md"
