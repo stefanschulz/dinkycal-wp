@@ -13,6 +13,7 @@ Tags on past events now lead to the archive, and map positions of venues survive
 - The REST API refuses to publish an event without date or category (the editor is unaffected).
 
 ### Fixed
+- Events with the same date, time and title keep a fixed order across pages.
 - The tag on a past event led to a list that did not contain the event.
 
 ## 1.0.1 – 2026-12-24

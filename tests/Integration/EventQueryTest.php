@@ -183,4 +183,23 @@ final class EventQueryTest extends IntegrationTestCase
 
         $this->assertSame(['A'], $this->titles(['scope' => 'bogus', 'from' => 'nonsense', 'to' => '2026-99-99', 'category' => '']));
     }
+
+    public function testEqualEventsKeepAFixedOrderAcrossPages(): void
+    {
+        $ids = [];
+
+        for ($i = 0; $i < 5; ++$i) {
+            $ids[] = $this->create_event(['date_from' => '2027-05-05', 'time_from' => '20:00'], ['post_title' => 'Zwilling']);
+        }
+
+        $seen = [];
+
+        foreach ([1, 2, 3] as $page) {
+            $query = new WP_Query(\Dinkycal\WP\Query\EventQuery::args(['scope' => 'all', 'limit' => 2, 'paged' => $page]));
+            $this->assertStringContainsString('.ID ASC', $query->request);
+            $seen = array_merge($seen, wp_list_pluck($query->posts, 'ID'));
+        }
+
+        $this->assertSame($ids, $seen);
+    }
 }

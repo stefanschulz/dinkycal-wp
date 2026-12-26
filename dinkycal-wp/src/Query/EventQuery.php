@@ -149,6 +149,8 @@ final class EventQuery {
 				'dinkycal_date_from' => $direction,
 				'dinkycal_time_from' => $direction,
 				'title'              => 'ASC',
+				// A unique last criterion: without it, events that are otherwise equal may repeat or go missing between pages.
+				'ID'                 => 'ASC',
 			),
 			'ignore_sticky_posts' => true,
 		);
