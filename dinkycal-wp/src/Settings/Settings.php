@@ -31,6 +31,7 @@ final class Settings {
 			'archive_slug'            => 'termine',
 			'feed_slug'               => 'feed.ics',
 			'map_mode'                => 'picture',
+			'map_search_url'          => 'https://nominatim.openstreetmap.org/search',
 			'legacy_redirects'        => false,
 			'skin'                    => 'none',
 			'club_tag'                => 'verein',
@@ -109,6 +110,10 @@ final class Settings {
 
 		$map               = isset( $input['map_mode'] ) && is_string( $input['map_mode'] ) ? $input['map_mode'] : '';
 		$clean['map_mode'] = in_array( $map, array( 'off', 'link', 'picture' ), true ) ? $map : (string) $defaults['map_mode'];
+
+		// Empty switches the address search of the venue form off.
+		$search                  = isset( $input['map_search_url'] ) && is_string( $input['map_search_url'] ) ? trim( $input['map_search_url'] ) : (string) $defaults['map_search_url'];
+		$clean['map_search_url'] = '' === $search ? '' : (string) ( esc_url_raw( $search, array( 'https' ) ) ? esc_url_raw( $search, array( 'https' ) ) : $defaults['map_search_url'] );
 
 		$skin          = isset( $input['skin'] ) && is_string( $input['skin'] ) ? $input['skin'] : '';
 		$clean['skin'] = in_array( $skin, array( 'none', 'schallwende' ), true ) ? $skin : (string) $defaults['skin'];

@@ -94,3 +94,23 @@
 	white-space: nowrap;
 }
 
+
+.dinkycal-venue-preview,
+.dinkycal-venue-map-canvas {
+	max-width: 100%;
+	width: 640px;
+}
+
+.dinkycal-venue-preview {
+	display: block;
+	height: auto;
+}
+
+.dinkycal-venue-preview[hidden],
+.dinkycal-venue-map-canvas[hidden] {
+	display: none;
+}
+
+.dinkycal-venue-map-canvas {
+	height: 340px;
+}

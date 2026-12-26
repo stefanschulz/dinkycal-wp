@@ -201,4 +201,57 @@ final class VenuePositionTest extends IntegrationTestCase
         $this->assertStringNotContainsString('<figure class="dinkycal-map"', $html);
     }
 
+
+    /** @param array<string, string> $form */
+    private function save_form(int $venue, array $form, string $address = 'Josephinenstraße 65, 44807 Bochum'): void
+    {
+        (new \Dinkycal\WP\Admin\VenueMetabox())->register();
+        $_POST = wp_slash([
+            'dinkycal_venue_nonce' => wp_create_nonce('dinkycal_save_venue'),
+            'dinkycal_venue'       => $form + ['address' => $address, 'lat' => '', 'lon' => '', 'zoom' => '', 'picture' => ''],
+        ]);
+        wp_update_post(['ID' => $venue]);
+        $_POST = [];
+    }
+
+    private function data_url(): string
+    {
+        return 'data:image/jpeg;base64,' . base64_encode($this->jpeg(50));
+    }
+
+    public function testTheFormStoresPositionAndPicture(): void
+    {
+        $venue = $this->create_venue('Gasthaus', 'Josephinenstraße 65, 44807 Bochum');
+        $form  = ['lat' => '51.5', 'lon' => '7.25', 'zoom' => '16', 'picture' => $this->data_url()];
+
+        $this->save_form($venue, $form);
+        // The block editor sends the same fields again with the next save.
+        $this->save_form($venue, $form);
+
+        $this->assertSame(['lat' => 51.5, 'lon' => 7.25, 'zoom' => 16], Position::of($venue));
+        $this->assertNotSame('', Position::image_path($venue));
+    }
+
+    public function testEmptyFieldsKeepTheMapAndAMovedMarkerDropsTheOldPicture(): void
+    {
+        $venue = $this->venue();
+
+        $this->save_form($venue, []);
+        $this->assertNotSame('', Position::image_path($venue));
+
+        $this->save_form($venue, ['lat' => '50', 'lon' => '8', 'zoom' => '12']);
+        $this->assertSame(50.0, Position::of($venue)['lat']);
+        $this->assertSame('', Position::image_path($venue));
+    }
+
+    public function testTheMapCanBeRemovedAndGoesWithANewAddress(): void
+    {
+        $venue = $this->venue();
+        $this->save_form($venue, ['remove_map' => '1']);
+        $this->assertNull(Position::of($venue));
+
+        $venue = $this->venue();
+        $this->save_form($venue, [], 'Neue Straße 2, 44807 Bochum');
+        $this->assertNull(Position::of($venue));
+    }
 }

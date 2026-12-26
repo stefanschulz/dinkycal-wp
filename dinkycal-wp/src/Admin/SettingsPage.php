@@ -101,6 +101,13 @@ final class SettingsPage {
 		);
 		$this->field(
 			'map',
+			'map_search_url',
+			__( 'Address search', 'dinkycal' ),
+			'text',
+			__( 'Service the venue form asks when "Find address" is pressed (a Nominatim search address, https). Leave empty to turn the search off.', 'dinkycal' )
+		);
+		$this->field(
+			'map',
 			'map_mode',
 			__( 'Map', 'dinkycal' ),
 			'select',

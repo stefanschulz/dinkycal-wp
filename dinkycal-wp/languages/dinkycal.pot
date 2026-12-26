@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T18:26:16+00:00\n"
+"POT-Creation-Date: 2026-12-26T18:30:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: dinkycal\n"
@@ -919,7 +919,7 @@ msgid "Design"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:64
-#: src/Admin/SettingsPage.php:105
+#: src/Admin/SettingsPage.php:112
 msgid "Map"
 msgstr ""
 
@@ -1022,60 +1022,68 @@ msgstr ""
 msgid "Schallwende"
 msgstr ""
 
+#: src/Admin/SettingsPage.php:105
+msgid "Address search"
+msgstr ""
+
 #: src/Admin/SettingsPage.php:107
+msgid "Service the venue form asks when \"Find address\" is pressed (a Nominatim search address, https). Leave empty to turn the search off."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:114
 msgid "The event page links to OpenStreetMap and can show the stored map picture of the venue. Nothing is loaded from OpenStreetMap until a visitor follows the link."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:109
+#: src/Admin/SettingsPage.php:116
 msgid "Map picture and link"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:110
+#: src/Admin/SettingsPage.php:117
 msgid "Link only"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:111
+#: src/Admin/SettingsPage.php:118
 msgid "No map link"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:114
+#: src/Admin/SettingsPage.php:121
 msgid "Club tag"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:114
+#: src/Admin/SettingsPage.php:121
 msgid "Address (slug) of the tag that stands for club events: the filter \"Club events\", the organizer in the structured data and the club category of exported files. Default: verein."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:115
+#: src/Admin/SettingsPage.php:122
 msgid "Club category"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:115
+#: src/Admin/SettingsPage.php:122
 msgid "Address (slug) of the category that marks club events when importing. Leave empty to turn this off."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:116
+#: src/Admin/SettingsPage.php:123
 msgid "Delete data when uninstalling"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:116
+#: src/Admin/SettingsPage.php:123
 msgid "When the plugin is deleted, also delete all events, venues and categories. Off by default; use an export as a backup first."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:164
+#: src/Admin/SettingsPage.php:171
 msgid "Yes"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:191
+#: src/Admin/SettingsPage.php:198
 msgid "You are not allowed to change these settings."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:194
+#: src/Admin/SettingsPage.php:201
 msgid "Event settings"
 msgstr ""
 
 #. translators: 1: address, 2: page title
-#: src/Admin/SettingsPage.php:225
+#: src/Admin/SettingsPage.php:232
 #, php-format
 msgid "A page \"%2$s\" already uses the address /%1$s/. The event list takes that address, so the page can no longer be reached. Rename the page address or choose another address for the event list."
 msgstr ""
@@ -1109,7 +1117,7 @@ msgstr ""
 
 #: src/Admin/VenueList.php:136
 #: src/Admin/VenueMerge.php:108
-#: src/Admin/VenueMetabox.php:85
+#: src/Admin/VenueMetabox.php:113
 msgid "Address"
 msgstr ""
 
@@ -1150,16 +1158,76 @@ msgid_plural "Merged into \"%1$s\". Deleted: %2$s. %3$d events were moved."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Admin/VenueMetabox.php:74
-msgid "Venue details"
+#: src/Admin/VenueMetabox.php:86
+msgid "Click into the map to set the marker."
+msgstr ""
+
+#: src/Admin/VenueMetabox.php:87
+msgid "The address was not found. Click into the map to set the marker."
+msgstr ""
+
+#: src/Admin/VenueMetabox.php:88
+msgid "The address search did not answer."
+msgstr ""
+
+#: src/Admin/VenueMetabox.php:89
+msgid "Set the marker and wait until the map is loaded completely."
+msgstr ""
+
+#: src/Admin/VenueMetabox.php:90
+msgid "Map picture taken. Save the venue to keep it."
 msgstr ""
 
 #: src/Admin/VenueMetabox.php:91
+msgid "The address has changed: please check the marker."
+msgstr ""
+
+#: src/Admin/VenueMetabox.php:92
+msgid "The address has changed: the map is removed on saving unless you take a new one."
+msgstr ""
+
+#: src/Admin/VenueMetabox.php:102
+msgid "Venue details"
+msgstr ""
+
+#: src/Admin/VenueMetabox.php:119
 msgid "Street, postcode and city. The address is shown with the event and used for the map link."
 msgstr ""
 
-#. translators: %s: list of similar venues
+#: src/Admin/VenueMetabox.php:140
+msgid "Map picture"
+msgstr ""
+
+#: src/Admin/VenueMetabox.php:143
+msgid "Map picture of this venue"
+msgstr ""
+
 #: src/Admin/VenueMetabox.php:148
+msgid "Find address"
+msgstr ""
+
+#: src/Admin/VenueMetabox.php:149
+msgid "Choose on map"
+msgstr ""
+
+#: src/Admin/VenueMetabox.php:150
+msgid "Only these buttons contact OpenStreetMap, from your browser."
+msgstr ""
+
+#: src/Admin/VenueMetabox.php:153
+msgid "Use as map picture"
+msgstr ""
+
+#: src/Admin/VenueMetabox.php:161
+msgid "Remove position and map picture"
+msgstr ""
+
+#: src/Admin/VenueMetabox.php:240
+msgid "The map picture could not be saved."
+msgstr ""
+
+#. translators: %s: list of similar venues
+#: src/Admin/VenueMetabox.php:269
 #, php-format
 msgid "A venue with the same name or address already exists: %s. Please check whether this is a duplicate."
 msgstr ""

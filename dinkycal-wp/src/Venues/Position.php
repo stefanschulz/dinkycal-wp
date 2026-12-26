@@ -12,8 +12,8 @@ use Dinkycal\WP\PostTypes\VenuePostType;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * There is no form for these values: they come with an import. They belong to one address, so they are dropped
- * when the address of the venue changes.
+ * They come with an import or from the map of the venue form. They belong to one address, so they are dropped when
+ * the address of the venue changes.
  */
 final class Position {
 
@@ -175,8 +175,11 @@ final class Position {
 			return false;
 		}
 
-		self::remove_image( $venue_id );
-		update_post_meta( $venue_id, self::IMAGE_META, $name );
+		// The name follows the content: the same picture again must not delete itself.
+		if ( get_post_meta( $venue_id, self::IMAGE_META, true ) !== $name ) {
+			self::remove_image( $venue_id );
+			update_post_meta( $venue_id, self::IMAGE_META, $name );
+		}
 
 		return true;
 	}
@@ -217,7 +220,7 @@ final class Position {
 	 *
 	 * @param int $venue_id Venue ID.
 	 */
-	private static function remove_image( int $venue_id ): void {
+	public static function remove_image( int $venue_id ): void {
 		$path = self::image_path( $venue_id );
 
 		if ( '' !== $path ) {

@@ -2,10 +2,11 @@
 
 ## Unreleased
 
-Tags on past events now lead to the archive, and map positions of venues survive the exchange with DinkyCal for Joomla. The event page shows a stored map picture instead of the map loaded on click.
+Tags on past events now lead to the archive, and map positions of venues survive the exchange with DinkyCal for Joomla. Venues get a stored map picture, shown on the event page instead of the map loaded on click.
 
 ### Added
 - Venues keep position and map picture from imports and export them again.
+- Venue form: find the address, set the marker and take the map picture.
 - The event page shows the stored map picture and links to the stored position.
 
 ### Changed

@@ -48,7 +48,7 @@ Optional in `venues[]` (J! ab 1.8.3, `format_version` bleibt 1): `lat`, `lon` (Z
 - **Speicherung in WP:** Orts-Meta `_dinkycal_lat`, `_dinkycal_lon`, `_dinkycal_map_zoom`, `_dinkycal_map_image`; die Bilder liegen unter `uploads/dinkycal-maps/`.
 - **Import:** nur für neu angelegte Orte. Ein Bild wird geprüft und neu geschrieben; ein unbrauchbares wird mit Warnung ausgelassen.
 - **Verwendung:** Die Terminseite zeigt das Kartenbild und verlinkt auf die Position. Beim Seitenaufruf wird nichts von OpenStreetMap geladen.
-- **Adresse geändert:** Position und Bild werden verworfen, sie gehören zur alten Adresse (in WP gibt es kein Formular, um sie zu korrigieren).
+- **Adresse geändert:** Position und Bild werden verworfen, sie gehören zur alten Adresse; im Ortsformular lassen sie sich neu anlegen.
 
 ## Kompatibilitätsmodus (DinkyCal WP → ältere DinkyCal-Versionen)
 
