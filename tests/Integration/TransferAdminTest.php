@@ -188,7 +188,7 @@ final class TransferAdminTest extends IntegrationTestCase
         $this->assertSame(100, $clean['per_page']);
         $this->assertSame('events-more', $clean['archive_slug']);
         $this->assertSame('feed.ics', $clean['feed_slug'], 'a name starting with a dot is refused');
-        $this->assertSame('link', $clean['map_mode']);
+        $this->assertSame('picture', $clean['map_mode']);
         $this->assertSame('club-tag', $clean['club_tag']);
         $this->assertSame('club-events', $clean['map_category_to_club']);
         $this->assertArrayNotHasKey('unknown', $clean);

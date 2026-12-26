@@ -29,6 +29,7 @@ Die Spec steht; die folgenden Punkte sind **Anpassungen aus dem Auftrag** (Struk
 | A11 | URL-Parameter | `seite=N` | Plugin-Links nutzen `seite`; WordPress' `/page/N/` und `paged` werden zusätzlich akzeptiert | Kompatibilität mit Theme/Pagination-Blöcken |
 | A12 | Tag-Filter | nicht vorgesehen (`04`) | Parameter `schlagwort` und Auswahlfeld in der Liste, Pillen verlinken auf die Tag-Seite (`tag` belegt WordPress selbst) | Abgleich mit DinkyCal J!, Auftraggeber 2026-12-24 |
 | A13 | Kategorie | freiwillig (`02`) | Pflicht beim Veröffentlichen (Formular, Schnell-/Mehrfachbearbeitung, Stapel „Veröffentlichen“); Import und schon veröffentlichte Termine bleiben unberührt | wie DinkyCal J! 1.5.5, Auftraggeber 2026-12-24 |
+| A14 | Karte | Link, optional Klick-Karte (`04`) | Gespeichertes Kartenbild am Ort mit Link (`map_mode`: `picture`, `link`, `off`); die Klick-Karte entfällt | Wie DinkyCal J! 1.8, Auftraggeber; keine Anfrage an Dritte beim Seitenaufruf |
 
 ## 3. Projektstruktur
 

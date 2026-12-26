@@ -104,11 +104,11 @@ final class SettingsPage {
 			'map_mode',
 			__( 'Map', 'dinkycal' ),
 			'select',
-			__( 'The event page links to OpenStreetMap, or shows a map after a click on "Show map" (then the browser contacts OpenStreetMap, which the visitor is told beforehand). Nothing is loaded before that.', 'dinkycal' ),
+			__( 'The event page links to OpenStreetMap and can show the stored map picture of the venue. Nothing is loaded from OpenStreetMap until a visitor follows the link.', 'dinkycal' ),
 			array(
-				'link'  => __( 'Link to OpenStreetMap', 'dinkycal' ),
-				'click' => __( 'Map after a click', 'dinkycal' ),
-				'off'   => __( 'No map link', 'dinkycal' ),
+				'picture' => __( 'Map picture and link', 'dinkycal' ),
+				'link'    => __( 'Link only', 'dinkycal' ),
+				'off'     => __( 'No map link', 'dinkycal' ),
 			)
 		);
 		$this->field( 'labels', 'club_tag', __( 'Club tag', 'dinkycal' ), 'text', __( 'Address (slug) of the tag that stands for club events: the filter "Club events", the organizer in the structured data and the club category of exported files. Default: verein.', 'dinkycal' ) );

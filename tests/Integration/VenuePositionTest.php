@@ -166,15 +166,39 @@ final class VenuePositionTest extends IntegrationTestCase
         $this->assertFileDoesNotExist($file);
     }
 
-    public function testTheClickMapGetsTheStoredPosition(): void
+    private function page(string $mode): string
     {
-        update_option(Settings::OPTION, array_merge(Settings::defaults(), ['map_mode' => 'click']));
+        update_option(Settings::OPTION, array_merge(Settings::defaults(), ['map_mode' => $mode]));
         $event = $this->create_event(['venue_id' => (string) $this->venue()]);
 
-        $html = SingleRenderer::render(get_post($event));
-
-        $this->assertStringContainsString('data-lat="51.5"', $html);
-        $this->assertStringContainsString('data-lon="7.25"', $html);
-        $this->assertStringContainsString('data-zoom="16"', $html);
+        return SingleRenderer::render(get_post($event));
     }
+
+    public function testTheEventPageShowsThePictureAndLinksToThePosition(): void
+    {
+        $html = $this->page('picture');
+
+        $this->assertStringContainsString('/dinkycal-maps/venue-', $html);
+        $this->assertStringContainsString('alt="Map showing Gasthaus Goeke"', $html);
+        $this->assertStringContainsString('openstreetmap.org/copyright', $html);
+        $this->assertStringContainsString('mlat=51.5&#038;mlon=7.25#map=16/51.5/7.25', $html);
+    }
+
+    public function testLinkOnlyShowsNoPicture(): void
+    {
+        $html = $this->page('link');
+
+        $this->assertStringNotContainsString('dinkycal-maps/', $html);
+        $this->assertStringContainsString('mlat=51.5', $html);
+    }
+
+    public function testAVenueWithoutPictureHasTheSearchLink(): void
+    {
+        $venue = $this->create_venue('Ohne', 'Weg 3, 44807 Bochum');
+        $html  = SingleRenderer::render(get_post($this->create_event(['venue_id' => (string) $venue])));
+
+        $this->assertStringContainsString('openstreetmap.org/search', $html);
+        $this->assertStringNotContainsString('<figure class="dinkycal-map"', $html);
+    }
+
 }

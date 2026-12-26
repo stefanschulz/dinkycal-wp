@@ -61,7 +61,7 @@ Eine **Tour** ist dasselbe Programm an mehreren Terminen, etwa in verschiedenen 
 - **Shortcodes** für Seiten ohne Block-Editor: `[dinkycal_events limit="6" category="konzerte"]`, `[dinkycal_next_event label="Nächstes Konzert"]`, `[dinkycal_event id="12"]`.
 - **Kalender-Abo:** `/termine/feed.ics` – diese Adresse kann in Outlook, Apple Kalender oder Google Kalender abonniert werden.
 - **Nachrichten-Feed (RSS/Atom):** `/termine/feed/` bzw. `/termine/feed/atom/` – kommende Termine, früheste zuerst, mit dem Datum im Titel („17.10. – Awakenings All-Dayer“).
-- **Karte:** Standard ist ein Link zu OpenStreetMap. Unter *Einstellungen → Karte* kann stattdessen „Karte nach einem Klick“ gewählt werden: Auf der Terminseite steht ein Hinweis zum Datenschutz und ein Button „Karte anzeigen“; erst nach dem Klick lädt der Browser die Karte (Kartenbibliothek vom eigenen Server, Adresssuche und Kacheln von OpenStreetMap). Hat ein Termin keinen Ort, gibt es keine Karte.
+- **Karte:** Die Terminseite verlinkt den Ort auf OpenStreetMap. Hat der Ort ein gespeichertes **Kartenbild**, wird es mit „© OpenStreetMap“ darüber angezeigt; es liegt auf der eigenen Website. Unter *Einstellungen → Karte* lässt sich „Nur Link“ oder gar keine Karte wählen.
 
 ## 4. Einstellungen
 **Termine → Einstellungen** (nur Administratoren): Termine pro Seite, Gruppierung nach Monat, Suchfeld, Adresse der Liste und des Feeds (nach dem Speichern sofort gültig; gibt es schon eine Seite mit dieser Adresse, erscheint eine Warnung), Kartenlink, **Club-Tag**, **Alte Adressen weiterleiten** (leitet `/news/Termine.html`, `/news/Termine2024.html` und `/atom/Termine.xml` der alten Website auf die neuen Seiten um), Erscheinungsbild („Schallwende“ gibt der Terminliste das Aussehen der Vereinswebsite) und das Löschen der Daten beim Deinstallieren.
@@ -84,9 +84,9 @@ Danach `pruefen.csv` lesen, die Datei bei Bedarf prüfen und unter *Import / Exp
 Auf der Kommandozeile (WP-CLI): `wp dinkycal export datei.json`, `wp dinkycal import datei.zip --dry-run`, `wp dinkycal check-venues`.
 
 ## 6. Datenschutz
-Kommt ein Ort aus einem Import mit gespeicherter Position, zeigt die Karte nach dem Klick direkt diese Stelle. Wird die Adresse des Orts geändert, verfällt die Position, und die Karte sucht wieder nach der Adresse.
+Kommt ein Ort aus einem Import, bringt er Position und Kartenbild mit; der Link zeigt dann genau auf diese Stelle. Wird die Adresse des Orts geändert, verfallen beide.
 
-Das Plugin lädt nichts von fremden Servern (keine Schriften, Karten, Statistik) und setzt keine Cookies. Der Kartenlink öffnet OpenStreetMap erst auf Klick; bei „Karte nach einem Klick“ erst nach dem Klick auf „Karte anzeigen“, nachdem der Hinweis zu sehen war. Unter **Einstellungen → Datenschutz** schlägt WordPress einen Textbaustein für die Datenschutzerklärung vor („Terminkalender“). Namen von Mitwirkenden sind redaktionelle Inhalte – bei Privatpersonen bitte Einwilligung bzw. berechtigtes Interesse klären.
+Das Plugin lädt nichts von fremden Servern (keine Schriften, Karten, Statistik) und setzt keine Cookies. Der Kartenlink öffnet OpenStreetMap erst auf Klick. Unter **Einstellungen → Datenschutz** schlägt WordPress einen Textbaustein für die Datenschutzerklärung vor („Terminkalender“). Namen von Mitwirkenden sind redaktionelle Inhalte – bei Privatpersonen bitte Einwilligung bzw. berechtigtes Interesse klären.
 
 ## 7. Wenn etwas nicht klappt
 | Beobachtung | Ursache / Lösung |

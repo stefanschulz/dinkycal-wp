@@ -61,8 +61,8 @@ final class SingleRenderer {
 			'ticket'      => self::ticket( $meta ),
 			'links'       => self::links( $meta ),
 			'alert'       => self::alert( $view ),
-			'map_url'     => self::map_url( $view ),
-			'map'         => self::map( $view, (int) EventMeta::get( $post->ID )['venue_id'] ),
+			'map_url'     => self::map_url( $view, (int) EventMeta::get( $post->ID )['venue_id'] ),
+			'map_picture' => self::map_picture( $view, (int) EventMeta::get( $post->ID )['venue_id'] ),
 			'calendar'    => self::calendar( $post, $view ),
 			'figure'      => self::figure( $post ),
 			'content'     => self::content( $post ),
@@ -186,13 +186,23 @@ final class SingleRenderer {
 	}
 
 	/**
-	 * OpenStreetMap search link (a plain link: nothing is loaded from OpenStreetMap until it is clicked).
+	 * OpenStreetMap link: to the stored position of the venue, otherwise a search for it. A plain link: nothing is
+	 * loaded from OpenStreetMap until it is followed.
 	 *
-	 * @param array<string, mixed> $view Event view model.
+	 * @param array<string, mixed> $view     Event view model.
+	 * @param int                  $venue_id Venue of the event, 0 for free text.
 	 */
-	private static function map_url( array $view ): string {
+	private static function map_url( array $view, int $venue_id ): string {
 		if ( 'off' === Settings::get( 'map_mode' ) || '' === $view['venue_title'] ) {
 			return '';
+		}
+
+		$position = $venue_id > 0 ? Position::of( $venue_id ) : null;
+
+		if ( null !== $position ) {
+			$zoom = $position['zoom'] ?? 16;
+
+			return sprintf( 'https://www.openstreetmap.org/?mlat=%1$s&mlon=%2$s#map=%3$d/%1$s/%2$s', $position['lat'], $position['lon'], $zoom );
 		}
 
 		$query = '' !== $view['venue_address'] ? $view['venue_title'] . ', ' . $view['venue_address'] : $view['venue_title'];
@@ -201,23 +211,30 @@ final class SingleRenderer {
 	}
 
 	/**
-	 * The click-to-load map (setting "Map after a click"): the values for the placeholder; null otherwise.
+	 * The stored map picture of the venue (a file of this site), null when there is none or it is not wanted.
 	 *
 	 * @param array<string, mixed> $view     Event view model.
 	 * @param int                  $venue_id Venue of the event, 0 for free text.
-	 * @return array{query: string, css: string, js: string, position: array{lat: float, lon: float, zoom: int|null}|null}|null
+	 * @return array{src: string, width: int, height: int, alt: string}|null
 	 */
-	private static function map( array $view, int $venue_id ): ?array {
-		if ( 'click' !== Settings::get( 'map_mode' ) || '' === $view['venue_title'] ) {
+	private static function map_picture( array $view, int $venue_id ): ?array {
+		if ( 'picture' !== Settings::get( 'map_mode' ) || $venue_id <= 0 || '' === $view['venue_title'] ) {
+			return null;
+		}
+
+		$path = Position::image_path( $venue_id );
+		$size = '' === $path ? false : wp_getimagesize( $path );
+
+		if ( false === $size ) {
 			return null;
 		}
 
 		return array(
-			'query'    => '' !== $view['venue_address'] ? $view['venue_address'] : $view['venue_title'],
-			'css'      => DINKYCAL_URL . 'assets/vendor/leaflet/leaflet.css',
-			'js'       => DINKYCAL_URL . 'assets/vendor/leaflet/leaflet.js',
-			// Known from an import: then the address is not looked up.
-			'position' => $venue_id > 0 ? Position::of( $venue_id ) : null,
+			'src'    => Position::image_url( $venue_id ),
+			'width'  => (int) $size[0],
+			'height' => (int) $size[1],
+			/* translators: %s: venue name */
+			'alt'    => sprintf( __( 'Map showing %s', 'dinkycal' ), $view['venue_title'] ),
 		);
 	}
 

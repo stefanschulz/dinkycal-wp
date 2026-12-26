@@ -198,6 +198,21 @@ final class Position {
 	}
 
 	/**
+	 * Address of the stored map picture, '' when there is none.
+	 *
+	 * @param int $venue_id Venue ID.
+	 */
+	public static function image_url( int $venue_id ): string {
+		if ( '' === self::image_path( $venue_id ) ) {
+			return '';
+		}
+
+		$uploads = wp_upload_dir( null, false );
+
+		return $uploads['baseurl'] . '/' . get_post_meta( $venue_id, self::IMAGE_META, true );
+	}
+
+	/**
 	 * Delete the map picture of a venue.
 	 *
 	 * @param int $venue_id Venue ID.

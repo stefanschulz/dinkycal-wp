@@ -80,17 +80,18 @@
 	margin-top: 2rem;
 }
 
-.dinkycal-map-canvas {
-	height: 20rem;
+figure.dinkycal-map {
+	margin: 1rem 0 0;
+}
+
+.dinkycal-map img {
+	display: block;
 	max-width: 100%;
+	height: auto;
 }
 
-.dinkycal-map-canvas[hidden] {
-	display: none;
-}
-
-.dinkycal-map-notice {
-	font-size: 0.9em;
+.dinkycal-map-credit {
+	font-size: 0.8em;
 }
 
 @media (max-width: 40rem) {

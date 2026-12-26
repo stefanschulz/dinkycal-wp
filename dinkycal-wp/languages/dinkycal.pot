@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-26T18:11:13+00:00\n"
+"POT-Creation-Date: 2026-12-26T18:26:16+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: dinkycal\n"
@@ -152,7 +152,7 @@ msgstr ""
 #: src/Admin/EventBulk.php:202
 #: src/Admin/EventList.php:62
 #: src/Admin/VenuePicker.php:83
-#: templates/event-single.php:85
+#: templates/event-single.php:86
 msgid "Venue"
 msgstr ""
 
@@ -180,7 +180,7 @@ msgid "Title"
 msgstr ""
 
 #: src/Admin/EventList.php:61
-#: templates/event-single.php:72
+#: templates/event-single.php:73
 msgid "Date"
 msgstr ""
 
@@ -428,7 +428,7 @@ msgid "Admission and tickets"
 msgstr ""
 
 #: src/Admin/EventMetabox.php:190
-#: templates/event-single.php:97
+#: templates/event-single.php:98
 msgid "Admission"
 msgstr ""
 
@@ -790,7 +790,7 @@ msgid "Created"
 msgstr ""
 
 #: src/Admin/ImportExportPage.php:506
-#: templates/event-single.php:137
+#: templates/event-single.php:128
 msgid "Actions"
 msgstr ""
 
@@ -1023,15 +1023,15 @@ msgid "Schallwende"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:107
-msgid "The event page links to OpenStreetMap, or shows a map after a click on \"Show map\" (then the browser contacts OpenStreetMap, which the visitor is told beforehand). Nothing is loaded before that."
+msgid "The event page links to OpenStreetMap and can show the stored map picture of the venue. Nothing is loaded from OpenStreetMap until a visitor follows the link."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:109
-msgid "Link to OpenStreetMap"
+msgid "Map picture and link"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:110
-msgid "Map after a click"
+msgid "Link only"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:111
@@ -1300,6 +1300,12 @@ msgstr ""
 
 #: src/Frontend/SingleRenderer.php:176
 msgid "This event has been postponed."
+msgstr ""
+
+#. translators: %s: venue name
+#: src/Frontend/SingleRenderer.php:237
+#, php-format
+msgid "Map showing %s"
 msgstr ""
 
 #: src/functions.php:22
@@ -1828,56 +1834,39 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-#: templates/event-single.php:81
+#: templates/event-single.php:82
 msgid "Time"
 msgstr ""
 
-#: templates/event-single.php:93
+#: templates/event-single.php:94
 msgid "With"
 msgstr ""
 
-#: templates/event-single.php:101
+#: templates/event-single.php:102
 msgid "Info"
 msgstr ""
 
 #: templates/event-single.php:124
-msgid "Loading the map…"
-msgstr ""
-
-#: templates/event-single.php:125
-msgid "The map could not be loaded."
-msgstr ""
-
-#: templates/event-single.php:126
-msgid "The map is loaded from OpenStreetMap only when you click the button. Your browser then connects to OpenStreetMap servers, which can see your IP address."
-msgstr ""
-
-#: templates/event-single.php:127
-msgid "Show map"
-msgstr ""
-
-#: templates/event-single.php:130
-#: templates/event-single.php:133
 msgid "Find the venue on a map (OpenStreetMap)"
 msgstr ""
 
-#: templates/event-single.php:138
+#: templates/event-single.php:129
 msgid "Join in"
 msgstr ""
 
-#: templates/event-single.php:140
+#: templates/event-single.php:131
 msgid "Add to calendar"
 msgstr ""
 
-#: templates/event-single.php:145
+#: templates/event-single.php:136
 msgid "← All events"
 msgstr ""
 
-#: templates/event-single.php:151
+#: templates/event-single.php:142
 msgid "More dates of this tour"
 msgstr ""
 
-#: templates/event-single.php:164
+#: templates/event-single.php:155
 msgid "More events"
 msgstr ""
 

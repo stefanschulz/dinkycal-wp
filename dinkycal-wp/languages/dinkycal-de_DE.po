@@ -153,7 +153,7 @@ msgid "— none —"
 msgstr "— keine —"
 
 #: src/Admin/EventBulk.php:202 src/Admin/EventList.php:62
-#: src/Admin/VenuePicker.php:83 templates/event-single.php:85
+#: src/Admin/VenuePicker.php:83 templates/event-single.php:86
 msgid "Venue"
 msgstr "Ort"
 
@@ -185,7 +185,7 @@ msgstr ""
 msgid "Title"
 msgstr "Titel"
 
-#: src/Admin/EventList.php:61 templates/event-single.php:72
+#: src/Admin/EventList.php:61 templates/event-single.php:73
 msgid "Date"
 msgstr "Datum"
 
@@ -430,7 +430,7 @@ msgstr "Künstler oder Bands, durch Kommas getrennt."
 msgid "Admission and tickets"
 msgstr "Eintritt und Tickets"
 
-#: src/Admin/EventMetabox.php:190 templates/event-single.php:97
+#: src/Admin/EventMetabox.php:190 templates/event-single.php:98
 msgid "Admission"
 msgstr "Eintritt"
 
@@ -863,7 +863,7 @@ msgstr "Größe"
 msgid "Created"
 msgstr "Erstellt"
 
-#: src/Admin/ImportExportPage.php:506 templates/event-single.php:137
+#: src/Admin/ImportExportPage.php:506 templates/event-single.php:128
 msgid "Actions"
 msgstr "Aktionen"
 
@@ -1134,22 +1134,21 @@ msgstr "Schallwende"
 
 #: src/Admin/SettingsPage.php:107
 msgid ""
-"The event page links to OpenStreetMap, or shows a map after a click on "
-"\"Show map\" (then the browser contacts OpenStreetMap, which the visitor is "
-"told beforehand). Nothing is loaded before that."
+"The event page links to OpenStreetMap and can show the stored map picture of"
+" the venue. Nothing is loaded from OpenStreetMap until a visitor follows the"
+" link."
 msgstr ""
-"Die Terminseite verlinkt auf OpenStreetMap oder zeigt nach einem Klick auf "
-"„Karte anzeigen“ eine Karte (dann verbindet sich der Browser mit "
-"OpenStreetMap; die Besucher werden vorher darauf hingewiesen). Vorher wird "
-"nichts geladen."
+"Die Terminseite verlinkt auf OpenStreetMap und kann das gespeicherte "
+"Kartenbild des Orts zeigen. Von OpenStreetMap wird nichts geladen, bis "
+"jemand dem Link folgt."
 
 #: src/Admin/SettingsPage.php:109
-msgid "Link to OpenStreetMap"
-msgstr "Link zu OpenStreetMap"
+msgid "Map picture and link"
+msgstr "Kartenbild und Link"
 
 #: src/Admin/SettingsPage.php:110
-msgid "Map after a click"
-msgstr "Karte nach einem Klick"
+msgid "Link only"
+msgstr "Nur Link"
 
 #: src/Admin/SettingsPage.php:111
 msgid "No map link"
@@ -1464,6 +1463,11 @@ msgstr "Das Programm dieser Veranstaltung hat sich geändert."
 #: src/Frontend/SingleRenderer.php:176
 msgid "This event has been postponed."
 msgstr "Diese Veranstaltung wurde verschoben."
+
+#. translators: %s: venue name
+#: src/Frontend/SingleRenderer.php:237
+msgid "Map showing %s"
+msgstr "Karte mit %s"
 
 #: src/functions.php:22
 msgid "Home"
@@ -1996,61 +2000,39 @@ msgstr "Nächster Termin"
 msgid "Details"
 msgstr "Details"
 
-#: templates/event-single.php:81
+#: templates/event-single.php:82
 msgid "Time"
 msgstr "Zeit"
 
-#: templates/event-single.php:93
+#: templates/event-single.php:94
 msgid "With"
 msgstr "Mit"
 
-#: templates/event-single.php:101
+#: templates/event-single.php:102
 msgid "Info"
 msgstr "Info"
 
 #: templates/event-single.php:124
-msgid "Loading the map…"
-msgstr "Karte wird geladen …"
-
-#: templates/event-single.php:125
-msgid "The map could not be loaded."
-msgstr "Die Karte konnte nicht geladen werden."
-
-#: templates/event-single.php:126
-msgid ""
-"The map is loaded from OpenStreetMap only when you click the button. Your "
-"browser then connects to OpenStreetMap servers, which can see your IP "
-"address."
-msgstr ""
-"Die Karte wird erst geladen, wenn du auf den Button klickst. Dein Browser "
-"verbindet sich dann mit Servern von OpenStreetMap, die deine IP-Adresse "
-"sehen können."
-
-#: templates/event-single.php:127
-msgid "Show map"
-msgstr "Karte anzeigen"
-
-#: templates/event-single.php:130 templates/event-single.php:133
 msgid "Find the venue on a map (OpenStreetMap)"
 msgstr "Ort auf der Karte suchen (OpenStreetMap)"
 
-#: templates/event-single.php:138
+#: templates/event-single.php:129
 msgid "Join in"
 msgstr "Dabei sein"
 
-#: templates/event-single.php:140
+#: templates/event-single.php:131
 msgid "Add to calendar"
 msgstr "Zum Kalender hinzufügen"
 
-#: templates/event-single.php:145
+#: templates/event-single.php:136
 msgid "← All events"
 msgstr "← Alle Termine"
 
-#: templates/event-single.php:151
+#: templates/event-single.php:142
 msgid "More dates of this tour"
 msgstr "Weitere Termine dieser Tour"
 
-#: templates/event-single.php:164
+#: templates/event-single.php:155
 msgid "More events"
 msgstr "Weitere Termine"
 

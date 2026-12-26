@@ -7,12 +7,12 @@ GPL-3.0-or-later. Built for the schallwende e. V. website. Requires WordPress 7.
 ## Features
 
 - Manage events with start and end dates, optional times, categories, any number of tags, a featured image, a description, ticket and info links, and flag them with a notice badge (cancelled, sold out, programme change, postponed).
-- Keep a shared pool of venues with an address: entered once, reused often; spot duplicates and unused venues, and merge them without losing a single event. A map is a plain link to OpenStreetMap, or loads only after a click.
+- Keep a shared pool of venues with an address: entered once, reused often; spot duplicates and unused venues, and merge them without losing a single event. The event page links the venue to OpenStreetMap and can show a map picture stored on your own site.
 - Group the same show on several dates into a tour: every date keeps its own venue and description, and each date's page lists the other upcoming dates of the tour.
 - Show the calendar your way: an event list with upcoming or past entries, category, tag and club filters, search, date range, month grouping, paging, and a list or card layout; place events anywhere with blocks (event list, next event, single event) or shortcodes.
 - Get readable URLs from WordPress permalinks, with the date added to the address when two events share a title, an iCalendar feed to subscribe to, an add-to-calendar link on every event, an RSS/Atom feed, and schema.org data for search engines.
 - Work comfortably as an editor: duplicate an event as a draft, change many events at once (category, venue, tour, tags), a handbook inside the admin, and a German translation included.
-- Keep visitors' data to themselves: no cookies, and nothing is requested from third parties until a visitor asks for a map.
+- Keep visitors' data to themselves: no cookies, and nothing is requested from third parties until a visitor follows a map link.
 - Move data in and out: export to JSON or a ZIP with the images, to iCalendar for other calendar apps, and import it again, with a dry run first, also from WP-CLI.
 - The format is shared with the Joomla sister extension DinkyCal J!, tags and tours included, so a calendar can move between the two systems.
 
@@ -29,4 +29,4 @@ Download `dinkycal-wp-<version>.zip` (see `php build-package.php`, SHA-256 file 
 The plugin itself lives in [`dinkycal-wp/`](dinkycal-wp/); `php build-package.php` zips it for installation.
 
 ## Privacy
-No requests to third parties when a page is viewed (no fonts, maps, analytics), no cookies. The "find the venue on a map" link opens OpenStreetMap only when clicked; the optional click-to-load map contacts OpenStreetMap only after the visitor has seen a notice and clicked. In the admin, WordPress’ update check reads a version file from www.the-loom.de; nothing about the site is sent with it. A suggested paragraph for the privacy policy is offered in *Settings → Privacy*.
+No requests to third parties when a page is viewed (no fonts, maps, analytics), no cookies. The "find the venue on a map" link opens OpenStreetMap only when clicked; the stored map picture is a file of your own site. In the admin, WordPress’ update check reads a version file from www.the-loom.de; nothing about the site is sent with it. A suggested paragraph for the privacy policy is offered in *Settings → Privacy*.
