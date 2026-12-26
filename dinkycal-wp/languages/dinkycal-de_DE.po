@@ -38,11 +38,33 @@ msgstr "Konzerte & Festivals"
 msgid "Club"
 msgstr "Verein"
 
-#: src/Admin/CategoryScreen.php:105
+#: src/Admin/CategoryScreen.php:37
+msgid ""
+"Events of a deleted category are not deleted: published ones stay online "
+"without a category. Assign them to another category first."
+msgstr ""
+"Termine einer gelöschten Kategorie werden nicht mitgelöscht: Veröffentlichte"
+" bleiben ohne Kategorie online. Ordne sie vorher einer anderen Kategorie zu."
+
+#. translators: 1: category name, 2: number of events
+#: src/Admin/CategoryScreen.php:65
+msgid ""
+"The category \"%1$s\" was deleted. %2$d published event now has no category."
+msgid_plural ""
+"The category \"%1$s\" was deleted. %2$d published events now have no "
+"category."
+msgstr[0] ""
+"Die Kategorie „%1$s“ wurde gelöscht. %2$d veröffentlichter Termin hat jetzt "
+"keine Kategorie."
+msgstr[1] ""
+"Die Kategorie „%1$s“ wurde gelöscht. %2$d veröffentlichte Termine haben "
+"jetzt keine Kategorie."
+
+#: src/Admin/CategoryScreen.php:151
 msgid "← All tags"
 msgstr "← Alle Tags"
 
-#: src/Admin/CategoryScreen.php:105
+#: src/Admin/CategoryScreen.php:151
 msgid "← All categories"
 msgstr "← Alle Kategorien"
 

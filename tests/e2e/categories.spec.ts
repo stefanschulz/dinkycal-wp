@@ -64,3 +64,24 @@ for (const { taxonomy, add, back, name } of SCREENS) {
         });
     });
 }
+
+test('deleting a category warns about the events left without one', async ({ page }) => {
+    const term = wp('term create dinkycal_category "E2E Delete me" --porcelain');
+    const event = wp('post create --post_type=dinkycal_event --post_status=publish --post_title="E2E Without category" --porcelain');
+    wp(`post term set ${event} dinkycal_category ${term} --by=id`);
+
+    try {
+        await loginAsAdmin(page);
+        await page.goto('/wp-admin/edit-tags.php?taxonomy=dinkycal_category&post_type=dinkycal_event');
+        await expect(page.locator('.dinkycal-delete-hint')).toBeVisible();
+
+        page.on('dialog', (dialog) => dialog.accept());
+        const row = page.locator(`#tag-${term}`);
+        await row.hover();
+        await row.locator('a.delete-tag').click();
+
+        await expect(page.locator('.dinkycal-notice')).toContainText('1 published event now has no category');
+    } finally {
+        wp(`post delete ${event} --force`);
+    }
+});

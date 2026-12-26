@@ -298,6 +298,7 @@ T = {
     "Tag not found in the file; the event does not get it": "Tag nicht in der Datei gefunden; der Termin bekommt es nicht",
     "Image not imported": "Bild nicht importiert",
     "Map picture not imported": "Kartenbild nicht importiert",
+    "Events of a deleted category are not deleted: published ones stay online without a category. Assign them to another category first.": "Termine einer gelöschten Kategorie werden nicht mitgelöscht: Veröffentlichte bleiben ohne Kategorie online. Ordne sie vorher einer anderen Kategorie zu.",
     "An event needs a date before it can be published.": "Ein Termin braucht ein Datum, bevor er veröffentlicht werden kann.",
     "An event needs a category before it can be published.": "Ein Termin braucht eine Kategorie, bevor er veröffentlicht werden kann.",
     "A different image was already there: the new one got a name with a checksum": "Es gab schon ein anderes Bild: Das neue hat einen Namen mit Prüfsumme bekommen",
@@ -491,6 +492,7 @@ T.update({
 })
 FMT.update({
     "%d event will be changed.": ["%d Termin wird geändert.", "%d Termine werden geändert."],
+    "The category \"%1$s\" was deleted. %2$d published event now has no category.": ["Die Kategorie „%1$s“ wurde gelöscht. %2$d veröffentlichter Termin hat jetzt keine Kategorie.", "Die Kategorie „%1$s“ wurde gelöscht. %2$d veröffentlichte Termine haben jetzt keine Kategorie."],
     "Merged into \"%1$s\". Deleted: %2$s. %3$d event was moved.": ["Mit „%1$s“ zusammengeführt. Gelöscht: %2$s. %3$d Termin wurde verschoben.", "Mit „%1$s“ zusammengeführt. Gelöscht: %2$s. %3$d Termine wurden verschoben."],
     "%1$s (%2$d date%3$s)": ["%1$s (%2$d Termin%3$s)", "%1$s (%2$d Termine%3$s)"],
 })

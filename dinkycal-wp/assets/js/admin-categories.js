@@ -22,5 +22,12 @@
 		}
 
 		$( '<a class="page-title-action"></a>' ).attr( 'href', config.addUrl ).text( config.title ).insertAfter( heading );
+
+		// WordPress deletes a term in the background: reload, so that a warning about it is seen right away.
+		$( document ).on( 'ajaxSuccess', function ( event, request, settings ) {
+			if ( /(^|&)action=delete-tag(&|$)/.test( String( settings.data ) ) && '1' === $.trim( request.responseText ) ) {
+				window.location.reload();
+			}
+		} );
 	} );
 }( jQuery ) );

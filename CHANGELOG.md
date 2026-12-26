@@ -9,6 +9,7 @@ Tags on past events now lead to the archive, and map positions of venues survive
 - The map uses a stored position instead of looking up the address.
 
 ### Changed
+- Deleting a category now warns how many published events are left without one.
 - The REST API refuses to publish an event without date or category (the editor is unaffected).
 
 ### Fixed
