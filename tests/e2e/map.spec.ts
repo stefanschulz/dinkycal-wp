@@ -55,3 +55,32 @@ test('an address that cannot be found says so and keeps the button usable', asyn
     await expect(page.locator('[data-dinkycal-map-status]')).toContainText('The map could not be loaded.');
     await expect(page.getByRole('button', { name: 'Show map' })).toBeEnabled();
 });
+
+test('a venue with a stored position is shown without looking up the address', async ({ page }) => {
+    // The seeded detail event has a free-text place; give it a venue with a position for this test.
+    const eventId = wp('post list --post_type=dinkycal_event --name=e2e-detail --field=ID');
+    const venueId = wp('post create --post_type=dinkycal_venue --post_status=publish --post_title="E2E Ort mit Position" --porcelain');
+    wp(`post meta update ${venueId} _dinkycal_lat 51.4818`);
+    wp(`post meta update ${venueId} _dinkycal_lon 7.2162`);
+    wp(`post meta update ${eventId} _dinkycal_venue_id ${venueId}`);
+
+    const external: string[] = [];
+    page.on('request', (request) => {
+        const url = new URL(request.url());
+        if (url.protocol.startsWith('http') && !OWN_HOSTS.includes(url.hostname)) {
+            external.push(url.hostname);
+        }
+    });
+    await page.route('https://tile.openstreetmap.org/**', (route) => route.fulfill({ status: 204 }));
+
+    try {
+        await page.goto('/termine/e2e-detail/');
+        await page.getByRole('button', { name: 'Show map' }).click();
+
+        await expect(page.locator('.leaflet-container')).toBeVisible();
+        expect([...new Set(external)]).toEqual(['tile.openstreetmap.org']);
+    } finally {
+        wp(`post meta delete ${eventId} _dinkycal_venue_id`);
+        wp(`post delete ${venueId} --force`);
+    }
+});

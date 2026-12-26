@@ -41,6 +41,15 @@ Pflicht sind `categories`, `venues` und `events`. **Neu: `tags`** (optional). Op
 
 J! hat **eigene Tags** (eigene Tabelle, eindeutiger Alias; *nicht* das Tag-System `com_tags`). Im Format zählt nur der Alias. Der Status eines Tags (veröffentlicht/unveröffentlicht) und eine Hierarchie werden nicht übertragen: importierte Tags sind veröffentlicht und flach. J! schreibt alle Tags, die nicht im Papierkorb liegen, auch unbenutzte. Beim Import gilt auf beiden Seiten: `tag_ids` werden nur für Termine ausgewertet, die der Import neu anlegt; unbekannte `tag_ids` werden gemeldet und übersprungen.
 
+## Position und Kartenbild am Ort
+
+Optional in `venues[]` (J! ab 1.8.3, `format_version` bleibt 1): `lat`, `lon` (Zahlen in Grad, beide oder keine, sonst `null`), `map_zoom` (0–19 oder `null`) und `map_image` (nur im ZIP: Eintrag `maps/venue-<ID>-<8 Hex>.jpg`, JPEG bis 1 MB und 1600 px Kantenlänge, nicht in `media[]`).
+
+- **Speicherung in WP:** Orts-Meta `_dinkycal_lat`, `_dinkycal_lon`, `_dinkycal_map_zoom`, `_dinkycal_map_image`; die Bilder liegen unter `uploads/dinkycal-maps/`.
+- **Import:** nur für neu angelegte Orte. Ein Bild wird geprüft und neu geschrieben; ein unbrauchbares wird mit Warnung ausgelassen.
+- **Verwendung:** Die Klick-Karte nimmt die gespeicherte Position und fragt dann nicht bei Nominatim. Das Kartenbild wird nur aufbewahrt und wieder mitgegeben, nicht angezeigt.
+- **Adresse geändert:** Position und Bild werden verworfen, sie gehören zur alten Adresse (in WP gibt es kein Formular, um sie zu korrigieren).
+
 ## Kompatibilitätsmodus (DinkyCal WP → ältere DinkyCal-Versionen)
 
 Standard beim Export aus DinkyCal WP: „verschoben“ wird „Programmänderung“, der erste Info-Link wird `link`, und Club-Termine ohne Kategorie bekommen die Club-Kategorie. `tags`/`tag_ids` und `ext` werden **immer** mitgeschrieben; ältere Importer ignorieren sie.

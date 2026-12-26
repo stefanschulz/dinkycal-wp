@@ -60,3 +60,6 @@ wp-config.php
 /dinkycal-wp/docs/
 
 .claude/handoff/
+
+# Local exports with real data, never commit
+.claude/export/

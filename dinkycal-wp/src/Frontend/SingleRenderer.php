@@ -10,11 +10,13 @@ namespace Dinkycal\WP\Frontend;
 use Dinkycal\WP\Feeds\IcalEvent;
 use Dinkycal\WP\Feeds\IcalWriter;
 use Dinkycal\WP\Feeds\SingleIcs;
+use Dinkycal\WP\Meta\EventMeta;
 use Dinkycal\WP\Meta\Validation;
 use Dinkycal\WP\PostTypes\EventPostType;
 use Dinkycal\WP\Query\EventQuery;
 use Dinkycal\WP\Settings\Settings;
 use Dinkycal\WP\Time;
+use Dinkycal\WP\Venues\Position;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -60,7 +62,7 @@ final class SingleRenderer {
 			'links'       => self::links( $meta ),
 			'alert'       => self::alert( $view ),
 			'map_url'     => self::map_url( $view ),
-			'map'         => self::map( $view ),
+			'map'         => self::map( $view, (int) EventMeta::get( $post->ID )['venue_id'] ),
 			'calendar'    => self::calendar( $post, $view ),
 			'figure'      => self::figure( $post ),
 			'content'     => self::content( $post ),
@@ -201,18 +203,21 @@ final class SingleRenderer {
 	/**
 	 * The click-to-load map (setting "Map after a click"): the values for the placeholder; null otherwise.
 	 *
-	 * @param array<string, mixed> $view Event view model.
-	 * @return array{query: string, css: string, js: string}|null
+	 * @param array<string, mixed> $view     Event view model.
+	 * @param int                  $venue_id Venue of the event, 0 for free text.
+	 * @return array{query: string, css: string, js: string, position: array{lat: float, lon: float, zoom: int|null}|null}|null
 	 */
-	private static function map( array $view ): ?array {
+	private static function map( array $view, int $venue_id ): ?array {
 		if ( 'click' !== Settings::get( 'map_mode' ) || '' === $view['venue_title'] ) {
 			return null;
 		}
 
 		return array(
-			'query' => '' !== $view['venue_address'] ? $view['venue_address'] : $view['venue_title'],
-			'css'   => DINKYCAL_URL . 'assets/vendor/leaflet/leaflet.css',
-			'js'    => DINKYCAL_URL . 'assets/vendor/leaflet/leaflet.js',
+			'query'    => '' !== $view['venue_address'] ? $view['venue_address'] : $view['venue_title'],
+			'css'      => DINKYCAL_URL . 'assets/vendor/leaflet/leaflet.css',
+			'js'       => DINKYCAL_URL . 'assets/vendor/leaflet/leaflet.js',
+			// Known from an import: then the address is not looked up.
+			'position' => $venue_id > 0 ? Position::of( $venue_id ) : null,
 		);
 	}
 

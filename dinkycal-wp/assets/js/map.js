@@ -1,8 +1,9 @@
 /*
  * DinkyCal WP: click-to-load venue map.
  *
- * Nothing is requested before the visitor clicks "Show map". Then the plugin's own copy of Leaflet is loaded, the
- * address is looked up once at Nominatim (OpenStreetMap) and the tiles come from tile.openstreetmap.org.
+ * Nothing is requested before the visitor clicks "Show map". Then the plugin's own copy of Leaflet is loaded and the
+ * tiles come from tile.openstreetmap.org. Without a stored position of the venue, the address is looked up once at
+ * Nominatim (OpenStreetMap).
  */
 ( function () {
 	'use strict';
@@ -42,7 +43,30 @@
 		button.disabled = false;
 	}
 
+	function show( box, canvas, status, button, point, zoom ) {
+		var map;
+
+		canvas.hidden = false;
+		status.textContent = '';
+		button.hidden = true;
+		map = window.L.map( canvas ).setView( point, zoom );
+		window.L.tileLayer( 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+			maxZoom: 19,
+			attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+		} ).addTo( map );
+		window.L.circleMarker( point, { radius: 9, weight: 3 } ).addTo( map );
+	}
+
 	function locate( box, canvas, status, button ) {
+		var lat = parseFloat( box.getAttribute( 'data-lat' ) );
+		var lon = parseFloat( box.getAttribute( 'data-lon' ) );
+		var zoom = parseInt( box.getAttribute( 'data-zoom' ), 10 );
+
+		if ( ! isNaN( lat ) && ! isNaN( lon ) && window.L ) {
+			show( box, canvas, status, button, [ lat, lon ], isNaN( zoom ) ? 15 : zoom );
+			return;
+		}
+
 		var url = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=' + encodeURIComponent( box.getAttribute( 'data-query' ) );
 		var request = new XMLHttpRequest();
 
@@ -61,18 +85,7 @@
 				return;
 			}
 
-			var point = [ parseFloat( results[ 0 ].lat ), parseFloat( results[ 0 ].lon ) ];
-			var map;
-
-			canvas.hidden = false;
-			status.textContent = '';
-			button.hidden = true;
-			map = window.L.map( canvas ).setView( point, 15 );
-			window.L.tileLayer( 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-				maxZoom: 19,
-				attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-			} ).addTo( map );
-			window.L.circleMarker( point, { radius: 9, weight: 3 } ).addTo( map );
+			show( box, canvas, status, button, [ parseFloat( results[ 0 ].lat ), parseFloat( results[ 0 ].lon ) ], 15 );
 		};
 		request.onerror = function () {
 			fail( box, status, button );

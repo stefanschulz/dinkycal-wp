@@ -16,6 +16,7 @@ use Dinkycal\WP\PostTypes\TagTaxonomy;
 use Dinkycal\WP\PostTypes\EventPostType;
 use Dinkycal\WP\PostTypes\VenuePostType;
 use Dinkycal\WP\Settings\Settings;
+use Dinkycal\WP\Venues\Position;
 
 if ( (bool) Settings::get( 'uninstall_delete_data' ) ) {
 	Plugin::register_content_types();
@@ -30,7 +31,9 @@ if ( (bool) Settings::get( 'uninstall_delete_data' ) ) {
 		)
 	);
 
+	// The plugin's hooks are not registered here, so the map pictures of the venues are removed first.
 	foreach ( $dinkycal_post_ids as $dinkycal_post_id ) {
+		Position::forget( (int) $dinkycal_post_id );
 		wp_delete_post( (int) $dinkycal_post_id, true );
 	}
 

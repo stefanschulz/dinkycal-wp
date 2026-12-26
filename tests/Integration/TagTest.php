@@ -165,6 +165,22 @@ final class TagTest extends IntegrationTestCase
         $this->assertStringContainsString('dinkycal-event--club', $single);
     }
 
+    public function testAPillLeadsToTheListThatHoldsTheEvent(): void
+    {
+        $url = static fn (int $event): string => \Dinkycal\WP\Tags::of_event($event)[0]['url'];
+
+        $past   = $this->create_event(['date_from' => '2020-01-01', 'tags' => ['zeitraum']]);
+        $coming = $this->create_event(['date_from' => '2027-01-01', 'tags' => ['zeitraum']]);
+
+        $this->assertStringContainsString('ansicht=archiv', $url($past));
+        $this->assertStringNotContainsString('ansicht=', $url($coming));
+
+        update_option(Settings::OPTION, array_merge(Settings::defaults(), ['default_scope' => 'past']));
+
+        $this->assertStringNotContainsString('ansicht=', $url($past));
+        $this->assertStringContainsString('ansicht=kommend', $url($coming));
+    }
+
     public function testOrganizerOnlyForTheClubTag(): void
     {
         $club = $this->create_event(['club_event' => true]);

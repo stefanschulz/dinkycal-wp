@@ -9,6 +9,8 @@ namespace Dinkycal\WP;
 
 use Dinkycal\WP\PostTypes\TagTaxonomy;
 use Dinkycal\WP\Settings\Settings;
+use Dinkycal\WP\Frontend\Renderer;
+use Dinkycal\WP\Meta\Fields;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -82,8 +84,18 @@ final class Tags {
 			return $tags;
 		}
 
+		// The link leads to the list that holds this event: upcoming or archive.
+		$date_to = (string) get_post_meta( $event_id, Fields::key( 'date_to' ), true );
+		$scope   = '' !== $date_to && $date_to < Time::today() ? 'past' : 'upcoming';
+		$view    = 'past' === $scope ? 'archiv' : 'kommend';
+
 		foreach ( $terms as $term ) {
-			$link   = get_term_link( $term );
+			$link = get_term_link( $term );
+
+			if ( is_string( $link ) && Renderer::default_scope() !== $scope ) {
+				$link = add_query_arg( 'ansicht', $view, $link );
+			}
+
 			$tags[] = array(
 				'name' => wp_specialchars_decode( $term->name, ENT_QUOTES ),
 				'slug' => $term->slug,

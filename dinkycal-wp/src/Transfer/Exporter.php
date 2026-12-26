@@ -16,6 +16,7 @@ use Dinkycal\WP\Tags;
 use Dinkycal\WP\PostTypes\EventPostType;
 use Dinkycal\WP\PostTypes\VenuePostType;
 use Dinkycal\WP\Settings\Settings;
+use Dinkycal\WP\Venues\Position;
 use Dinkycal\WP\Venues\VenueRepository;
 
 defined( 'ABSPATH' ) || exit;
@@ -35,6 +36,11 @@ final class Exporter {
 	public const FORMAT_VERSION = 1;
 	public const JSON_NAME      = 'dinkycal.json';
 	public const MEDIA_FOLDER   = 'media/';
+
+	/**
+	 * Folder of the venue map pictures inside the ZIP.
+	 */
+	public const MAP_FOLDER = 'maps/';
 
 	private const DINKYCAL_NOTICES = array( 'cancelled', 'soldout', 'changed' );
 
@@ -132,6 +138,21 @@ final class Exporter {
 			}
 		}
 
+		// Map pictures travel next to the images, outside the media manifest.
+		$maps = array();
+
+		if ( null !== $inventory ) {
+			foreach ( $data['venues'] as $index => $venue ) {
+				$path = Position::image_path( (int) $venue['id'] );
+
+				if ( '' !== $path ) {
+					$entry                                 = self::MAP_FOLDER . basename( $path );
+					$data['venues'][ $index ]['map_image'] = $entry;
+					$maps[ $entry ]                        = $path;
+				}
+			}
+		}
+
 		$json = wp_json_encode( $data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE );
 
 		if ( false === $json ) {
@@ -144,7 +165,7 @@ final class Exporter {
 				throw new \RuntimeException( sprintf( __( 'The file %s could not be written.', 'dinkycal' ), basename( $target_path ) ) );
 			}
 		} else {
-			$this->write_zip( $target_path, $json, $inventory['files'] );
+			$this->write_zip( $target_path, $json, $inventory['files'], $maps );
 		}
 
 		return array(
@@ -219,6 +240,9 @@ final class Exporter {
 				'title'       => self::plain( $venue->post_title ),
 				'alias'       => $venue->post_name,
 				'address'     => VenueRepository::address_of( $venue->ID ),
+				'lat'         => Position::of( $venue->ID )['lat'] ?? null,
+				'lon'         => Position::of( $venue->ID )['lon'] ?? null,
+				'map_zoom'    => Position::of( $venue->ID )['zoom'] ?? null,
 				'description' => self::clean_html( $venue->post_content ),
 				'published'   => self::state( $venue->post_status ),
 				'ordering'    => $index + 1,
@@ -405,9 +429,10 @@ final class Exporter {
 	 * @param string                                       $target_path Target file.
 	 * @param string                                       $json        JSON document.
 	 * @param array<string, array{abs: string, size: int}> $files       Images by portable path.
+	 * @param array<string, string>                        $maps        Map pictures: archive entry => file.
 	 * @throws \RuntimeException On failure.
 	 */
-	private function write_zip( string $target_path, string $json, array $files ): void {
+	private function write_zip( string $target_path, string $json, array $files, array $maps ): void {
 		$zip = new \ZipArchive();
 
 		if ( true !== $zip->open( $target_path, \ZipArchive::CREATE | \ZipArchive::OVERWRITE ) ) {
@@ -422,6 +447,11 @@ final class Exporter {
 
 			$zip->addFile( $file['abs'], $entry );
 			// Photos are compressed already; deflating them again only burns CPU.
+			$zip->setCompressionName( $entry, \ZipArchive::CM_STORE );
+		}
+
+		foreach ( $maps as $entry => $path ) {
+			$zip->addFile( $path, $entry );
 			$zip->setCompressionName( $entry, \ZipArchive::CM_STORE );
 		}
 

@@ -22,19 +22,20 @@ final class Report {
 	 */
 	public static function warning_labels(): array {
 		return array(
-			'category_skipped'  => __( 'Category without a name skipped', 'dinkycal' ),
-			'venue_skipped'     => __( 'Venue without a name skipped', 'dinkycal' ),
-			'category_unknown'  => __( 'Category not found in the file; the event has none', 'dinkycal' ),
-			'venue_unknown'     => __( 'Venue not found in the file; the event has no venue', 'dinkycal' ),
-			'link_dropped'      => __( 'Link removed (only http:// and https:// addresses are allowed)', 'dinkycal' ),
-			'notice_dropped'    => __( 'Unknown notice removed', 'dinkycal' ),
-			'time_dropped'      => __( 'Invalid or unusable time removed', 'dinkycal' ),
-			'tag_skipped'       => __( 'Tag without a name skipped', 'dinkycal' ),
-			'tag_unknown'       => __( 'Tag not found in the file; the event does not get it', 'dinkycal' ),
-			'tour_dropped'      => __( 'Tour key removed (only 1 to 32 letters and digits are allowed)', 'dinkycal' ),
-			'image_dropped'     => __( 'Image not imported', 'dinkycal' ),
-			'image_renamed'     => __( 'A different image was already there: the new one got a name with a checksum', 'dinkycal' ),
-			'image_unavailable' => __( 'Image is not part of the archive and not in the media library', 'dinkycal' ),
+			'category_skipped'    => __( 'Category without a name skipped', 'dinkycal' ),
+			'venue_skipped'       => __( 'Venue without a name skipped', 'dinkycal' ),
+			'category_unknown'    => __( 'Category not found in the file; the event has none', 'dinkycal' ),
+			'venue_unknown'       => __( 'Venue not found in the file; the event has no venue', 'dinkycal' ),
+			'link_dropped'        => __( 'Link removed (only http:// and https:// addresses are allowed)', 'dinkycal' ),
+			'notice_dropped'      => __( 'Unknown notice removed', 'dinkycal' ),
+			'time_dropped'        => __( 'Invalid or unusable time removed', 'dinkycal' ),
+			'tag_skipped'         => __( 'Tag without a name skipped', 'dinkycal' ),
+			'tag_unknown'         => __( 'Tag not found in the file; the event does not get it', 'dinkycal' ),
+			'tour_dropped'        => __( 'Tour key removed (only 1 to 32 letters and digits are allowed)', 'dinkycal' ),
+			'image_dropped'       => __( 'Image not imported', 'dinkycal' ),
+			'map_picture_dropped' => __( 'Map picture not imported', 'dinkycal' ),
+			'image_renamed'       => __( 'A different image was already there: the new one got a name with a checksum', 'dinkycal' ),
+			'image_unavailable'   => __( 'Image is not part of the archive and not in the media library', 'dinkycal' ),
 		);
 	}
 

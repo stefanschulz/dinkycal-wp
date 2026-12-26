@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+Tags on past events now lead to the archive, and map positions of venues survive the exchange with DinkyCal for Joomla. Events published through the API need a date and a category.
+
+### Added
+- Venues keep position and map picture from imports and export them again.
+- The map uses a stored position instead of looking up the address.
+
+### Changed
+- The REST API refuses to publish an event without date or category (the editor is unaffected).
+
+### Fixed
+- The tag on a past event led to a list that did not contain the event.
+
 ## 1.0.1 – 2026-12-24
 
 Updates for DinkyCal WP now appear in WordPress under Plugins and can be installed there.

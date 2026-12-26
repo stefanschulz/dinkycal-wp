@@ -114,6 +114,11 @@ $dinkycal_lead = array_filter( array( $dinkycal_view['start_text'], $dinkycal_vi
 			<?php if ( null !== $context['map'] ) : ?>
 				<div class="dinkycal-map" data-dinkycal-map
 					data-query="<?php echo esc_attr( $context['map']['query'] ); ?>"
+					<?php if ( ! empty( $context['map']['position'] ) ) : ?>
+						data-lat="<?php echo esc_attr( (string) $context['map']['position']['lat'] ); ?>"
+						data-lon="<?php echo esc_attr( (string) $context['map']['position']['lon'] ); ?>"
+						data-zoom="<?php echo esc_attr( (string) ( $context['map']['position']['zoom'] ?? '' ) ); ?>"
+					<?php endif; ?>
 					data-leaflet-css="<?php echo esc_url( $context['map']['css'] ); ?>"
 					data-leaflet-js="<?php echo esc_url( $context['map']['js'] ); ?>"
 					data-loading="<?php echo esc_attr__( 'Loading the map…', 'dinkycal' ); ?>"

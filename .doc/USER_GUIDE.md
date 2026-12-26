@@ -84,6 +84,8 @@ Danach `pruefen.csv` lesen, die Datei bei Bedarf prüfen und unter *Import / Exp
 Auf der Kommandozeile (WP-CLI): `wp dinkycal export datei.json`, `wp dinkycal import datei.zip --dry-run`, `wp dinkycal check-venues`.
 
 ## 6. Datenschutz
+Kommt ein Ort aus einem Import mit gespeicherter Position, zeigt die Karte nach dem Klick direkt diese Stelle. Wird die Adresse des Orts geändert, verfällt die Position, und die Karte sucht wieder nach der Adresse.
+
 Das Plugin lädt nichts von fremden Servern (keine Schriften, Karten, Statistik) und setzt keine Cookies. Der Kartenlink öffnet OpenStreetMap erst auf Klick; bei „Karte nach einem Klick“ erst nach dem Klick auf „Karte anzeigen“, nachdem der Hinweis zu sehen war. Unter **Einstellungen → Datenschutz** schlägt WordPress einen Textbaustein für die Datenschutzerklärung vor („Terminkalender“). Namen von Mitwirkenden sind redaktionelle Inhalte – bei Privatpersonen bitte Einwilligung bzw. berechtigtes Interesse klären.
 
 ## 7. Wenn etwas nicht klappt

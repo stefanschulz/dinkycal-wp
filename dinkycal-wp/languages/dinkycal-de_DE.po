@@ -34,7 +34,7 @@ msgstr "Stefan Schulz"
 msgid "Concerts & Festivals"
 msgstr "Konzerte & Festivals"
 
-#: src/Activator.php:59 src/Frontend/EventView.php:85 src/Tags.php:42
+#: src/Activator.php:59 src/Frontend/EventView.php:85 src/Tags.php:44
 msgid "Club"
 msgstr "Verein"
 
@@ -159,7 +159,7 @@ msgstr ""
 "zusammen."
 
 #: src/Admin/EventList.php:60 src/Admin/ImportExportPage.php:591
-#: src/Transfer/Report.php:124
+#: src/Transfer/Report.php:125
 msgid "Title"
 msgstr "Titel"
 
@@ -841,7 +841,7 @@ msgstr "Größe"
 msgid "Created"
 msgstr "Erstellt"
 
-#: src/Admin/ImportExportPage.php:506 templates/event-single.php:132
+#: src/Admin/ImportExportPage.php:506 templates/event-single.php:137
 msgid "Actions"
 msgstr "Aktionen"
 
@@ -882,15 +882,15 @@ msgstr "Zusammenfassung"
 msgid "Please check"
 msgstr "Bitte prüfen"
 
-#: src/Admin/ImportExportPage.php:591 src/Transfer/Report.php:124
+#: src/Admin/ImportExportPage.php:591 src/Transfer/Report.php:125
 msgid "Type"
 msgstr "Art"
 
-#: src/Admin/ImportExportPage.php:591 src/Transfer/Report.php:124
+#: src/Admin/ImportExportPage.php:591 src/Transfer/Report.php:125
 msgid "What"
 msgstr "Was"
 
-#: src/Admin/ImportExportPage.php:591 src/Transfer/Report.php:124
+#: src/Admin/ImportExportPage.php:591 src/Transfer/Report.php:125
 msgid "Detail"
 msgstr "Detail"
 
@@ -939,14 +939,23 @@ msgstr ""
 "Terminen sind redaktionelle Inhalte."
 
 #. translators: %s: event title
-#: src/Admin/PublishGuard.php:116
+#: src/Admin/PublishGuard.php:119
 msgid "\"%s\" has no category and stays a draft. Please choose a category first."
 msgstr ""
 "„%s“ hat keine Kategorie und bleibt ein Entwurf. Bitte wähle zuerst eine "
 "Kategorie."
 
+#: src/Admin/PublishGuard.php:155
+msgid "An event needs a date before it can be published."
+msgstr "Ein Termin braucht ein Datum, bevor er veröffentlicht werden kann."
+
+#: src/Admin/PublishGuard.php:169
+msgid "An event needs a category before it can be published."
+msgstr ""
+"Ein Termin braucht eine Kategorie, bevor er veröffentlicht werden kann."
+
 #. translators: %s: event title
-#: src/Admin/PublishGuard.php:161
+#: src/Admin/PublishGuard.php:237
 msgid ""
 "\"%s\" has no date and stays a draft. Please enter a date under \"Event "
 "details\" first."
@@ -954,7 +963,7 @@ msgstr ""
 "„%s“ hat kein Datum und bleibt ein Entwurf. Bitte trage zuerst unter "
 "„Termindetails“ ein Datum ein."
 
-#: src/Admin/PublishGuard.php:182
+#: src/Admin/PublishGuard.php:258
 msgid ""
 "The date here is only the publication date. Enter the date of the event "
 "under \"Event details\"."
@@ -1410,27 +1419,27 @@ msgstr "Einzelner Termin"
 msgid "Shows one event with date, venue, tickets and description."
 msgstr "Zeigt einen Termin mit Datum, Ort, Tickets und Beschreibung."
 
-#: src/Frontend/SingleRenderer.php:118
+#: src/Frontend/SingleRenderer.php:120
 msgid "Register by email"
 msgstr "Per E-Mail anmelden"
 
-#: src/Frontend/SingleRenderer.php:118
+#: src/Frontend/SingleRenderer.php:120
 msgid "Tickets"
 msgstr "Tickets"
 
-#: src/Frontend/SingleRenderer.php:171
+#: src/Frontend/SingleRenderer.php:173
 msgid "This event is cancelled."
 msgstr "Diese Veranstaltung fällt aus."
 
-#: src/Frontend/SingleRenderer.php:172
+#: src/Frontend/SingleRenderer.php:174
 msgid "This event is sold out."
 msgstr "Diese Veranstaltung ist ausverkauft."
 
-#: src/Frontend/SingleRenderer.php:173
+#: src/Frontend/SingleRenderer.php:175
 msgid "The programme of this event has changed."
 msgstr "Das Programm dieser Veranstaltung hat sich geändert."
 
-#: src/Frontend/SingleRenderer.php:174
+#: src/Frontend/SingleRenderer.php:176
 msgid "This event has been postponed."
 msgstr "Diese Veranstaltung wurde verschoben."
 
@@ -1710,104 +1719,104 @@ msgid_plural "%1$s (%2$d dates%3$s)"
 msgstr[0] "%1$s (%2$d Termin%3$s)"
 msgstr[1] "%1$s (%2$d Termine%3$s)"
 
-#: src/Transfer/ArchiveReader.php:80 src/Transfer/ArchiveReader.php:195
-#: src/Transfer/ArchiveReader.php:210 src/Transfer/ArchiveReader.php:219
+#: src/Transfer/ArchiveReader.php:82 src/Transfer/ArchiveReader.php:213
+#: src/Transfer/ArchiveReader.php:228 src/Transfer/ArchiveReader.php:237
 msgid "The file is too large."
 msgstr "Die Datei ist zu groß."
 
-#: src/Transfer/ArchiveReader.php:183 src/Transfer/Exporter.php:116
+#: src/Transfer/ArchiveReader.php:201 src/Transfer/Exporter.php:122
 msgid "The PHP zip extension is not available on this server."
 msgstr "Die PHP-Erweiterung „zip“ ist auf diesem Server nicht verfügbar."
 
-#: src/Transfer/ArchiveReader.php:189
+#: src/Transfer/ArchiveReader.php:207
 msgid "The ZIP archive could not be opened."
 msgstr "Das ZIP-Archiv konnte nicht geöffnet werden."
 
 #. translators: %s: file name inside the archive
-#: src/Transfer/ArchiveReader.php:204
+#: src/Transfer/ArchiveReader.php:222
 msgid "The archive does not contain %s."
 msgstr "Das Archiv enthält %s nicht."
 
-#: src/Transfer/ArchiveReader.php:245
+#: src/Transfer/ArchiveReader.php:263
 msgid "The file is not valid JSON."
 msgstr "Die Datei ist kein gültiges JSON."
 
-#: src/Transfer/ArchiveReader.php:251
+#: src/Transfer/ArchiveReader.php:269
 msgid "This is not a DinkyCal export file."
 msgstr "Das ist keine DinkyCal-Exportdatei."
 
 #. translators: %d: format version of the file
-#: src/Transfer/ArchiveReader.php:260
+#: src/Transfer/ArchiveReader.php:278
 msgid "The export format version %d is not supported."
 msgstr "Die Version %d des Exportformats wird nicht unterstützt."
 
 #. translators: %s: name of the missing section
-#: src/Transfer/ArchiveReader.php:268
+#: src/Transfer/ArchiveReader.php:286
 msgid "The file has no \"%s\" section."
 msgstr "Die Datei hat keinen Abschnitt „%s“."
 
-#: src/Transfer/Exporter.php:138
+#: src/Transfer/Exporter.php:159
 msgid "The export could not be encoded."
 msgstr "Der Export konnte nicht kodiert werden."
 
 #. translators: %s: file path
 #. translators: %s: file name
-#: src/Transfer/Exporter.php:144 src/Transfer/Service.php:97
+#: src/Transfer/Exporter.php:165 src/Transfer/Service.php:97
 msgid "The file %s could not be written."
 msgstr "Die Datei %s konnte nicht geschrieben werden."
 
 #. translators: %s: file name
-#: src/Transfer/Exporter.php:415
+#: src/Transfer/Exporter.php:440
 msgid "The archive %s could not be created."
 msgstr "Das Archiv %s konnte nicht erstellt werden."
 
 #. translators: %s: file name
-#: src/Transfer/Exporter.php:433
+#: src/Transfer/Exporter.php:463
 msgid "The archive %s could not be written."
 msgstr "Das Archiv %s konnte nicht geschrieben werden."
 
-#: src/Transfer/Importer.php:129
+#: src/Transfer/Importer.php:130
 msgid "Not an event record."
 msgstr "Kein Termin-Datensatz."
 
-#: src/Transfer/Importer.php:449
+#: src/Transfer/Importer.php:482
 msgid "The event has no title."
 msgstr "Der Termin hat keinen Titel."
 
-#: src/Transfer/Importer.php:455
+#: src/Transfer/Importer.php:488
 msgid "The start date is missing or not a valid YYYY-MM-DD date."
 msgstr ""
 "Das Startdatum fehlt oder ist kein gültiges Datum im Format JJJJ-MM-TT."
 
-#: src/Transfer/Importer.php:461
+#: src/Transfer/Importer.php:494
 msgid "The end date lies before the start date."
 msgstr "Das Enddatum liegt vor dem Startdatum."
 
-#: src/Transfer/Importer.php:521
+#: src/Transfer/Importer.php:554
 msgid "some info links"
 msgstr "einige Info-Links"
 
-#: src/Transfer/Importer.php:533
+#: src/Transfer/Importer.php:566
 msgid "Website"
 msgstr "Website"
 
-#: src/Transfer/Importer.php:825
+#: src/Transfer/Importer.php:858
 msgid "unreadable or too large"
 msgstr "nicht lesbar oder zu groß"
 
-#: src/Transfer/Importer.php:831
+#: src/Transfer/Importer.php:864
 msgid "checksum mismatch"
 msgstr "Prüfsumme stimmt nicht"
 
-#: src/Transfer/Importer.php:837
+#: src/Transfer/Importer.php:870
 msgid "not a valid image"
 msgstr "kein gültiges Bild"
 
-#: src/Transfer/Importer.php:869
+#: src/Transfer/Importer.php:902
 msgid "unusable file name"
 msgstr "unbrauchbarer Dateiname"
 
-#: src/Transfer/Importer.php:894
+#: src/Transfer/Importer.php:927
 msgid "name collision"
 msgstr "Namenskollision"
 
@@ -1857,77 +1866,81 @@ msgid "Image not imported"
 msgstr "Bild nicht importiert"
 
 #: src/Transfer/Report.php:36
+msgid "Map picture not imported"
+msgstr "Kartenbild nicht importiert"
+
+#: src/Transfer/Report.php:37
 msgid ""
 "A different image was already there: the new one got a name with a checksum"
 msgstr ""
 "Es gab schon ein anderes Bild: Das neue hat einen Namen mit Prüfsumme "
 "bekommen"
 
-#: src/Transfer/Report.php:37
+#: src/Transfer/Report.php:38
 msgid "Image is not part of the archive and not in the media library"
 msgstr "Das Bild ist nicht im Archiv und nicht in der Mediathek"
 
-#: src/Transfer/Report.php:49
+#: src/Transfer/Report.php:50
 msgid "Categories created"
 msgstr "Kategorien angelegt"
 
-#: src/Transfer/Report.php:50
+#: src/Transfer/Report.php:51
 msgid "Categories already there"
 msgstr "Kategorien bereits vorhanden"
 
-#: src/Transfer/Report.php:51
+#: src/Transfer/Report.php:52
 msgid "Tags created"
 msgstr "Tags angelegt"
 
-#: src/Transfer/Report.php:52
+#: src/Transfer/Report.php:53
 msgid "Tags already there"
 msgstr "Tags bereits vorhanden"
 
-#: src/Transfer/Report.php:53
+#: src/Transfer/Report.php:54
 msgid "Venues created"
 msgstr "Orte angelegt"
 
-#: src/Transfer/Report.php:54
+#: src/Transfer/Report.php:55
 msgid "Venues already there"
 msgstr "Orte bereits vorhanden"
 
-#: src/Transfer/Report.php:55
+#: src/Transfer/Report.php:56
 msgid "Venues turned into free text (placeholder or no address)"
 msgstr "Orte in Freitext umgewandelt (Platzhalter oder keine Adresse)"
 
-#: src/Transfer/Report.php:56
+#: src/Transfer/Report.php:57
 msgid "Events created"
 msgstr "Termine angelegt"
 
-#: src/Transfer/Report.php:57
+#: src/Transfer/Report.php:58
 msgid "Events already there (left alone)"
 msgstr "Termine bereits vorhanden (unberührt)"
 
-#: src/Transfer/Report.php:58
+#: src/Transfer/Report.php:59
 msgid "Images added to the media library"
 msgstr "Bilder zur Mediathek hinzugefügt"
 
-#: src/Transfer/Report.php:59
+#: src/Transfer/Report.php:60
 msgid "Images already there"
 msgstr "Bilder bereits vorhanden"
 
-#: src/Transfer/Report.php:60
+#: src/Transfer/Report.php:61
 msgid "Images stored under a new name"
 msgstr "Bilder unter neuem Namen gespeichert"
 
-#: src/Transfer/Report.php:61
+#: src/Transfer/Report.php:62
 msgid "Images that could not be imported"
 msgstr "Bilder, die nicht importiert werden konnten"
 
-#: src/Transfer/Report.php:62
+#: src/Transfer/Report.php:63
 msgid "Images missing from the archive"
 msgstr "Bilder, die im Archiv fehlen"
 
-#: src/Transfer/Report.php:90
+#: src/Transfer/Report.php:91
 msgid "Not imported"
 msgstr "Nicht importiert"
 
-#: src/Transfer/Report.php:124
+#: src/Transfer/Report.php:125
 msgid "ID in the file"
 msgstr "ID in der Datei"
 
@@ -1973,15 +1986,15 @@ msgstr "Mit"
 msgid "Info"
 msgstr "Info"
 
-#: templates/event-single.php:119
+#: templates/event-single.php:124
 msgid "Loading the map…"
 msgstr "Karte wird geladen …"
 
-#: templates/event-single.php:120
+#: templates/event-single.php:125
 msgid "The map could not be loaded."
 msgstr "Die Karte konnte nicht geladen werden."
 
-#: templates/event-single.php:121
+#: templates/event-single.php:126
 msgid ""
 "The map is loaded from OpenStreetMap only when you click the button. Your "
 "browser then connects to OpenStreetMap servers, which can see your IP "
@@ -1991,31 +2004,31 @@ msgstr ""
 "verbindet sich dann mit Servern von OpenStreetMap, die deine IP-Adresse "
 "sehen können."
 
-#: templates/event-single.php:122
+#: templates/event-single.php:127
 msgid "Show map"
 msgstr "Karte anzeigen"
 
-#: templates/event-single.php:125 templates/event-single.php:128
+#: templates/event-single.php:130 templates/event-single.php:133
 msgid "Find the venue on a map (OpenStreetMap)"
 msgstr "Ort auf der Karte suchen (OpenStreetMap)"
 
-#: templates/event-single.php:133
+#: templates/event-single.php:138
 msgid "Join in"
 msgstr "Dabei sein"
 
-#: templates/event-single.php:135
+#: templates/event-single.php:140
 msgid "Add to calendar"
 msgstr "Zum Kalender hinzufügen"
 
-#: templates/event-single.php:140
+#: templates/event-single.php:145
 msgid "← All events"
 msgstr "← Alle Termine"
 
-#: templates/event-single.php:146
+#: templates/event-single.php:151
 msgid "More dates of this tour"
 msgstr "Weitere Termine dieser Tour"
 
-#: templates/event-single.php:159
+#: templates/event-single.php:164
 msgid "More events"
 msgstr "Weitere Termine"
 

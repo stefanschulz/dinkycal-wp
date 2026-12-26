@@ -9,6 +9,8 @@
 
 namespace Dinkycal\WP\Transfer;
 
+use Dinkycal\WP\Venues\Position;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -171,6 +173,22 @@ final class ArchiveReader {
 		fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 
 		return hash_final( $hash );
+	}
+
+	/**
+	 * A venue map picture of the archive; null when the entry is not one or is too large.
+	 *
+	 * @param string $entry Entry name as the document gives it.
+	 */
+	public function map_picture( string $entry ): ?string {
+		if ( null === $this->zip || 1 !== preg_match( '#^maps/venue-\d+-[0-9a-f]{8}\.jpg$#D', $entry ) ) {
+			return null;
+		}
+
+		// One byte more than allowed, so that a larger file is recognised.
+		$bytes = $this->zip->getFromName( $entry, Position::MAX_IMAGE_BYTES + 1 );
+
+		return false === $bytes || strlen( $bytes ) > Position::MAX_IMAGE_BYTES ? null : $bytes;
 	}
 
 	/**

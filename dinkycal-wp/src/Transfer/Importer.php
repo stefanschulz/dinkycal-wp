@@ -20,6 +20,7 @@ use Dinkycal\WP\PostTypes\EventPostType;
 use Dinkycal\WP\PostTypes\VenuePostType;
 use Dinkycal\WP\Settings\Settings;
 use Dinkycal\WP\Time;
+use Dinkycal\WP\Venues\Position;
 use Dinkycal\WP\Venues\VenueRepository;
 
 defined( 'ABSPATH' ) || exit;
@@ -115,7 +116,7 @@ final class Importer {
 
 		$category_ids       = $this->import_categories( $data['categories'], $dry_run, $result );
 		$tag_slugs          = $this->import_tags( isset( $data['tags'] ) && is_array( $data['tags'] ) ? $data['tags'] : array(), $dry_run, $result );
-		$venue_ids          = $this->import_venues( $data['venues'], $dry_run, $result );
+		$venue_ids          = $this->import_venues( $data['venues'], $archive, $dry_run, $result );
 		$known              = $this->load_event_keys();
 		$club_alias         = (string) Settings::get( 'map_category_to_club' );
 		$category_by_export = $this->export_category_aliases( $data['categories'] );
@@ -319,15 +320,45 @@ final class Importer {
 	}
 
 	/**
+	 * Position and map picture of a venue the import has just created; an existing venue is never changed.
+	 *
+	 * @param int                  $post_id Venue ID.
+	 * @param string               $title   Venue name.
+	 * @param array<string, mixed> $row     Venue record.
+	 * @param ArchiveReader        $archive Archive with the map pictures.
+	 * @param array<string, mixed> $result  Result (by reference).
+	 */
+	private function import_position( int $post_id, string $title, array $row, ArchiveReader $archive, array &$result ): void {
+		$position = Position::parse( $row['lat'] ?? null, $row['lon'] ?? null, $row['map_zoom'] ?? null );
+
+		if ( null !== $position ) {
+			Position::save( $post_id, $position );
+		}
+
+		$entry = $this->str( $row['map_image'] ?? '' );
+
+		if ( '' === $entry || ! $archive->has_images() ) {
+			return;
+		}
+
+		$bytes = $archive->map_picture( $entry );
+
+		if ( null === $bytes || ! Position::save_image( $post_id, $bytes ) ) {
+			$this->warn( $result, 'map_picture_dropped', $post_id, $title, $entry );
+		}
+	}
+
+	/**
 	 * Venues: same name and address = same venue. Placeholders ("Online", "Diverse") and venues without an
 	 * address are not created; their events get the name as a free-text location.
 	 *
 	 * @param array<int|string, mixed> $rows    Venue records.
+	 * @param ArchiveReader            $archive Archive with the map pictures.
 	 * @param bool                     $dry_run Dry run.
 	 * @param array<string, mixed>     $result  Result (by reference).
 	 * @return array<int, int|string> Export ID => local ID (int, negative in a dry run) or the name as free text (string).
 	 */
-	private function import_venues( array $rows, bool $dry_run, array &$result ): array {
+	private function import_venues( array $rows, ArchiveReader $archive, bool $dry_run, array &$result ): array {
 		$by_key = array();
 
 		foreach ( VenueRepository::all() as $venue ) {
@@ -401,6 +432,8 @@ final class Importer {
 			}
 
 			update_post_meta( $post_id, VenueRepository::ADDRESS_META, $address );
+			// After the address: a change of the address drops the position.
+			$this->import_position( (int) $post_id, $title, $row, $archive, $result );
 
 			$ids[ $export_id ] = (int) $post_id;
 			$by_key[ $key ]    = (int) $post_id;

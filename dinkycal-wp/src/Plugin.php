@@ -45,6 +45,7 @@ use Dinkycal\WP\PostTypes\VenuePostType;
 use Dinkycal\WP\Query\Search;
 use Dinkycal\WP\Schema\JsonLd;
 use Dinkycal\WP\Settings\Settings;
+use Dinkycal\WP\Venues\Position;
 use Dinkycal\WP\Venues\VenueMeta;
 
 defined( 'ABSPATH' ) || exit;
@@ -81,6 +82,7 @@ final class Plugin {
 		add_action( 'init', array( new VenueMeta(), 'register' ) );
 		( new Search() )->register();
 		( new VenueTrash() )->register();
+		( new Position() )->register();
 		( new VenueMerge() )->register();
 		( new Archive() )->register();
 		( new Single() )->register();
