@@ -133,6 +133,6 @@ test('venues: find duplicates and merge them', async ({ page }) => {
 test('the handbook is part of the admin', async ({ page }) => {
     await page.goto('/wp-admin/edit.php?post_type=dinkycal_event&page=dinkycal-handbook');
 
-    await expect(page.getByRole('heading', { name: 'Einen Termin anlegen' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Add an event' })).toBeVisible();
     await expect(page.locator('.dinkycal-handbook table').first()).toBeVisible();
 });

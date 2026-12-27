@@ -55,6 +55,7 @@ services:
       - wp_data:/var/www/html
       - ../dinkycal-wp:/var/www/html/wp-content/plugins/dinkycal-wp
       - ../.doc/USER_GUIDE.md:/var/www/html/wp-content/plugins/dinkycal-wp/docs/redaktion.md:ro
+      - ../.doc/USER_GUIDE.en.md:/var/www/html/wp-content/plugins/dinkycal-wp/docs/editors.md:ro
       - ..:/repo:ro
 
   # WP-CLI against the same site: docker compose -f .docker/docker-compose.yml run --rm wpcli wp <command>
@@ -73,6 +74,7 @@ services:
       - wp_data:/var/www/html
       - ../dinkycal-wp:/var/www/html/wp-content/plugins/dinkycal-wp
       - ../.doc/USER_GUIDE.md:/var/www/html/wp-content/plugins/dinkycal-wp/docs/redaktion.md:ro
+      - ../.doc/USER_GUIDE.en.md:/var/www/html/wp-content/plugins/dinkycal-wp/docs/editors.md:ro
       - ..:/repo:ro
 
 volumes:

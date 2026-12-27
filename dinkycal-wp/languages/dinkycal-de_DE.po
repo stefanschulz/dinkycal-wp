@@ -510,17 +510,17 @@ msgstr "Bitte wähle eine Kategorie. Der Termin wurde als Entwurf gespeichert."
 msgid "This event has no category. Please choose one."
 msgstr "Dieser Termin hat keine Kategorie. Bitte wähle eine aus."
 
-#: src/Admin/Handbook.php:36 src/Admin/Handbook.php:37
-#: src/Admin/Handbook.php:71
+#: src/Admin/Handbook.php:37 src/Admin/Handbook.php:38
+#: src/Admin/Handbook.php:76
 msgid "Handbook"
 msgstr "Handbuch"
 
-#: src/Admin/Handbook.php:62 src/Admin/ImportExportPage.php:71
+#: src/Admin/Handbook.php:67 src/Admin/ImportExportPage.php:71
 #: src/Admin/ImportExportPage.php:386
 msgid "You are not allowed to do this."
 msgstr "Das darfst du nicht."
 
-#: src/Admin/Handbook.php:71
+#: src/Admin/Handbook.php:76
 msgid "The handbook file is missing from this installation."
 msgstr "Die Handbuch-Datei fehlt in dieser Installation."
 

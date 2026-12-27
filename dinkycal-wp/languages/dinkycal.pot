@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-3.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: DinkyCal WP 1.0.1\n"
+"Project-Id-Version: DinkyCal WP 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dinkycal-wp\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27T07:15:20+00:00\n"
+"POT-Creation-Date: 2026-12-27T07:31:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: dinkycal\n"
@@ -496,19 +496,19 @@ msgstr ""
 msgid "This event has no category. Please choose one."
 msgstr ""
 
-#: src/Admin/Handbook.php:36
 #: src/Admin/Handbook.php:37
-#: src/Admin/Handbook.php:71
+#: src/Admin/Handbook.php:38
+#: src/Admin/Handbook.php:76
 msgid "Handbook"
 msgstr ""
 
-#: src/Admin/Handbook.php:62
+#: src/Admin/Handbook.php:67
 #: src/Admin/ImportExportPage.php:71
 #: src/Admin/ImportExportPage.php:386
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: src/Admin/Handbook.php:71
+#: src/Admin/Handbook.php:76
 msgid "The handbook file is missing from this installation."
 msgstr ""
 

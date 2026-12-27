@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 – 2026-12-27
 
-Events and venues have simpler forms; performers, admission and the ticket button are gone, and events keep one link. Venues get a stored map picture, and tags on past events lead to the archive.
+Events and venues have simpler forms: performers, admission and the ticket button are gone, and events keep one link. Venues can have a stored map picture, and the handbook now also comes in English.
 
 ### Added
 - The handbook is also available in English and follows the language of the user.
@@ -19,7 +19,7 @@ Events and venues have simpler forms; performers, admission and the ticket butto
 ### Removed
 - The "Excerpt" box of events; previews and search use the description.
 - Performers, admission, admission amount and the main button; an event has one link. Values stored before are no longer shown.
-- The map that loaded after a click; the setting now offers picture and link, or link only.
+- The map that loaded after a click; the setting now offers picture and link, or link only. Sites that saved their settings before show the link only: choose "Map picture and link" to show pictures.
 
 ### Fixed
 - Events with the same date, time and title keep a fixed order across pages.
