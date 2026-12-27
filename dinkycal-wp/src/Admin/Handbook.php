@@ -13,8 +13,9 @@ use Dinkycal\WP\Support\MiniMarkdown;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Shows `docs/redaktion.md` (copied into the release ZIP from `.doc/USER_GUIDE.md`; in a development checkout the
- * original is used). Visible to everyone who may edit events.
+ * German for German-speaking users, English for everyone else: `docs/redaktion.md` and `docs/editors.md`, copied
+ * into the release ZIP from `.doc/USER_GUIDE.md` and `.doc/USER_GUIDE.en.md` (a development checkout uses the
+ * originals). Visible to everyone who may edit events.
  */
 final class Handbook {
 
@@ -42,10 +43,14 @@ final class Handbook {
 	}
 
 	/**
-	 * Path of the handbook source, or an empty string.
+	 * Path of the handbook in the language of the current user, or an empty string.
 	 */
 	public static function source(): string {
-		foreach ( array( DINKYCAL_DIR . 'docs/redaktion.md', dirname( DINKYCAL_DIR ) . '/.doc/USER_GUIDE.md' ) as $path ) {
+		list( $packed, $original ) = str_starts_with( get_user_locale(), 'de' )
+			? array( 'redaktion.md', 'USER_GUIDE.md' )
+			: array( 'editors.md', 'USER_GUIDE.en.md' );
+
+		foreach ( array( DINKYCAL_DIR . 'docs/' . $packed, dirname( DINKYCAL_DIR ) . '/.doc/' . $original ) as $path ) {
 			if ( is_readable( $path ) && filesize( $path ) > 0 ) {
 				return $path;
 			}

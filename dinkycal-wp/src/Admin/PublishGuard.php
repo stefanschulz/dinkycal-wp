@@ -58,8 +58,8 @@ final class PublishGuard {
 	}
 
 	/**
-	 * Note that an event has just been published. The block editor saves the form in a second request,
-	 * which cannot tell a new publication from an update otherwise.
+	 * Note that an event has just been published: the form, saved afterwards, cannot tell a new publication from
+	 * an update otherwise.
 	 *
 	 * @param string   $new_status New status.
 	 * @param string   $old_status Old status.
@@ -123,8 +123,7 @@ final class PublishGuard {
 	}
 
 	/**
-	 * REST API: a client other than the editor cannot publish an event without date or category.
-	 * The block editor sends both with the form, in a second request (see EventMetabox).
+	 * REST API: an event cannot be published there without date or category.
 	 *
 	 * @param \stdClass|\WP_Error $prepared Post about to be written.
 	 * @param \WP_REST_Request    $request  Request.
@@ -139,10 +138,6 @@ final class PublishGuard {
 
 		// Events already published are not held back.
 		if ( $post_id > 0 && in_array( get_post_status( $post_id ), self::PUBLIC_STATUSES, true ) ) {
-			return $prepared;
-		}
-
-		if ( $this->is_editor_request( $request ) ) {
 			return $prepared;
 		}
 
@@ -170,17 +165,6 @@ final class PublishGuard {
 		}
 
 		return $prepared;
-	}
-
-	/**
-	 * Whether the request comes from a logged-in browser session (the editor), not from an API client.
-	 *
-	 * @param \WP_REST_Request $request Request.
-	 */
-	private function is_editor_request( \WP_REST_Request $request ): bool {
-		$nonce = $request->get_header( 'x_wp_nonce' ) ?? $request->get_param( '_wpnonce' );
-
-		return is_string( $nonce ) && false !== wp_verify_nonce( sanitize_text_field( $nonce ), 'wp_rest' );
 	}
 
 	/**
@@ -234,7 +218,7 @@ final class PublishGuard {
 					'error',
 					sprintf(
 						/* translators: %s: event title */
-						__( '"%s" has no date and stays a draft. Please enter a date under "Event details" first.', 'dinkycal' ),
+						__( '"%s" has no date and stays a draft. Please enter a date on the "Details" tab first.', 'dinkycal' ),
 						wp_strip_all_tags( (string) ( $data['post_title'] ?? '' ) )
 					)
 				);
@@ -255,7 +239,7 @@ final class PublishGuard {
 		}
 
 		echo '<div class="misc-pub-section dinkycal-publish-hint"><span class="description">';
-		esc_html_e( 'The date here is only the publication date. Enter the date of the event under "Event details".', 'dinkycal' );
+		esc_html_e( 'The date here is only the publication date. Enter the date of the event on the "Details" tab.', 'dinkycal' );
 		echo '</span></div>';
 	}
 

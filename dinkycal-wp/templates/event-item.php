@@ -40,9 +40,6 @@ $dinkycal_class  = implode( ' ', array_merge( array( 'dinkycal-event' ), \Dinkyc
 		<?php if ( '' !== $dinkycal_view['venue_title'] ) : ?>
 			<p class="dinkycal-event-location"><span class="dinkycal-event-venue"><?php echo esc_html( $dinkycal_view['venue_title'] ); ?></span><?php echo '' !== $dinkycal_view['venue_address'] ? '<span class="dinkycal-event-address">, ' . esc_html( $dinkycal_view['venue_address'] ) . '</span>' : ''; ?></p>
 		<?php endif; ?>
-		<?php if ( ! empty( $dinkycal_config['show_performers'] ) && '' !== $dinkycal_view['performers'] ) : ?>
-			<p class="dinkycal-event-performers"><?php echo esc_html( $dinkycal_view['performers'] ); ?></p>
-		<?php endif; ?>
 		<?php if ( '' !== $dinkycal_view['category'] ) : ?>
 			<p class="dinkycal-event-category"><?php echo esc_html( $dinkycal_view['category'] ); ?></p>
 		<?php endif; ?>

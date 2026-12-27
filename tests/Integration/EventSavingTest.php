@@ -69,10 +69,7 @@ final class EventSavingTest extends IntegrationTestCase
             'time_from'    => '10:30',
             'time_to'      => '12:30',
             'venue_id'     => (string) $venue,
-            'performers'   => 'Lunaar',
-            'price'        => 'free',
-            'ticket_label' => 'Registration',
-            'ticket_url'   => 'mailto:info@example.org',
+            'notice_text'   => 'Lunaar',
             'links'        => [['label' => 'Venue', 'url' => 'https://example.org']],
             'notice'       => 'postponed',
             'notice_text'  => 'New date follows',
@@ -86,7 +83,6 @@ final class EventSavingTest extends IntegrationTestCase
         $this->assertSame('2026-12-05', $meta['date_to']);
         $this->assertSame('10:30', $meta['time_from']);
         $this->assertSame($venue, $meta['venue_id']);
-        $this->assertSame('mailto:info@example.org', $meta['ticket_url']);
         $this->assertSame([['label' => 'Venue', 'url' => 'https://example.org']], $meta['links']);
         $this->assertFalse(Tags::is_club($post_id), 'the club tag is not a form field: the tag box handles it');
         $this->assertSame('postponed', $meta['notice']);
@@ -95,27 +91,27 @@ final class EventSavingTest extends IntegrationTestCase
 
     public function testClearingAFieldRemovesIt(): void
     {
-        $post_id = $this->create_event(['performers' => 'Someone', 'club_event' => true]);
+        $post_id = $this->create_event(['notice_text' => 'Someone', 'club_event' => true]);
 
-        $this->submit($post_id, ['date_from' => '2027-01-15', 'performers' => '']);
+        $this->submit($post_id, ['date_from' => '2027-01-15', 'notice_text' => '']);
 
-        $this->assertSame('', get_post_meta($post_id, '_dinkycal_performers', true));
-        $this->assertSame([], get_post_meta($post_id, '_dinkycal_performers'), 'empty optional fields are not stored');
+        $this->assertSame('', get_post_meta($post_id, '_dinkycal_notice_text', true));
+        $this->assertSame([], get_post_meta($post_id, '_dinkycal_notice_text'), 'empty optional fields are not stored');
     }
 
     public function testSubmissionWithoutNonceIsIgnored(): void
     {
-        $post_id = $this->create_event(['performers' => 'Original']);
+        $post_id = $this->create_event(['notice_text' => 'Original']);
 
-        $this->submit($post_id, ['date_from' => '2030-01-01', 'performers' => 'Hacked'], false);
+        $this->submit($post_id, ['date_from' => '2030-01-01', 'notice_text' => 'Hacked'], false);
 
-        $this->assertSame('Original', EventMeta::get($post_id)['performers']);
+        $this->assertSame('Original', EventMeta::get($post_id)['notice_text']);
         $this->assertSame('2027-01-15', EventMeta::get($post_id)['date_from']);
     }
 
     public function testQuickEditAndBulkEditNeverTouchEventMeta(): void
     {
-        $post_id = $this->create_event(['performers' => 'Original', 'time_from' => '19:30']);
+        $post_id = $this->create_event(['notice_text' => 'Original', 'time_from' => '19:30']);
 
         // Quick edit posts title/status/etc. but none of the metabox fields and no nonce.
         $_POST = ['action' => 'inline-save', 'post_ID' => $post_id, 'post_title' => 'Renamed'];
@@ -123,44 +119,44 @@ final class EventSavingTest extends IntegrationTestCase
 
         $meta = EventMeta::get($post_id);
 
-        $this->assertSame('Original', $meta['performers']);
+        $this->assertSame('Original', $meta['notice_text']);
         $this->assertSame('19:30', $meta['time_from']);
         $this->assertSame('2027-01-15', $meta['date_from']);
     }
 
     public function testRevisionsAndAutosavesDoNotWriteMeta(): void
     {
-        $post_id = $this->create_event(['performers' => 'Original']);
-        $this->submit($post_id, ['date_from' => '2027-01-15', 'performers' => 'Saved']);
+        $post_id = $this->create_event(['notice_text' => 'Original']);
+        $this->submit($post_id, ['date_from' => '2027-01-15', 'notice_text' => 'Saved']);
 
         $revision = wp_save_post_revision($post_id);
 
         if (is_int($revision) && $revision > 0) {
             $_POST = [
                 'dinkycal_event_nonce' => wp_create_nonce('dinkycal_save_event'),
-                'dinkycal'             => ['date_from' => '2030-01-01', 'performers' => 'From revision'],
+                'dinkycal'             => ['date_from' => '2030-01-01', 'notice_text' => 'From revision'],
             ];
             (new EventMetabox())->save($revision, get_post($revision));
-            $this->assertSame([], get_post_meta($revision, '_dinkycal_performers'));
+            $this->assertSame([], get_post_meta($revision, '_dinkycal_notice_text'));
         }
 
-        $this->assertSame('Saved', EventMeta::get($post_id)['performers']);
+        $this->assertSame('Saved', EventMeta::get($post_id)['notice_text']);
     }
 
     public function testUserWithoutPermissionCannotSave(): void
     {
-        $post_id = $this->create_event(['performers' => 'Original']);
+        $post_id = $this->create_event(['notice_text' => 'Original']);
 
         $author = self::factory()->user->create(['role' => 'author']);
         wp_set_current_user($author);
 
         $_POST = [
             'dinkycal_event_nonce' => wp_create_nonce('dinkycal_save_event'),
-            'dinkycal'             => ['date_from' => '2027-01-15', 'performers' => 'Hacked'],
+            'dinkycal'             => ['date_from' => '2027-01-15', 'notice_text' => 'Hacked'],
         ];
         (new EventMetabox())->save($post_id, get_post($post_id));
 
-        $this->assertSame('Original', EventMeta::get($post_id)['performers']);
+        $this->assertSame('Original', EventMeta::get($post_id)['notice_text']);
     }
 
     public function testPublishingWithoutDateFallsBackToDraftWithMessage(): void
@@ -168,7 +164,7 @@ final class EventSavingTest extends IntegrationTestCase
         $post_id = $this->draft();
 
         $_POST = [
-            'dinkycal'             => ['date_from' => '', 'performers' => 'x'],
+            'dinkycal'             => ['date_from' => '', 'notice_text' => 'x'],
             'dinkycal_event_nonce' => wp_create_nonce('dinkycal_save_event'),
         ];
         wp_update_post(['ID' => $post_id, 'post_status' => 'publish']);
@@ -181,10 +177,10 @@ final class EventSavingTest extends IntegrationTestCase
     {
         $post_id = $this->draft();
 
-        $this->submit($post_id, ['date_from' => '', 'performers' => 'x']);
+        $this->submit($post_id, ['date_from' => '', 'notice_text' => 'x']);
 
         $this->assertSame('draft', get_post_status($post_id));
-        $this->assertSame('x', EventMeta::get($post_id)['performers']);
+        $this->assertSame('x', EventMeta::get($post_id)['notice_text']);
     }
 
     public function testPublishingWithDateWorks(): void
@@ -286,13 +282,13 @@ final class EventSavingTest extends IntegrationTestCase
 
     public function testEventsAreRestVisibleWithMeta(): void
     {
-        $post_id = $this->create_event(['performers' => 'Lunaar']);
+        $post_id = $this->create_event(['notice_text' => 'Lunaar']);
         wp_set_current_user(self::factory()->user->create(['role' => 'administrator']));
 
         $request  = new WP_REST_Request('GET', '/wp/v2/dinkycal-events/' . $post_id);
         $response = rest_do_request($request);
 
         $this->assertSame(200, $response->get_status());
-        $this->assertSame('Lunaar', $response->get_data()['meta']['_dinkycal_performers']);
+        $this->assertSame('Lunaar', $response->get_data()['meta']['_dinkycal_notice_text']);
     }
 }

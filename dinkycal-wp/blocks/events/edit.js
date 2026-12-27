@@ -92,7 +92,6 @@
                         onChange: function (value) { setAttributes({ layout: value }); }
                     }),
                     toggle('groupByMonth', __('Group by month', 'dinkycal')),
-                    toggle('showPerformers', __('Show performers', 'dinkycal')),
                     toggle('showImage', __('Show featured image', 'dinkycal')),
                     toggle('showDetailsLink', __('Show "Info" link', 'dinkycal'))
                 ),

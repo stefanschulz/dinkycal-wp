@@ -22,6 +22,26 @@ final class VenueRepository {
 	public const ADDRESS_META = '_dinkycal_address';
 
 	/**
+	 * Every published venue with its address, by name.
+	 *
+	 * @return list<array{id: int, title: string, address: string}>
+	 */
+	public static function published(): array {
+		$published = array_flip(
+			get_posts(
+				array(
+					'post_type'   => VenuePostType::NAME,
+					'post_status' => 'publish',
+					'numberposts' => -1,
+					'fields'      => 'ids',
+				)
+			)
+		);
+
+		return array_values( array_filter( self::all(), static fn ( array $venue ): bool => isset( $published[ $venue['id'] ] ) ) );
+	}
+
+	/**
 	 * All non-trashed venues, lightweight.
 	 *
 	 * @return list<array{id: int, title: string, address: string}>
@@ -38,51 +58,6 @@ final class VenueRepository {
 				ORDER BY p.post_title ASC", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 				self::ADDRESS_META,
 				VenuePostType::NAME
-			),
-			ARRAY_A
-		);
-
-		$result = array();
-
-		foreach ( (array) $rows as $row ) {
-			$result[] = array(
-				'id'      => (int) $row['id'],
-				'title'   => (string) $row['title'],
-				'address' => (string) ( $row['address'] ?? '' ),
-			);
-		}
-
-		return $result;
-	}
-
-	/**
-	 * Published venues matching a search text: name contains it, or the address starts with it.
-	 *
-	 * @param string $term  Search text (empty = first venues alphabetically).
-	 * @param int    $limit Maximum number of results.
-	 * @return list<array{id: int, title: string, address: string}>
-	 */
-	public static function search( string $term, int $limit = 50 ): array {
-		global $wpdb;
-
-		$term = trim( $term );
-		$like = $wpdb->esc_like( $term );
-
-		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-			$wpdb->prepare(
-				"SELECT p.ID AS id, p.post_title AS title, pm.meta_value AS address
-				FROM {$wpdb->posts} p
-				LEFT JOIN {$wpdb->postmeta} pm ON pm.post_id = p.ID AND pm.meta_key = %s
-				WHERE p.post_type = %s AND p.post_status = 'publish'
-				AND ( %s = '' OR p.post_title LIKE %s OR pm.meta_value LIKE %s )
-				ORDER BY p.post_title ASC
-				LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-				self::ADDRESS_META,
-				VenuePostType::NAME,
-				$term,
-				'%' . $like . '%',
-				$like . '%',
-				max( 1, min( 100, $limit ) )
 			),
 			ARRAY_A
 		);

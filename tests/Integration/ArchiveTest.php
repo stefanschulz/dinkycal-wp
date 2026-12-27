@@ -53,7 +53,7 @@ final class ArchiveTest extends IntegrationTestCase
     public function testArchiveViewAndFilterParameters(): void
     {
         $term = (int) term_exists('verein', CategoryTaxonomy::NAME)['term_id'];
-        $a    = $this->create_event(['date_from' => '2026-12-05', 'club_event' => true, 'performers' => 'Lunaar'], ['post_title' => 'Club']);
+        $a    = $this->create_event(['date_from' => '2026-12-05', 'club_event' => true, 'location' => 'Lunaar'], ['post_title' => 'Club']);
         wp_set_object_terms($a, [$term], CategoryTaxonomy::NAME);
         $this->create_event(['date_from' => '2026-12-06'], ['post_title' => 'Other']);
         $this->create_event(['date_from' => '2026-11-01'], ['post_title' => 'Old 1']);
@@ -136,7 +136,7 @@ final class ArchiveTest extends IntegrationTestCase
 
     public function testRenderedArchiveUsesTheMainQueryAndKeepsFilters(): void
     {
-        $this->create_event(['date_from' => '2026-12-05', 'club_event' => true], ['post_title' => 'Club']);
+        $this->create_event(['date_from' => '2026-12-05', 'club_event' => true, 'location' => 'Lunaar'], ['post_title' => 'Club']);
         $this->create_event(['date_from' => '2026-12-06'], ['post_title' => 'Other']);
 
         $this->visit('&verein=1');
@@ -155,7 +155,7 @@ final class ArchiveTest extends IntegrationTestCase
 
     public function testArchiveBlockUsesTheMainQuery(): void
     {
-        $this->create_event(['date_from' => '2026-12-05', 'club_event' => true], ['post_title' => 'Club']);
+        $this->create_event(['date_from' => '2026-12-05', 'club_event' => true, 'location' => 'Lunaar'], ['post_title' => 'Club']);
         $this->create_event(['date_from' => '2026-12-06'], ['post_title' => 'Other']);
 
         $this->visit('&verein=1');

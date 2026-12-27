@@ -53,41 +53,6 @@ final class VenueAjaxTest extends WP_Ajax_UnitTestCase
         return is_array($decoded) ? $decoded : [];
     }
 
-    public function testSearchReturnsMatchesForEditors(): void
-    {
-        self::factory()->post->create(['post_type' => 'dinkycal_venue', 'post_title' => 'Immanuelskirche', 'post_status' => 'publish']);
-        self::factory()->post->create(['post_type' => 'dinkycal_venue', 'post_title' => 'Toskana-Therme', 'post_status' => 'publish']);
-
-        $_GET['nonce'] = wp_create_nonce(VenuePicker::NONCE_ACTION);
-        $_REQUEST['nonce'] = $_GET['nonce'];
-        $_GET['term']  = 'kirche';
-
-        $response = $this->call('dinkycal_venue_search');
-
-        $this->assertTrue($response['success']);
-        $this->assertSame(['Immanuelskirche'], array_column($response['data'], 'title'));
-    }
-
-    public function testSearchNeedsAValidNonce(): void
-    {
-        $_GET['nonce']     = 'bogus';
-        $_REQUEST['nonce'] = 'bogus';
-
-        $this->assertArrayHasKey('stopped', $this->call('dinkycal_venue_search'));
-    }
-
-    public function testSearchIsDeniedForSubscribers(): void
-    {
-        wp_set_current_user(self::factory()->user->create(['role' => 'subscriber']));
-
-        $_GET['nonce']     = wp_create_nonce(VenuePicker::NONCE_ACTION);
-        $_REQUEST['nonce'] = $_GET['nonce'];
-
-        $response = $this->call('dinkycal_venue_search');
-
-        $this->assertFalse($response['success']);
-    }
-
     public function testAdoptCreatesThenReuses(): void
     {
         $_POST['nonce']     = wp_create_nonce(VenuePicker::NONCE_ACTION);
@@ -130,21 +95,5 @@ final class VenueAjaxTest extends WP_Ajax_UnitTestCase
 
         $this->assertFalse($this->call('dinkycal_venue_adopt')['success']);
         $this->assertSame([], VenueRepository::all());
-    }
-
-    public function testPendingNoticesAreHandedOverOnce(): void
-    {
-        Notices::add('warning', 'Possible duplicate');
-
-        $_GET['nonce']     = wp_create_nonce(Notices::AJAX_NONCE);
-        $_REQUEST['nonce'] = $_GET['nonce'];
-
-        $first = $this->call('dinkycal_pending_notices');
-
-        $this->assertSame([['level' => 'warning', 'text' => 'Possible duplicate']], $first['data']);
-
-        $second = $this->call('dinkycal_pending_notices');
-
-        $this->assertSame([], $second['data']);
     }
 }

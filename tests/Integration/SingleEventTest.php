@@ -55,10 +55,6 @@ final class SingleEventTest extends IntegrationTestCase
                 'time_from'    => '10:30',
                 'time_to'      => '12:30',
                 'venue_id'     => (string) $venue,
-                'performers'   => 'Lunaar (Dirk Scussel)',
-                'price'        => 'free',
-                'ticket_label' => 'Registration (ticket list)',
-                'ticket_url'   => 'mailto:info@example.org',
                 'links'        => [['label' => 'Venue site', 'url' => 'https://gasthausgoeke.de'], ['label' => '', 'url' => 'https://www.example.org/programme']],
                 'club_event'   => true,
             ],
@@ -74,23 +70,17 @@ final class SingleEventTest extends IntegrationTestCase
         $this->assertSame('Saturday, December 5, 2026 · Gasthaus Goeke', $xp->query('//p[@class="dinkycal-event-lead"]')->item(0)->textContent);
 
         $terms = array_map(static fn ($n) => $n->textContent, iterator_to_array($xp->query('//dl[@class="dinkycal-facts"]/dt')));
-        $this->assertSame(['Date', 'Time', 'Venue', 'With', 'Admission', 'Info'], $terms);
+        $this->assertSame(['Date', 'Time', 'Venue', 'Info'], $terms);
 
         $this->assertSame('2026-12-05', $xp->query('//dl/dd/time/@datetime')->item(0)->nodeValue);
         $facts = array_map(static fn ($n) => trim(preg_replace('/\s+/', ' ', $n->textContent)), iterator_to_array($xp->query('//dl[@class="dinkycal-facts"]/dd')));
         $this->assertSame('Saturday, December 5, 2026', $facts[0]);
         $this->assertSame('10:30 – 12:30', $facts[1]);
         $this->assertSame('Gasthaus Goeke Josephinenstraße 65, 44807 Bochum-Grumme', $facts[2]);
-        $this->assertSame('Lunaar (Dirk Scussel)', $facts[3]);
-        $this->assertSame('free', $facts[4]);
-        $this->assertSame('Venue site · example.org', $facts[5], 'a link without a label shows its host');
+        $this->assertSame('Venue site', $facts[3], 'one link');
 
         $this->assertSame('Ambient & more.', trim($xp->query('//div[@class="dinkycal-event-description"]')->item(0)->textContent));
 
-        $button = $xp->query('//aside[@class="dinkycal-event-actions"]//a[contains(@class,"dinkycal-btn--primary")]')->item(0);
-        $this->assertSame('mailto:info@example.org', $button->getAttribute('href'));
-        $this->assertSame('Registration (ticket list)', $button->textContent);
-        $this->assertSame('noopener', $button->getAttribute('rel'));
         $this->assertSame('Join in', $xp->query('//aside//h2')->item(0)->textContent);
         $this->assertSame(1, $xp->query('//aside//a[@class="dinkycal-back"]')->length);
 
@@ -178,9 +168,7 @@ final class SingleEventTest extends IntegrationTestCase
         $id = $this->create_event(['date_from' => '2026-12-05']);
 
         // Bypass the sanitizers, as legacy data or a direct database write could.
-        unregister_meta_key('post', '_dinkycal_ticket_url', 'dinkycal_event');
         unregister_meta_key('post', '_dinkycal_links', 'dinkycal_event');
-        update_post_meta($id, '_dinkycal_ticket_url', 'javascript:alert(1)');
         update_post_meta($id, '_dinkycal_links', wp_json_encode([['label' => 'bad', 'url' => 'data:text/html,x'], ['label' => 'good', 'url' => 'https://example.org']]));
 
         $html = $this->render($id);
@@ -189,15 +177,6 @@ final class SingleEventTest extends IntegrationTestCase
         $this->assertStringNotContainsString('data:text', $html);
         $this->assertStringNotContainsString('dinkycal-btn--primary', $html);
         $this->assertStringContainsString('https://example.org', $html);
-    }
-
-    public function testDefaultButtonLabels(): void
-    {
-        $web  = $this->create_event(['ticket_url' => 'https://tickets.example.org']);
-        $mail = $this->create_event(['ticket_url' => 'mailto:a@example.org']);
-
-        $this->assertSame('Tickets', $this->dom($this->render($web))->query('//a[contains(@class,"dinkycal-btn--primary")]')->item(0)->textContent);
-        $this->assertSame('Register by email', $this->dom($this->render($mail))->query('//a[contains(@class,"dinkycal-btn--primary")]')->item(0)->textContent);
     }
 
     public function testMultiDayEventShowsBothDates(): void
@@ -269,7 +248,7 @@ final class SingleEventTest extends IntegrationTestCase
 
     public function testBlockPrintsTheCurrentEvent(): void
     {
-        $id = $this->create_event(['performers' => 'Lunaar'], ['post_title' => 'Via block']);
+        $id = $this->create_event(['location' => 'Planetarium'], ['post_title' => 'Via block']);
 
         $this->go_to(get_permalink($id));
 
@@ -277,7 +256,7 @@ final class SingleEventTest extends IntegrationTestCase
 
         $this->assertStringContainsString('wp-block-dinkycal-event-single', $html);
         $this->assertStringContainsString('Via block', $html);
-        $this->assertStringContainsString('Lunaar', $html);
+        $this->assertStringContainsString('Planetarium', $html);
     }
 
     public function testBlockRendersNothingOutsideEvents(): void

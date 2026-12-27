@@ -84,7 +84,7 @@ final class IcalEvent {
 	}
 
 	/**
-	 * Plain-text description: notice, performers, admission, text, ticket link, info links.
+	 * Plain-text description: notice, text, link.
 	 *
 	 * @param \WP_Post             $post Event.
 	 * @param array<string, mixed> $meta Event meta.
@@ -98,26 +98,10 @@ final class IcalEvent {
 			$sections[] = '[' . $notice . ']';
 		}
 
-		if ( '' !== $meta['performers'] ) {
-			/* translators: %s: performers */
-			$sections[] = sprintf( __( 'With: %s', 'dinkycal' ), $meta['performers'] );
-		}
-
-		if ( '' !== $meta['price'] ) {
-			/* translators: %s: admission */
-			$sections[] = sprintf( __( 'Admission: %s', 'dinkycal' ), $meta['price'] );
-		}
-
 		$text = IcalWriter::html_to_text( strip_shortcodes( $post->post_content ) );
 
 		if ( '' !== $text ) {
 			$sections[] = $text;
-		}
-
-		$ticket = Validation::url( $meta['ticket_url'], true );
-
-		if ( '' !== $ticket ) {
-			$sections[] = '' !== $meta['ticket_label'] ? $meta['ticket_label'] . ': ' . $ticket : $ticket;
 		}
 
 		$links = array();

@@ -58,7 +58,6 @@ final class SingleRenderer {
 
 		return array(
 			'view'        => $view,
-			'ticket'      => self::ticket( $meta ),
 			'links'       => self::links( $meta ),
 			'alert'       => self::alert( $view ),
 			'map_url'     => self::map_url( $view, (int) EventMeta::get( $post->ID )['venue_id'] ),
@@ -98,31 +97,6 @@ final class SingleRenderer {
 				'data-title'        => (string) $data['summary'],
 				'data-loc'          => (string) $data['location'],
 			),
-		);
-	}
-
-	/**
-	 * Main button (ticket / registration), validated again at output time.
-	 *
-	 * @param array<string, mixed> $meta Event meta.
-	 * @return array{label: string, url: string}|null
-	 */
-	private static function ticket( array $meta ): ?array {
-		$url = Validation::url( $meta['ticket_url'], true );
-
-		if ( '' === $url ) {
-			return null;
-		}
-
-		$label = (string) $meta['ticket_label'];
-
-		if ( '' === $label ) {
-			$label = str_starts_with( $url, 'mailto:' ) ? __( 'Register by email', 'dinkycal' ) : __( 'Tickets', 'dinkycal' );
-		}
-
-		return array(
-			'label' => $label,
-			'url'   => $url,
 		);
 	}
 
@@ -297,8 +271,7 @@ final class SingleRenderer {
 		$today                 = Time::today();
 		$config                = Renderer::normalize(
 			array(
-				'layout'          => 'cards',
-				'show_performers' => false,
+				'layout' => 'cards',
 			)
 		);
 		$cards                 = array();
@@ -337,8 +310,7 @@ final class SingleRenderer {
 		$today                 = Time::today();
 		$config                = Renderer::normalize(
 			array(
-				'layout'          => 'cards',
-				'show_performers' => false,
+				'layout' => 'cards',
 			)
 		);
 		$cards                 = array();

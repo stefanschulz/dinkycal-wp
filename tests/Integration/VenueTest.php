@@ -135,20 +135,6 @@ final class VenueTest extends IntegrationTestCase
         $this->assertNull(VenueRepository::create_or_reuse('   ', 'x'));
     }
 
-    public function testSearchByNameOrStartOfAddress(): void
-    {
-        $this->create_venue('Immanuelskirche', 'Sternstraße 73, Wuppertal');
-        $this->create_venue('Toskana-Therme', 'Wunderwaldstraße 2a, Bad Sulza');
-        $draft = wp_insert_post(['post_type' => 'dinkycal_venue', 'post_status' => 'draft', 'post_title' => 'Draft Hall']);
-        $this->assertIsInt($draft);
-
-        $this->assertSame(['Immanuelskirche'], array_column(VenueRepository::search('kirche'), 'title'));
-        $this->assertSame(['Toskana-Therme'], array_column(VenueRepository::search('Wunderwald'), 'title'), 'start of the address');
-        $this->assertSame([], VenueRepository::search('Sulza'), 'the middle of an address does not match');
-        $this->assertSame(['Immanuelskirche', 'Toskana-Therme'], array_column(VenueRepository::search(''), 'title'), 'drafts are not offered');
-        $this->assertSame([], VenueRepository::search('%'), 'LIKE wildcards are escaped, not interpreted');
-    }
-
     public function testUsageCountsIgnoreTrashedEvents(): void
     {
         $v1 = $this->create_venue('One');
@@ -264,27 +250,10 @@ final class VenueTest extends IntegrationTestCase
         (new VenuePicker())->render('dinkycal[venue_id]', $draft, 'help');
         $html = (string) ob_get_clean();
 
-        $this->assertStringContainsString('data-ajax="0"', $html);
         $this->assertStringContainsString('Alpha – Street 1', $html);
         $this->assertStringContainsString('<option value="' . $draft . '" selected=\'selected\'>Beta (draft)</option>', $html);
         $this->assertStringContainsString('name="dinkycal[venue_id]"', $html);
         $this->assertNotSame(0, $a);
-    }
-
-    public function testPickerSwitchesToAjaxForManyVenues(): void
-    {
-        $filter = static fn () => (object) ['publish' => VenuePicker::LOCAL_LIMIT + 1];
-        add_filter('wp_count_posts', static fn ($counts, $type) => 'dinkycal_venue' === $type ? $filter() : $counts, 10, 2);
-
-        $this->create_venue('Alpha');
-
-        ob_start();
-        (new VenuePicker())->render('dinkycal[venue_id]', 0, 'help');
-        $html = (string) ob_get_clean();
-
-        $this->assertStringContainsString('data-ajax="1"', $html);
-        $this->assertStringContainsString('data-venues="[]"', $html);
-        $this->assertStringNotContainsString('>Alpha<', $html);
     }
 
     public function testPickerLabelIsShortened(): void

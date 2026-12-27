@@ -20,7 +20,6 @@ final class EventBlock {
 	 * Block attribute → card configuration key.
 	 */
 	private const MAP = array(
-		'showPerformers'  => 'show_performers',
 		'showDetailsLink' => 'show_details_link',
 		'showImage'       => 'show_image',
 		'headingLevel'    => 'heading_level',

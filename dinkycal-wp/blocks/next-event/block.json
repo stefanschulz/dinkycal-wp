@@ -19,7 +19,6 @@
     "category": { "type": "string", "default": "" },
     "clubOnly": { "type": "boolean", "default": false },
     "tag": { "type": "string", "default": "" },
-    "showPerformers": { "type": "boolean", "default": true },
     "showDetailsLink": { "type": "boolean", "default": true },
     "headingLevel": { "type": "number", "default": 3 }
   }

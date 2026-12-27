@@ -8,7 +8,6 @@
  *
  * @var array<string, mixed> $context {
  *     @type array       $view        Event view model (see EventView::build()).
- *     @type array|null  $ticket      Main button: label, url.
  *     @type array       $links       Info links: label, url.
  *     @type array|null  $alert       Notice: text, role.
  *     @type string      $map_url     OpenStreetMap link ('' = none).
@@ -90,14 +89,6 @@ $dinkycal_lead = array_filter( array( $dinkycal_view['start_text'], $dinkycal_vi
 						?>
 						<br><?php echo esc_html( $dinkycal_view['venue_address'] ); ?><?php endif; ?></dd>
 				<?php endif; ?>
-				<?php if ( '' !== $dinkycal_view['performers'] ) : ?>
-					<dt><?php esc_html_e( 'With', 'dinkycal' ); ?></dt>
-					<dd><?php echo esc_html( $dinkycal_view['performers'] ); ?></dd>
-				<?php endif; ?>
-				<?php if ( '' !== $dinkycal_view['price'] ) : ?>
-					<dt><?php esc_html_e( 'Admission', 'dinkycal' ); ?></dt>
-					<dd><?php echo esc_html( $dinkycal_view['price'] ); ?></dd>
-				<?php endif; ?>
 				<?php if ( array() !== $context['links'] ) : ?>
 					<dt><?php esc_html_e( 'Info', 'dinkycal' ); ?></dt>
 					<dd>
@@ -129,9 +120,6 @@ $dinkycal_lead = array_filter( array( $dinkycal_view['start_text'], $dinkycal_vi
 			<h2><?php esc_html_e( 'Join in', 'dinkycal' ); ?></h2>
 			<?php if ( null !== $context['calendar'] ) : ?>
 				<a class="dinkycal-btn" href="<?php echo esc_url( $context['calendar']['url'] ); ?>"<?php echo $dinkycal_calendar_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped when built. ?>><?php esc_html_e( 'Add to calendar', 'dinkycal' ); ?></a>
-			<?php endif; ?>
-			<?php if ( null !== $context['ticket'] ) : ?>
-				<a class="dinkycal-btn dinkycal-btn--primary" rel="noopener" href="<?php echo esc_url( $context['ticket']['url'] ); ?>"><?php echo esc_html( $context['ticket']['label'] ); ?></a>
 			<?php endif; ?>
 			<a class="dinkycal-back" href="<?php echo esc_url( $context['archive_url'] ); ?>"><?php esc_html_e( '← All events', 'dinkycal' ); ?></a>
 		</aside>

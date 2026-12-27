@@ -23,16 +23,13 @@ test('the list links to the detail page, which shows only what is filled', async
     await expect(page.getByRole('heading', { level: 1, name: 'E2E Detail' })).toBeVisible();
 
     const facts = page.locator('.dinkycal-facts');
-    await expect(facts.locator('dt')).toHaveText(['Date', 'Time', 'Venue', 'With', 'Admission', 'Info']);
+    await expect(facts.locator('dt')).toHaveText(['Date', 'Time', 'Venue', 'Info']);
     await expect(facts).toContainText(/(19:30 – 22:00|7:30 pm – 10:00 pm)/); // follows the site's time format
     await expect(facts).toContainText('E2E Halle');
     await expect(facts).toContainText('Teststraße 1, 44801 Bochum');
-    await expect(facts).toContainText('Meesha, Axess & Maxxess');
-    await expect(facts).toContainText('€ 33,00 VVK · € 40,00 AK');
     await expect(facts.getByRole('link', { name: 'Organizer' })).toHaveAttribute('href', 'https://example.org/organizer');
     await expect(page.locator('.dinkycal-event-description')).toContainText('Ambient and more.');
 
-    await expect(page.getByRole('link', { name: 'Tickets' })).toHaveAttribute('href', 'https://example.org/tickets');
     await expect(page.getByRole('link', { name: 'Find the venue on a map (OpenStreetMap)' })).toHaveAttribute('href', /openstreetmap\.org\/search\?query=E2E%20Halle/);
     await expect(page.getByRole('link', { name: '← All events' })).toHaveAttribute('href', /\/termine\/$/);
 

@@ -75,7 +75,7 @@ final class OpenGraph {
 	 * @param \WP_Post $post Event.
 	 */
 	public static function description( \WP_Post $post ): string {
-		$source = '' !== trim( $post->post_excerpt ) ? $post->post_excerpt : $post->post_content;
+		$source = $post->post_content;
 		$text   = trim( (string) preg_replace( '/\s+/u', ' ', IcalWriter::html_to_text( strip_shortcodes( $source ) ) ) );
 
 		return mb_strlen( $text ) > 200 ? rtrim( mb_substr( $text, 0, 199 ) ) . '…' : $text;

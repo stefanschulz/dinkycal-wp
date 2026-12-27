@@ -129,8 +129,6 @@ test('the single file contains exactly this event', async ({ request }) => {
     expect(text).toMatch(/DTSTART:\d{8}T193000\r\n/);
     expect(text).toMatch(/DTEND:\d{8}T220000\r\n/);
     expect(text).toContain('LOCATION:E2E Halle\\, Teststraße 1\\, 44801 Bochum');
-    expect(text).toContain('Admission: € 33\\,00 VVK · € 40\\,00 AK');
-    expect(text).toContain('Tickets: https://example.org/tickets');
     expect(text).toContain('Organizer: https://example.org/organizer');
 
     const viaQuery = await apiGet(request, '/termine/e2e-detail/?format=ics');
@@ -162,7 +160,6 @@ test('the detail page carries valid structured data and metadata', async ({ page
     expect(data.eventStatus).toBe('https://schema.org/EventScheduled');
     expect(data.eventAttendanceMode).toBe('https://schema.org/OfflineEventAttendanceMode');
     expect(data.location).toEqual({ '@type': 'Place', name: 'E2E Halle', address: 'Teststraße 1, 44801 Bochum' });
-    expect(data.performer).toEqual([{ '@type': 'PerformingGroup', name: 'Meesha, Axess & Maxxess' }]);
     expect(data.url).toMatch(/\/termine\/e2e-detail\/$/);
     expect(data.description).toBe('Ambient and more.');
     expect(data.offers).toBeUndefined();

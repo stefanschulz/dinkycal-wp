@@ -36,7 +36,7 @@ Block-Themes können außerdem die registrierten Block-Vorlagen `archive-dinkyca
 | `.timeline` / `.timeline li` | `.dinkycal-event-list` / `.dinkycal-event` |
 | `.timeline .d` | `.dinkycal-event-datebox` (mit `-day`, `-month`, `-year`) |
 | `.timeline h3` | `.dinkycal-event-title` |
-| `.timeline p` | `.dinkycal-event-date`, `.dinkycal-event-location`, `.dinkycal-event-performers` |
+| `.timeline p` | `.dinkycal-event-date`, `.dinkycal-event-location` |
 | `.timeline a.go` | `.dinkycal-event-details` |
 | `.pill`, `.pill.red` | `.dinkycal-badge--club`, `.dinkycal-badge--cancelled` (`--soldout`, `--changed`, `--postponed`) |
 | `.timeline li.cancelled` | `.dinkycal-event--cancelled` |
@@ -65,7 +65,6 @@ Modifier an `.dinkycal-event`: `--club`, `--cancelled`, `--soldout`, `--changed`
 | `dinkycal_jsonld` | Filter | schema.org-Daten der Detailseite |
 | `dinkycal_open_graph` | Filter | Open-Graph-Metadaten ein/aus |
 | `dinkycal_ics_description` | Filter | Beschreibung im Kalender |
-| `dinkycal_currency` | Filter | Währung des Eintrittsbetrags im JSON-LD (Standard `EUR`) |
 | `dinkycal_cache_ttl` | Filter | Sekunden bis zur nächsten Änderung der Anzeige (Mitternacht) |
 | `dinkycal_date_dependent_output` | Action | meldet datumsabhängige Ausgabe (Seiten-Cache) |
 | `dinkycal_after_import` | Action | nach einem echten Import |

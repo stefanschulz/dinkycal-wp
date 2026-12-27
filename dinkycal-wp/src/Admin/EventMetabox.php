@@ -1,6 +1,6 @@
 <?php
 /**
- * "Event details" metabox: form, saving and screen assets.
+ * Event form: tabs below the title, boxes in the sidebar, saving and screen assets.
  *
  * @package Dinkycal\WP
  */
@@ -20,7 +20,7 @@ use Dinkycal\WP\Tours\Tours;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Editing UI for the event fields (classic metabox, also shown below the content in the block editor).
+ * Editing UI for the event fields (classic edit screen).
  */
 final class EventMetabox {
 
@@ -33,22 +33,24 @@ final class EventMetabox {
 	 */
 	public function register(): void {
 		add_action( 'add_meta_boxes_' . EventPostType::NAME, array( $this, 'add_metabox' ) );
+		add_action( 'edit_form_after_title', array( $this, 'render' ) );
+		// The description sits inside a tab: WordPress's sticky toolbar (grey, for a full-page editor) does not fit there.
+		add_filter( 'wp_editor_expand', static fn ( bool $expand, string $type ): bool => EventPostType::NAME === $type ? false : $expand, 10, 2 );
 		add_action( 'save_post_' . EventPostType::NAME, array( $this, 'save' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 	}
 
 	/**
-	 * Add the metabox below the content.
+	 * Boxes of the right column. The other fields follow the title (see render()), with the description among them.
 	 */
 	public function add_metabox(): void {
-		add_meta_box(
-			'dinkycal_details',
-			__( 'Event details', 'dinkycal' ),
-			array( $this, 'render' ),
-			EventPostType::NAME,
-			'normal',
-			'high'
-		);
+		add_meta_box( 'dinkycal_category', __( 'Category', 'dinkycal' ), array( $this, 'render_classification' ), EventPostType::NAME, 'side', 'high' );
+		add_meta_box( 'dinkycal_notice', __( 'Notice', 'dinkycal' ), array( $this, 'render_notice' ), EventPostType::NAME, 'side', 'default' );
+		remove_meta_box( 'postcustom', EventPostType::NAME, 'normal' );
+		// The box only: the author is still recorded, and Quick Edit can change it.
+		remove_meta_box( 'authordiv', EventPostType::NAME, 'normal' );
+		// The editor is placed in the first tab instead.
+		remove_post_type_support( EventPostType::NAME, 'editor' );
 	}
 
 	/**
@@ -67,9 +69,7 @@ final class EventMetabox {
 			return;
 		}
 
-		$deps = $screen->is_block_editor() ? array( 'wp-data', 'wp-notices', 'wp-preferences' ) : array();
-
-		wp_enqueue_style( 'dinkycal-admin', DINKYCAL_URL . 'assets/css/admin.css', array(), self::asset_version( 'assets/css/admin.css' ) );
+				wp_enqueue_style( 'dinkycal-admin', DINKYCAL_URL . 'assets/css/admin.css', array(), self::asset_version( 'assets/css/admin.css' ) );
 		wp_enqueue_script( 'dinkycal-venue-picker', DINKYCAL_URL . 'assets/js/venue-picker.js', array(), self::asset_version( 'assets/js/venue-picker.js' ), true );
 		wp_localize_script(
 			'dinkycal-venue-picker',
@@ -84,13 +84,11 @@ final class EventMetabox {
 				'needName'  => __( 'Please enter a name for the venue.', 'dinkycal' ),
 			)
 		);
-		wp_enqueue_script( 'dinkycal-admin-event', DINKYCAL_URL . 'assets/js/admin-event.js', $deps, self::asset_version( 'assets/js/admin-event.js' ), true );
+		wp_enqueue_script( 'dinkycal-admin-event', DINKYCAL_URL . 'assets/js/admin-event.js', array(), self::asset_version( 'assets/js/admin-event.js' ), true );
 		wp_localize_script(
 			'dinkycal-admin-event',
 			'dinkycalEvent',
 			array(
-				'maxLinks'      => Fields::MAX_LINKS,
-				'blockEditor'   => $screen->is_block_editor(),
 				'cancelledHint' => __( 'The event stays visible and is marked as cancelled.', 'dinkycal' ),
 			)
 		);
@@ -108,28 +106,48 @@ final class EventMetabox {
 	}
 
 	/**
-	 * Render the metabox.
+	 * Tabs below the title: details with the description, venue, tour.
 	 *
 	 * @param \WP_Post $post Event.
 	 */
 	public function render( \WP_Post $post ): void {
+		if ( EventPostType::NAME !== $post->post_type ) {
+			return;
+		}
+
 		$meta = EventMeta::get( $post->ID );
+		$tabs = array(
+			'details' => __( 'Details', 'dinkycal' ),
+			'venue'   => __( 'Venue', 'dinkycal' ),
+			'tour'    => __( 'Tour', 'dinkycal' ),
+		);
 
 		wp_nonce_field( self::NONCE_ACTION, self::NONCE_FIELD );
 
-		echo '<div class="dinkycal-fields">';
+		echo '<div class="dinkycal-box"><nav class="nav-tab-wrapper" data-dinkycal-tabs>';
+
+		foreach ( $tabs as $id => $label ) {
+			printf( '<a class="nav-tab" id="dinkycal-tabname-%1$s" href="#dinkycal-tab-%1$s">%2$s</a>', esc_attr( $id ), esc_html( $label ) );
+		}
+
+		echo '</nav><div class="dinkycal-fields">';
+
+		echo '<div class="dinkycal-tab" id="dinkycal-tab-details">';
 		echo '<p class="description">' . esc_html__( 'The publication date in the sidebar is not the date of the event. Enter the date of the event here.', 'dinkycal' ) . '</p>';
-
 		$this->render_when( $meta );
-		$this->render_where( $meta );
-		$this->render_who( $meta );
-		$this->render_tickets( $meta );
 		$this->render_links( $meta );
-		$this->render_classification( $post );
-		$this->render_notice( $meta );
-		$this->render_tour( $post, $meta );
-
+		$this->section_start( __( 'Description', 'dinkycal' ) );
+		wp_editor( $post->post_content, 'content', array( 'textarea_rows' => 12 ) );
+		$this->section_end();
 		echo '</div>';
+
+		echo '<div class="dinkycal-tab" id="dinkycal-tab-venue">';
+		$this->render_where( $meta );
+		echo '</div>';
+
+		echo '<div class="dinkycal-tab" id="dinkycal-tab-tour">';
+		$this->render_tour( $post, $meta );
+		echo '</div></div></div>';
 	}
 
 	/**
@@ -159,123 +177,52 @@ final class EventMetabox {
 
 		( new VenuePicker() )->render( self::FORM_KEY . '[venue_id]', (int) $meta['venue_id'], 'dinkycal-help-where' );
 
+		echo '<div data-dinkycal-free-venue>';
 		echo '<div class="dinkycal-row">';
 		$this->input( 'location', __( 'Venue name (free text)', 'dinkycal' ), 'text', (string) $meta['location'], array( 'maxlength' => '255' ) );
 		$this->input( 'address', __( 'Address (free text)', 'dinkycal' ), 'text', (string) $meta['address'], array( 'maxlength' => '255' ) );
 		echo '</div>';
 		echo '<p><button type="button" class="button" data-dinkycal-adopt-venue hidden>' . esc_html__( 'Use as venue', 'dinkycal' ) . '</button></p>';
+		echo '</div>';
 		$this->help( 'where', __( 'Reusing venues saves typing and avoids duplicates. The free text is only used if no venue is selected.', 'dinkycal' ) );
 		$this->section_end();
 	}
 
 	/**
-	 * Section "Who".
-	 *
-	 * @param array<string, mixed> $meta Event meta.
-	 */
-	private function render_who( array $meta ): void {
-		$this->section_start( __( 'Who', 'dinkycal' ) );
-		$this->input( 'performers', __( 'Performers', 'dinkycal' ), 'text', (string) $meta['performers'], array( 'maxlength' => '500' ) );
-		$this->help( 'performers', __( 'Artists or bands, separated by commas.', 'dinkycal' ) );
-		$this->section_end();
-	}
-
-	/**
-	 * Section "Admission and tickets".
-	 *
-	 * @param array<string, mixed> $meta Event meta.
-	 */
-	private function render_tickets( array $meta ): void {
-		$this->section_start( __( 'Admission and tickets', 'dinkycal' ) );
-		$this->input( 'price', __( 'Admission', 'dinkycal' ), 'text', (string) $meta['price'], array( 'maxlength' => '120' ) );
-		$this->input(
-			'price_amount',
-			__( 'Admission amount (optional)', 'dinkycal' ),
-			'text',
-			(string) $meta['price_amount'],
-			array(
-				'maxlength' => '10',
-				'inputmode' => 'decimal',
-			)
-		);
-		$this->help( 'amount', __( 'A number such as 15 or 15,50 (0 = free). Visitors read the text above; the amount is only for search engines.', 'dinkycal' ) );
-		echo '<div class="dinkycal-row">';
-		$this->input( 'ticket_label', __( 'Main button label', 'dinkycal' ), 'text', (string) $meta['ticket_label'], array( 'maxlength' => '60' ) );
-		$this->input( 'ticket_url', __( 'Main button link', 'dinkycal' ), 'text', (string) $meta['ticket_url'], array( 'inputmode' => 'url' ) );
-		echo '</div>';
-		$this->help( 'tickets', __( 'For example "Tickets" with a link, or "Registration" with mailto:name@example.org', 'dinkycal' ) );
-		$this->section_end();
-	}
-
-	/**
-	 * Section "More links" (repeatable rows).
+	 * Section "Link".
 	 *
 	 * @param array<string, mixed> $meta Event meta.
 	 */
 	private function render_links( array $meta ): void {
 		/** @var list<array{label: string, url: string}> $links */
 		$links = $meta['links'];
-		$rows  = $links;
+		$name  = self::FORM_KEY . '[links][0]';
 
-		// Always offer one empty row (more via the button; without JavaScript two empty rows).
-		$empty_rows = count( $rows ) < Fields::MAX_LINKS ? 1 : 0;
-
-		for ( $i = 0; $i < $empty_rows; $i++ ) {
-			$rows[] = array(
-				'label' => '',
-				'url'   => '',
-			);
-		}
-
-		$this->section_start( __( 'More links', 'dinkycal' ) );
-		echo '<div class="dinkycal-links" data-dinkycal-links>';
-
-		foreach ( $rows as $index => $row ) {
-			$this->link_row( (string) $index, $row['label'], $row['url'] );
-		}
-
-		echo '</div>';
-		echo '<template id="dinkycal-link-template">';
-		$this->link_row( '__INDEX__', '', '' );
-		echo '</template>';
-		echo '<p><button type="button" class="button" data-dinkycal-add-link hidden>' . esc_html__( 'Add another link', 'dinkycal' ) . '</button></p>';
-		$this->help( 'links', __( 'Organizer, artists, programme. Only http:// and https:// addresses.', 'dinkycal' ) );
-		$this->section_end();
-	}
-
-	/**
-	 * One link row.
-	 *
-	 * @param string $index Row index (or placeholder).
-	 * @param string $label Label.
-	 * @param string $url   URL.
-	 */
-	private function link_row( string $index, string $label, string $url ): void {
-		$name = self::FORM_KEY . '[links][' . $index . ']';
-
-		echo '<div class="dinkycal-link-row dinkycal-row">';
+		$this->section_start( __( 'Link', 'dinkycal' ) );
+		echo '<div class="dinkycal-row">';
 		printf(
 			'<p class="dinkycal-field"><label>%1$s<input type="text" name="%2$s[label]" value="%3$s" maxlength="100"></label></p>',
 			esc_html__( 'Link label', 'dinkycal' ),
 			esc_attr( $name ),
-			esc_attr( $label )
+			esc_attr( $links[0]['label'] ?? '' )
 		);
 		printf(
 			'<p class="dinkycal-field"><label>%1$s<input type="text" inputmode="url" name="%2$s[url]" value="%3$s"></label></p>',
 			esc_html__( 'Link address', 'dinkycal' ),
 			esc_attr( $name ),
-			esc_attr( $url )
+			esc_attr( $links[0]['url'] ?? '' )
 		);
-		echo '<p class="dinkycal-field dinkycal-remove" hidden><button type="button" class="button-link button-link-delete" data-dinkycal-remove-link>' . esc_html__( 'Remove', 'dinkycal' ) . '</button></p>';
 		echo '</div>';
+		$this->help( 'links', __( 'Organizer, artists, programme or tickets. Only http:// and https:// addresses.', 'dinkycal' ) );
+		$this->section_end();
 	}
 
 	/**
-	 * Section "Classification".
+	 * Box "Category".
 	 *
 	 * @param \WP_Post $post Event.
 	 */
-	private function render_classification( \WP_Post $post ): void {
+	public function render_classification( \WP_Post $post ): void {
 		$terms    = get_terms(
 			array(
 				'taxonomy'   => CategoryTaxonomy::NAME,
@@ -285,7 +232,7 @@ final class EventMetabox {
 		$assigned = wp_get_object_terms( $post->ID, CategoryTaxonomy::NAME, array( 'fields' => 'ids' ) );
 		$current  = is_array( $assigned ) && isset( $assigned[0] ) ? (int) $assigned[0] : 0;
 
-		$this->section_start( __( 'Classification', 'dinkycal' ) );
+		echo '<div class="dinkycal-fields">';
 
 		echo '<p class="dinkycal-field"><label for="dinkycal-category">' . esc_html__( 'Category *', 'dinkycal' ) . '</label>';
 		echo '<select id="dinkycal-category" name="' . esc_attr( self::FORM_KEY ) . '[category]" aria-required="true">';
@@ -304,17 +251,19 @@ final class EventMetabox {
 
 		echo '</select></p>';
 
-		$this->help( 'tags', __( 'Tags (for example "Club" or "Open air") are entered in the "Tags" box next to the editor.', 'dinkycal' ) );
-		$this->section_end();
+		$this->help( 'tags', __( 'Tags (for example "Club" or "Open air") are entered in the "Tags" box.', 'dinkycal' ) );
+		echo '</div>';
 	}
 
 	/**
 	 * Section "Notice".
 	 *
-	 * @param array<string, mixed> $meta Event meta.
+	 * @param \WP_Post $post Event.
 	 */
-	private function render_notice( array $meta ): void {
-		$this->section_start( __( 'Notice', 'dinkycal' ) );
+	public function render_notice( \WP_Post $post ): void {
+		$meta = EventMeta::get( $post->ID );
+
+		echo '<div class="dinkycal-fields">';
 
 		echo '<p class="dinkycal-field"><label for="dinkycal-notice">' . esc_html__( 'Notice for visitors', 'dinkycal' ) . '</label>';
 		echo '<select id="dinkycal-notice" name="' . esc_attr( self::FORM_KEY ) . '[notice]" aria-describedby="dinkycal-help-notice" data-dinkycal-notice>';
@@ -335,7 +284,7 @@ final class EventMetabox {
 		$this->input( 'notice_text', __( 'Own notice text (optional)', 'dinkycal' ), 'text', (string) $meta['notice_text'], array( 'maxlength' => '100' ) );
 		echo '</div>';
 		$this->help( 'notice', __( 'The event stays visible, with a coloured notice.', 'dinkycal' ) );
-		$this->section_end();
+		echo '</div>';
 	}
 
 	/**
@@ -431,7 +380,7 @@ final class EventMetabox {
 
 		$raw = array();
 
-		foreach ( array( 'date_from', 'date_to', 'time_from', 'time_to', 'venue_id', 'location', 'address', 'performers', 'price', 'price_amount', 'ticket_label', 'ticket_url', 'links', 'notice', 'notice_text' ) as $field ) {
+		foreach ( array( 'date_from', 'date_to', 'time_from', 'time_to', 'venue_id', 'location', 'address', 'links', 'notice', 'notice_text' ) as $field ) {
 			$raw[ $field ] = $form[ $field ] ?? ( 'links' === $field ? array() : '' );
 		}
 

@@ -35,9 +35,6 @@ $dinkycal_heading = ! empty( $dinkycal_config['standalone'] ) ? 'h' . (int) ( $d
 		<?php if ( '' !== $dinkycal_view['venue_title'] ) : ?>
 			<p class="dinkycal-event-location"><span class="dinkycal-event-venue"><?php echo esc_html( $dinkycal_view['venue_title'] ); ?></span></p>
 		<?php endif; ?>
-		<?php if ( ! empty( $dinkycal_config['show_performers'] ) && '' !== $dinkycal_view['performers'] ) : ?>
-			<p class="dinkycal-event-performers"><?php echo esc_html( $dinkycal_view['performers'] ); ?></p>
-		<?php endif; ?>
 		<?php if ( ! empty( $dinkycal_config['show_details_link'] ) ) : ?>
 			<p class="dinkycal-event-more"><a class="dinkycal-event-details" href="<?php echo esc_url( $dinkycal_view['url'] ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: event title */ __( 'Details: %s', 'dinkycal' ), $dinkycal_view['title'] ) ); ?>"><?php esc_html_e( 'Info →', 'dinkycal' ); ?></a></p>
 		<?php endif; ?>

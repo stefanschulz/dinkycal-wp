@@ -10,23 +10,15 @@ const TITLE = 'E2E Grillfest';
 test.beforeAll(() => cleanupEvents());
 test.afterAll(() => cleanupEvents());
 
-test('an event gets the club tag in the Tags panel and shows the pill', async ({ page }) => {
+test('an event gets the club tag in the Tags box and shows the pill', async ({ page }) => {
     await loginAsAdmin(page);
     await openNewEvent(page);
     await setTitle(page, TITLE);
     await page.fill('#dinkycal-date_from', '2027-08-14');
     await page.selectOption('#dinkycal-category', { label: 'Club' });
 
-    // The Tags panel sits in the document settings sidebar (WordPress 7: "Tags" token field).
-    const panel = page.getByRole('button', { name: 'Tags', exact: true });
-    if ((await panel.getAttribute('aria-expanded')) === 'false') {
-        await panel.click();
-    }
-    const field = page.getByRole('combobox', { name: 'Add new Tag' }).or(page.getByLabel('Add new tag')).first();
-    await field.fill('Club');
-    await field.press('Enter');
-    await field.fill('Open air');
-    await field.press('Enter');
+    await page.fill('#new-tag-dinkycal_tag', 'Club, Open air');
+    await page.locator('#dinkycal_tag .tagadd').click();
 
     await publish(page);
 

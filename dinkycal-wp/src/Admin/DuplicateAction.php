@@ -90,7 +90,6 @@ final class DuplicateAction {
 					'post_status'  => 'draft',
 					'post_title'   => $source->post_title,
 					'post_content' => $source->post_content,
-					'post_excerpt' => $source->post_excerpt,
 					'post_author'  => get_current_user_id(),
 				)
 			),

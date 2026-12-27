@@ -2,18 +2,23 @@
 
 ## Unreleased
 
-Tags on past events now lead to the archive, and map positions of venues survive the exchange with DinkyCal for Joomla. Venues get a stored map picture, shown on the event page instead of the map loaded on click.
+Events and venues have simpler forms; performers, admission and the ticket button are gone, and events keep one link. Venues get a stored map picture, and tags on past events lead to the archive.
 
 ### Added
+- The handbook is also available in English and follows the language of the user.
 - Venues keep position and map picture from imports and export them again.
 - Venue form: find the address, set the marker and take the map picture.
 - The event page shows the stored map picture and links to the stored position.
 
 ### Changed
+- Events and venues use the classic edit screen instead of blocks: event fields in tabs (details, venue, tour), category and notice in the sidebar.
+- The venue field opens a list to browse and narrows it while typing; free text is only shown without a venue.
 - Deleting a category now warns how many published events are left without one.
-- The REST API refuses to publish an event without date or category (the editor is unaffected).
+- The REST API refuses to publish an event without date or category.
 
 ### Removed
+- The "Excerpt" box of events; previews and search use the description.
+- Performers, admission, admission amount and the main button; an event has one link. Values stored before are no longer shown.
 - The map that loaded after a click; the setting now offers picture and link, or link only.
 
 ### Fixed

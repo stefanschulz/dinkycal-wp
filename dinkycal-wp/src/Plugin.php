@@ -80,6 +80,13 @@ final class Plugin {
 
 		add_action( 'init', array( new EventMeta(), 'register' ) );
 		add_action( 'init', array( new VenueMeta(), 'register' ) );
+		// Events and venues are forms; the exchange format does not carry blocks.
+		add_filter(
+			'use_block_editor_for_post_type',
+			static fn ( bool $enabled, string $type ): bool => in_array( $type, array( EventPostType::NAME, VenuePostType::NAME ), true ) ? false : $enabled,
+			10,
+			2
+		);
 		( new Search() )->register();
 		( new VenueTrash() )->register();
 		( new Position() )->register();

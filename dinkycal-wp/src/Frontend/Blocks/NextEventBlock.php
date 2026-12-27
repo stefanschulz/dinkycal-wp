@@ -24,7 +24,6 @@ final class NextEventBlock {
 		'category'        => 'category',
 		'clubOnly'        => 'club',
 		'tag'             => 'tag',
-		'showPerformers'  => 'show_performers',
 		'showDetailsLink' => 'show_details_link',
 		'headingLevel'    => 'heading_level',
 	);

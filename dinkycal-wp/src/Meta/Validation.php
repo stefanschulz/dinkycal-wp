@@ -21,13 +21,10 @@ final class Validation {
 	public const LEVEL_WARNING = 'warning';
 
 	private const MAX_LENGTHS = array(
-		'location'     => 255,
-		'address'      => 255,
-		'performers'   => 500,
-		'price'        => 120,
-		'ticket_label' => 60,
-		'notice_text'  => 100,
-		'source_id'    => 191,
+		'location'    => 255,
+		'address'     => 255,
+		'notice_text' => 100,
+		'source_id'   => 191,
 	);
 
 	private const MAX_URL_LENGTH   = 500;
@@ -118,7 +115,7 @@ final class Validation {
 			$values['venue_id'] = $venue_id;
 		}
 
-		foreach ( array( 'location', 'address', 'performers', 'price', 'ticket_label', 'notice_text', 'source_id' ) as $field ) {
+		foreach ( array( 'location', 'address', 'notice_text', 'source_id' ) as $field ) {
 			if ( array_key_exists( $field, $raw ) ) {
 				$values[ $field ] = self::text( $raw[ $field ], self::MAX_LENGTHS[ $field ] );
 			}
@@ -134,35 +131,13 @@ final class Validation {
 			}
 		}
 
-		// URLs.
-		if ( array_key_exists( 'ticket_url', $raw ) ) {
-			$url = self::url( $raw['ticket_url'], true );
-
-			if ( '' === $url && '' !== trim( self::to_string( $raw['ticket_url'] ) ) ) {
-				$add( self::LEVEL_WARNING, __( 'The ticket link must start with http://, https:// or mailto: and was removed.', 'dinkycal' ) );
-			}
-
-			$values['ticket_url'] = $url;
-		}
-
 		if ( array_key_exists( 'links', $raw ) ) {
 			$dropped         = false;
 			$values['links'] = self::links( $raw['links'], $dropped );
 
 			if ( $dropped ) {
-				$add( self::LEVEL_WARNING, __( 'Some info links were removed: only http:// and https:// addresses are allowed (at most 8 links).', 'dinkycal' ) );
+				$add( self::LEVEL_WARNING, __( 'The link was removed or shortened to one: only one http:// or https:// address is allowed.', 'dinkycal' ) );
 			}
-		}
-
-		// Numeric admission for structured data (`offers`).
-		if ( array_key_exists( 'price_amount', $raw ) ) {
-			$amount = self::amount( $raw['price_amount'] );
-
-			if ( '' === $amount && '' !== trim( self::to_string( $raw['price_amount'] ) ) ) {
-				$add( self::LEVEL_WARNING, __( 'The admission amount is not a number such as 15 or 15,50 and was removed.', 'dinkycal' ) );
-			}
-
-			$values['price_amount'] = $amount;
 		}
 
 		// Enums.
@@ -198,8 +173,6 @@ final class Validation {
 				return self::time( $value );
 			case 'venue_id':
 				return absint( $value );
-			case 'ticket_url':
-				return self::url( $value, true );
 			case 'links':
 				$dropped = false;
 				return self::encode_links( self::links( self::decode_links( $value ), $dropped ) );
@@ -207,8 +180,6 @@ final class Validation {
 				return Notice::is_valid( $value ) ? (string) $value : '';
 			case 'tour':
 				return self::tour( $value );
-			case 'price_amount':
-				return self::amount( $value );
 			default:
 				return self::text( $value, self::MAX_LENGTHS[ $field ] ?? 255 );
 		}
@@ -338,32 +309,6 @@ final class Validation {
 		}
 
 		return $links;
-	}
-
-	/**
-	 * A price as a decimal string with two places ("15.50"), or an empty string when it is not a plain amount.
-	 * Accepts "15", "15,5", "15.50", "€ 15,00", "1.234,50"; 0 means free; at most 99999.99.
-	 *
-	 * @param mixed $value Raw value.
-	 */
-	public static function amount( mixed $value ): string {
-		$text = trim( str_replace( array( '€', 'EUR', 'eur', ' ', "\xc2\xa0" ), '', self::to_string( $value ) ) );
-
-		if ( '' === $text ) {
-			return '';
-		}
-
-		if ( str_contains( $text, ',' ) ) {
-			// "1.234,50": dots are thousands separators, the comma is the decimal separator.
-			$text = str_replace( '.', '', $text );
-			$text = str_replace( ',', '.', $text );
-		}
-
-		if ( 1 !== preg_match( '/^\d{1,5}(\.\d{1,2})?$/', $text ) ) {
-			return '';
-		}
-
-		return number_format( (float) $text, 2, '.', '' );
 	}
 
 	/**

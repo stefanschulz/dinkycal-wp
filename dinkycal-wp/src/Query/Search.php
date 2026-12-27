@@ -1,6 +1,6 @@
 <?php
 /**
- * Event search: title, description, free-text location, performers and venue title; every word must match.
+ * Event search: title, description, free-text location and venue title; every word must match.
  *
  * @package Dinkycal\WP
  */
@@ -94,11 +94,10 @@ final class Search {
 			$parts[] = $wpdb->prepare(
 				"( {$wpdb->posts}.post_title LIKE %s
 					OR {$wpdb->posts}.post_content LIKE %s
-					OR {$wpdb->posts}.post_excerpt LIKE %s
 					OR EXISTS (
 						SELECT 1 FROM {$wpdb->postmeta} pm_loc
 						WHERE pm_loc.post_id = {$wpdb->posts}.ID
-						AND pm_loc.meta_key IN (%s, %s, %s)
+						AND pm_loc.meta_key IN (%s, %s)
 						AND pm_loc.meta_value LIKE %s
 					)
 					OR EXISTS (
@@ -112,10 +111,8 @@ final class Search {
 				)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 				$like,
 				$like,
-				$like,
 				Fields::key( 'location' ),
 				Fields::key( 'address' ),
-				Fields::key( 'performers' ),
 				$like,
 				Fields::key( 'venue_id' ),
 				VenuePostType::NAME,

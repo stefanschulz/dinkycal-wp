@@ -570,18 +570,6 @@ final class Importer {
 			}
 		}
 
-		$ticket_label = '';
-		$ticket_url   = '';
-
-		if ( isset( $ext['ticket'] ) && is_array( $ext['ticket'] ) ) {
-			$ticket_url   = Validation::url( $this->str( $ext['ticket']['url'] ?? '' ), true );
-			$ticket_label = Validation::text( $ext['ticket']['label'] ?? '', 60 );
-
-			if ( '' === $ticket_url && '' !== trim( $this->str( $ext['ticket']['url'] ?? '' ) ) ) {
-				$this->warn( $result, 'link_dropped', $id, $title, $this->str( $ext['ticket']['url'] ) );
-			}
-		}
-
 		// Notice: the extension carries the original type (e.g. "postponed" that DinkyCal shows as "changed").
 		$notice     = $this->str( $row['notice'] ?? '' );
 		$ext_notice = $this->str( $ext['notice'] ?? '' );
@@ -631,23 +619,18 @@ final class Importer {
 
 		$state  = $this->post_status( $row['published'] ?? 0 );
 		$values = array(
-			'date_from'    => $date_from,
-			'date_to'      => $date_to,
-			'time_from'    => $time_from,
-			'time_to'      => $time_to,
-			'venue_id'     => $venue_id,
-			'location'     => $venue_id > 0 ? '' : $location,
-			'address'      => $venue_id > 0 ? '' : $address,
-			'performers'   => Validation::text( $ext['performers'] ?? '', 500 ),
-			'price'        => Validation::text( $ext['price'] ?? '', 120 ),
-			'price_amount' => Validation::amount( $ext['price_amount'] ?? '' ),
-			'ticket_label' => $ticket_label,
-			'ticket_url'   => $ticket_url,
-			'links'        => $links,
-			'notice'       => $notice,
-			'notice_text'  => $notice_text,
-			'tour'         => $tour,
-			'source_id'    => $this->source . ':' . $id,
+			'date_from'   => $date_from,
+			'date_to'     => $date_to,
+			'time_from'   => $time_from,
+			'time_to'     => $time_to,
+			'venue_id'    => $venue_id,
+			'location'    => $venue_id > 0 ? '' : $location,
+			'address'     => $venue_id > 0 ? '' : $address,
+			'links'       => $links,
+			'notice'      => $notice,
+			'notice_text' => $notice_text,
+			'tour'        => $tour,
+			'source_id'   => $this->source . ':' . $id,
 		);
 
 		$image = $this->plan_image( $this->str( $row['image'] ?? '' ), $id, $title, $archive, $dry_run, $result );

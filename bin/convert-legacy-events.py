@@ -194,18 +194,26 @@ def convert(pages, problems):
                         problems.append(('unknown label kept in the description', '%s: %s' % (parsed['title'], label)))
             description = ''.join('<p>%s</p>' % html.escape(p).replace('\n', '<br>') for p in paragraphs)
 
-            price = ''
+            # An event has one link: the registration or ticket page, otherwise the first web address. Performers,
+            # admission and further addresses stay readable in the description.
+            found = ([(ticket['label'], ticket['url'])] if ticket else []) + links
+            main_link = next((link for link in found if link[1].lower().startswith(('http://', 'https://'))), None)
+            facts = []
+            if fields.get('mit'):
+                facts.append('<p>Mit: %s</p>' % html.escape('; '.join(text_of(f) for f in fields['mit'])))
             if 'eintritt' in fields:
-                price = '; '.join(text_of(f) for f in fields['eintritt'])
-            performers = '; '.join(text_of(f) for f in fields.get('mit', []))
+                facts.append('<p>Eintritt: %s</p>' % html.escape('; '.join(text_of(f) for f in fields['eintritt'])))
+            others = ['<p>%s: <a href="%s">%s</a></p>' % (html.escape(label or 'Link'), html.escape(url), html.escape(re.sub(r'^mailto:', '', url)))
+                      for label, url in found if main_link is None or url != main_link[1]]
+            description = ''.join(facts) + description + ''.join(others)
 
             events.append({
                 'id': len(events) + 1, 'title': parsed['title'], 'alias': '', 'category_id': None, 'venue_id': venue_id,
                 'date_from': date_from, 'date_to': date_to, 'time_from': time_from, 'time_to': time_to,
                 'description': description, 'image': '', 'location': location, 'address': '',
-                'link': links[0][1] if links else '', 'notice': 'cancelled' if cancelled or parsed['title_cancelled'] else '', 'notice_text': '',
+                'link': main_link[1] if main_link else '', 'notice': 'cancelled' if cancelled or parsed['title_cancelled'] else '', 'notice_text': '',
                 'tour': '', 'published': 1, 'ordering': 0, 'created': None, 'modified': None,
-                'ext': {'performers': performers, 'price': price, 'ticket': ticket, 'links': [{'label': l, 'url': u} for l, u in links], 'club_event': parsed['club']},
+                'ext': {'links': [{'label': main_link[0], 'url': main_link[1]}] if main_link else [], 'club_event': parsed['club']},
                 '_source': page_name,
             })
     return venues, events

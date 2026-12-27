@@ -6,7 +6,7 @@
  *
  * @package Dinkycal\WP
  *
- * @var array<string, mixed> $context `view` (event view model, plus `performers_short`) and `config` (`label`, `heading_level`, ...).
+ * @var array<string, mixed> $context `view` (event view model) and `config` (`label`, `heading_level`, ...).
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -39,9 +39,6 @@ $dinkycal_label   = '' !== $dinkycal_config['label'] ? $dinkycal_config['label']
 		<?php endif; ?>
 		<?php if ( '' !== $dinkycal_view['venue_title'] ) : ?>
 			<p class="dinkycal-event-location"><span class="dinkycal-event-venue"><?php echo esc_html( $dinkycal_view['venue_title'] ); ?></span></p>
-		<?php endif; ?>
-		<?php if ( ! empty( $dinkycal_config['show_performers'] ) && '' !== $dinkycal_view['performers_short'] ) : ?>
-			<p class="dinkycal-event-performers"><?php echo esc_html( $dinkycal_view['performers_short'] ); ?></p>
 		<?php endif; ?>
 		<?php if ( ! empty( $dinkycal_config['show_details_link'] ) ) : ?>
 			<p class="dinkycal-next-more"><a class="dinkycal-btn dinkycal-event-details" href="<?php echo esc_url( $dinkycal_view['url'] ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: event title */ __( 'Details: %s', 'dinkycal' ), $dinkycal_view['title'] ) ); ?>"><?php esc_html_e( 'Details', 'dinkycal' ); ?></a></p>

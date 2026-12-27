@@ -114,3 +114,74 @@
 .dinkycal-venue-map-canvas {
 	height: 340px;
 }
+
+/* Form below the title: tabs and fields. */
+.dinkycal-box {
+	margin: 16px 0;
+}
+
+.dinkycal-box > .nav-tab-wrapper {
+	margin-bottom: 0;
+	padding-bottom: 0;
+}
+
+.dinkycal-box > .dinkycal-fields {
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	padding: 12px 16px;
+}
+
+.dinkycal-box > .nav-tab-wrapper + .dinkycal-fields {
+	border-top: 0;
+}
+
+#side-sortables .dinkycal-fields select {
+	min-width: 0;
+	width: 100%;
+}
+
+.dinkycal-combobox {
+	max-width: 40em;
+	position: relative;
+}
+
+.dinkycal-combobox input[type="text"] {
+	width: 100%;
+}
+
+.dinkycal-combobox [role="listbox"] {
+	background: #fff;
+	border: 1px solid #8c8f94;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+	left: 0;
+	margin: 0;
+	max-height: 18em;
+	overflow-y: auto;
+	position: absolute;
+	right: 0;
+	z-index: 100;
+}
+
+.dinkycal-combobox [role="option"] {
+	cursor: pointer;
+	margin: 0;
+	padding: 6px 10px;
+}
+
+.dinkycal-combobox [role="option"]:hover,
+.dinkycal-combobox [role="option"][aria-selected="true"] {
+	background: #2271b1;
+	color: #fff;
+}
+
+/* Inputs inside their label: the text stands above, like with the other fields. */
+.dinkycal-fields .dinkycal-field label > input[type="text"] {
+	display: block;
+	margin-top: 0.25em;
+}
+
+/* WordPress colours the tool row of the post editor like the page behind it: here it is a white box. */
+.dinkycal-box #wp-content-editor-tools {
+	background: transparent;
+	padding-top: 0;
+}

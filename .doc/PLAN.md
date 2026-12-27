@@ -30,6 +30,8 @@ Die Spec steht; die folgenden Punkte sind **Anpassungen aus dem Auftrag** (Struk
 | A12 | Tag-Filter | nicht vorgesehen (`04`) | Parameter `schlagwort` und Auswahlfeld in der Liste, Pillen verlinken auf die Tag-Seite (`tag` belegt WordPress selbst) | Abgleich mit DinkyCal J!, Auftraggeber 2026-12-24 |
 | A13 | Kategorie | freiwillig (`02`) | Pflicht beim Veröffentlichen (Formular, Schnell-/Mehrfachbearbeitung, Stapel „Veröffentlichen“); Import und schon veröffentlichte Termine bleiben unberührt | wie DinkyCal J! 1.5.5, Auftraggeber 2026-12-24 |
 | A14 | Karte | Link, optional Klick-Karte (`04`) | Gespeichertes Kartenbild am Ort mit Link (`map_mode`: `picture`, `link`, `off`); die Klick-Karte entfällt | Wie DinkyCal J! 1.8, Auftraggeber; keine Anfrage an Dritte beim Seitenaufruf |
+| A15 | Bearbeitung | Block-Editor mit Metaboxen | Klassische Ansicht für Termine und Orte; Terminfelder in Reitern wie DinkyCal J!, ein Ortsfeld zum Blättern und Suchen | Auftraggeber; Blöcke passen nicht zum Austauschformat |
+| A16 | Terminfelder | Mitwirkende, Eintritt, Hauptbutton, mehrere Links, Textauszug (`02`) | Entfallen; ein Link mit Beschriftung. Bereits gespeicherte Werte bleiben in der Datenbank, werden aber nicht ausgegeben | Auftraggeber: Felder wie DinkyCal J! |
 
 ## 3. Projektstruktur
 

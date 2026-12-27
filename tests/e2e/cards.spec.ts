@@ -25,7 +25,6 @@ test('the hero shows the next event that is not cancelled', async ({ page }) => 
     await expect(hero).toHaveCount(1);
     await expect(hero.locator('.dinkycal-next-label')).toHaveText('Next concert');
     await expect(hero.getByRole('heading', { level: 3 })).toHaveText('E2E Konzert A');
-    await expect(hero.locator('.dinkycal-event-performers')).toHaveText('Lunaar');
     await expect(hero.locator('.dinkycal-event-datebox')).toHaveAttribute('aria-hidden', 'true');
 
     await hero.getByRole('link', { name: 'Details: E2E Konzert A' }).click();
@@ -38,7 +37,6 @@ test('a chosen event is shown as a card with the chosen heading level', async ({
     const card = page.locator('.dinkycal-card');
     await expect(card).toHaveCount(1);
     await expect(card.getByRole('heading', { level: 2 })).toHaveText('E2E Detail');
-    await expect(card).toContainText('Meesha, Axess & Maxxess');
     await expect(card.getByRole('link', { name: 'Details: E2E Detail' })).toHaveAttribute('href', /\/termine\/e2e-detail\/$/);
 });
 

@@ -119,7 +119,7 @@ final class CardsTest extends IntegrationTestCase
     {
         $venue = $this->create_venue('Gasthaus Goeke', 'Josephinenstraße 65, 44807 Bochum');
         $this->create_event(
-            ['date_from' => '2026-12-05', 'time_from' => '10:30', 'venue_id' => (string) $venue, 'performers' => 'Meesha, Axess & Maxxess, Lunaar (Dirk Scussel), Another Band, Yet Another Band, And Many More'],
+            ['date_from' => '2026-12-05', 'time_from' => '10:30', 'venue_id' => (string) $venue],
             ['post_title' => '29. EM-Breakfast']
         );
 
@@ -133,8 +133,6 @@ final class CardsTest extends IntegrationTestCase
         $this->assertSame('29. EM-Breakfast', $xp->query('//h3[@class="dinkycal-event-title"]/a')->item(0)->textContent);
         $this->assertSame('Saturday, December 5, 2026, 10:30', $xp->query('//p[@class="dinkycal-event-date"]/time')->item(0)->textContent);
         $this->assertSame('Gasthaus Goeke', $xp->query('//p[@class="dinkycal-event-location"]')->item(0)->textContent);
-        $this->assertLessThanOrEqual(Cards::PERFORMERS_LENGTH, mb_strlen($xp->query('//p[@class="dinkycal-event-performers"]')->item(0)->textContent));
-        $this->assertStringEndsWith('…', $xp->query('//p[@class="dinkycal-event-performers"]')->item(0)->textContent);
 
         $button = $xp->query('//a[contains(@class,"dinkycal-event-details")]')->item(0);
         $this->assertSame('Details', $button->textContent);
@@ -144,16 +142,15 @@ final class CardsTest extends IntegrationTestCase
 
     public function testDefaultLabelOptionsAndHeadingLevel(): void
     {
-        $this->create_event(['date_from' => '2026-12-05', 'performers' => 'Lunaar'], ['post_title' => 'E']);
+        $this->create_event(['date_from' => '2026-12-05'], ['post_title' => 'E']);
 
         $html = Cards::next();
         $this->assertStringContainsString('Next event', $html);
         $this->assertStringContainsString('<h3 class="dinkycal-event-title">', $html);
 
-        $custom = Cards::next(['heading_level' => 2, 'show_details_link' => false, 'show_performers' => false]);
+        $custom = Cards::next(['heading_level' => 2, 'show_details_link' => false]);
         $this->assertStringContainsString('<h2 class="dinkycal-event-title">', $custom);
         $this->assertStringNotContainsString('dinkycal-event-details', $custom);
-        $this->assertStringNotContainsString('dinkycal-event-performers', $custom);
 
         $this->assertStringContainsString('<h5 ', Cards::next(['heading_level' => 99]), 'levels are limited to 2-5');
         $this->assertStringContainsString('<h2 ', Cards::next(['heading_level' => 0]));
@@ -176,7 +173,7 @@ final class CardsTest extends IntegrationTestCase
 
     public function testSingleEventCard(): void
     {
-        $id = $this->create_event(['date_from' => '2026-12-05', 'club_event' => true, 'notice' => 'cancelled', 'performers' => 'Lunaar'], ['post_title' => 'Chosen']);
+        $id = $this->create_event(['date_from' => '2026-12-05', 'club_event' => true, 'notice' => 'cancelled'], ['post_title' => 'Chosen']);
 
         $html = Cards::event($id);
         $xp   = $this->dom($html);
@@ -185,7 +182,6 @@ final class CardsTest extends IntegrationTestCase
         $this->assertStringContainsString('dinkycal-event--cancelled', $html);
         $this->assertSame('Chosen', $xp->query('//h3[@class="dinkycal-event-title"]/a')->item(0)->textContent);
         $this->assertSame(1, $xp->query('//a[@class="dinkycal-event-details"]')->length, 'the Info link is on by default for a single card');
-        $this->assertSame('Lunaar', $xp->query('//p[@class="dinkycal-event-performers"]')->item(0)->textContent);
     }
 
     public function testSingleEventNothingForEventsThatAreNotPublic(): void

@@ -85,13 +85,8 @@ final class ValidationTest extends IntegrationTestCase
         $this->assertSame('https://example.org/t', Validation::url('https://example.org/t'));
         $this->assertSame('', Validation::url('javascript:alert(1)'));
         $this->assertSame('', Validation::url('data:text/html,<script>alert(1)</script>'));
-        $this->assertSame('', Validation::url('mailto:a@example.org'), 'mailto is only for the ticket link');
-        $this->assertSame('mailto:a@example.org', Validation::url('mailto:a@example.org', true));
+        $this->assertSame('', Validation::url('mailto:a@example.org'));
         $this->assertSame('', Validation::url('ftp://example.org'));
-
-        $result = Validation::validate(['ticket_url' => 'javascript:alert(1)']);
-        $this->assertSame('', $result['values']['ticket_url']);
-        $this->assertCount(1, $result['messages']);
     }
 
     public function testLinksAreLimitedAndFiltered(): void
@@ -105,7 +100,7 @@ final class ValidationTest extends IntegrationTestCase
 
         $result = Validation::validate(['links' => $rows]);
 
-        $this->assertCount(8, $result['values']['links']);
+        $this->assertCount(1, $result['values']['links']);
         $this->assertSame('https://example.org/0', $result['values']['links'][0]['url']);
         $this->assertSame(['warning'], $this->messageLevels($result));
     }
@@ -113,13 +108,13 @@ final class ValidationTest extends IntegrationTestCase
     public function testTextsAreSanitizedAndCut(): void
     {
         $result = Validation::validate([
-            'performers' => '<b>Meesha</b> & friends',
-            'price'      => str_repeat('x', 300),
+            'notice_text' => '<b>Meesha</b> & friends',
+            'address'     => str_repeat('x', 300),
             'location'   => "Line one\nLine two",
         ]);
 
-        $this->assertSame('Meesha & friends', $result['values']['performers']);
-        $this->assertSame(120, mb_strlen($result['values']['price']));
+        $this->assertSame('Meesha & friends', $result['values']['notice_text']);
+        $this->assertSame(255, mb_strlen($result['values']['address']));
         $this->assertStringNotContainsString("\n", $result['values']['location']);
     }
 
@@ -159,20 +154,20 @@ final class ValidationTest extends IntegrationTestCase
 
     public function testOnlyProvidedFieldsAreProcessed(): void
     {
-        $result = Validation::validate(['price' => '12 €']);
+        $result = Validation::validate(['address' => 'Street 1']);
 
-        $this->assertSame(['price'], array_keys($result['values']));
+        $this->assertSame(['address'], array_keys($result['values']));
     }
 
     public function testDirectMetaWritesAreSanitizedToo(): void
     {
         $id = $this->create_event();
 
-        update_post_meta($id, '_dinkycal_ticket_url', 'javascript:alert(1)');
+        update_post_meta($id, '_dinkycal_links', '[{"label":"x","url":"javascript:alert(1)"}]');
         update_post_meta($id, '_dinkycal_notice', 'bogus');
         update_post_meta($id, '_dinkycal_date_from', 'not a date');
 
-        $this->assertSame('', get_post_meta($id, '_dinkycal_ticket_url', true));
+        $this->assertSame('', get_post_meta($id, '_dinkycal_links', true));
         $this->assertSame('', get_post_meta($id, '_dinkycal_notice', true));
         $this->assertSame('', get_post_meta($id, '_dinkycal_date_from', true));
     }

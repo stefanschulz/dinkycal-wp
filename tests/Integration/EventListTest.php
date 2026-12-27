@@ -225,7 +225,6 @@ final class EventListTest extends IntegrationTestCase
                 'date_from'  => '2026-12-05',
                 'time_from'  => '10:30',
                 'venue_id'   => (string) $venue,
-                'performers' => 'Lunaar',
                 'club_event' => true,
                 'links'      => [['label' => 'Venue', 'url' => 'https://example.org']],
                 'source_id'  => 'dinkycal:12',
@@ -247,7 +246,6 @@ final class EventListTest extends IntegrationTestCase
         $this->assertSame('2026-12-05', $meta['date_from']);
         $this->assertSame('10:30', $meta['time_from']);
         $this->assertSame($venue, $meta['venue_id']);
-        $this->assertSame('Lunaar', $meta['performers']);
         $this->assertTrue(Tags::is_club($copy), 'tags are copied');
         $this->assertCount(1, $meta['links']);
         $this->assertSame('', $meta['source_id'], 'the import source id is not copied');

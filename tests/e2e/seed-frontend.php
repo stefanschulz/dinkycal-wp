@@ -19,7 +19,7 @@ $dinkycal_events = array(
 );
 
 foreach ( $dinkycal_events as $dinkycal_event ) {
-	[ $dinkycal_title, $dinkycal_from, $dinkycal_to, $dinkycal_time, $dinkycal_performers, $dinkycal_category, $dinkycal_notice, $dinkycal_club ] = $dinkycal_event;
+	[ $dinkycal_title, $dinkycal_from, $dinkycal_to, $dinkycal_time, $dinkycal_location, $dinkycal_category, $dinkycal_notice, $dinkycal_club ] = $dinkycal_event;
 
 	$dinkycal_id = wp_insert_post(
 		array(
@@ -33,8 +33,8 @@ foreach ( $dinkycal_events as $dinkycal_event ) {
 	update_post_meta( $dinkycal_id, '_dinkycal_date_to', $dinkycal_day( $dinkycal_to ) );
 	update_post_meta( $dinkycal_id, '_dinkycal_time_from', $dinkycal_time );
 
-	if ( '' !== $dinkycal_performers ) {
-		update_post_meta( $dinkycal_id, '_dinkycal_performers', $dinkycal_performers );
+	if ( '' !== $dinkycal_location ) {
+		update_post_meta( $dinkycal_id, '_dinkycal_location', $dinkycal_location );
 	}
 
 	if ( '' !== $dinkycal_notice ) {
@@ -67,10 +67,6 @@ $dinkycal_meta = array(
 	'time_to'      => '22:00',
 	'location'     => 'E2E Halle',
 	'address'      => 'Teststraße 1, 44801 Bochum',
-	'performers'   => 'Meesha, Axess & Maxxess',
-	'price'        => '€ 33,00 VVK · € 40,00 AK',
-	'ticket_label' => 'Tickets',
-	'ticket_url'   => 'https://example.org/tickets',
 	'links'        => wp_json_encode( array( array( 'label' => 'Organizer', 'url' => 'https://example.org/organizer' ) ) ),
 );
 

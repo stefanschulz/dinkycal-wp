@@ -40,7 +40,7 @@ test('a similar venue triggers a duplicate warning but is saved', async ({ page 
     await page.fill('#dinkycal-venue-address', 'Elsewhere 1');
     await publish(page);
 
-    await expect(page.locator('.components-snackbar, .components-notice, .editor-notices').filter({ hasText: 'already exists' }).first()).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('.notice').filter({ hasText: 'already exists' }).first()).toBeVisible({ timeout: 15000 });
 
     await page.goto(`/wp-admin/edit.php?post_type=dinkycal_venue&s=${encodeURIComponent(PREFIX)}`);
     await expect(page.locator('#the-list tr', { hasText: VENUE + ' (DE)' })).toContainText('Published');
@@ -51,12 +51,15 @@ test('search the venue in the event form and select it', async ({ page }) => {
     await setTitle(page, PREFIX + 'Mit Ort');
     await page.fill('#dinkycal-date_from', '2027-05-01');
 
-    await page.fill('#dinkycal-venue_search', 'josephinen');
-    const select = page.locator('#dinkycal-venue_id');
-    await expect(select.locator('option')).toHaveCount(2); // "none" + the venue found by the start of its address
-    await select.selectOption({ label: `${VENUE} – ${ADDRESS}`.slice(0, 80) }).catch(async () => {
-        await select.selectOption({ index: 1 });
-    });
+    await page.locator('#dinkycal-tabname-venue').click();
+    const search = page.locator('#dinkycal-venue_search');
+    await search.click();
+    await expect(page.getByRole('option', { name: `${VENUE} – ` })).toBeVisible(); // browsing without typing
+    await search.fill('josephinen');
+    await expect(page.getByRole('listbox', { name: 'Venue' }).or(page.locator('#dinkycal-venue-list')).first().getByRole('option')).toHaveCount(2); // "none" + the venue found by part of its address
+    await search.press('Enter');
+    await expect(search).toHaveValue(new RegExp(VENUE));
+    await expect(page.locator('#dinkycal-location')).toBeHidden();
 
     await publish(page);
 
@@ -69,6 +72,8 @@ test('"Use as venue" reuses a venue with the same name and address and creates a
     await setTitle(page, PREFIX + 'Freitext');
     await page.fill('#dinkycal-date_from', '2027-06-01');
 
+    await page.locator('#dinkycal-tabname-venue').click();
+
     // Same name and address as the existing venue (different case/punctuation): reused.
     await page.fill('#dinkycal-location', VENUE.toLowerCase());
     await page.fill('#dinkycal-address', 'josephinenstraße 65 44807 bochum');
@@ -80,6 +85,8 @@ test('"Use as venue" reuses a venue with the same name and address and creates a
     const before = await page.locator('#dinkycal-venue_id option').count();
 
     // A new venue is created and selected.
+    await page.locator('#dinkycal-venue_search').click();
+    await page.locator('#dinkycal-venue-list [role="option"]').first().click(); // none
     await page.fill('#dinkycal-location', PREFIX + 'Neuer Ort');
     await page.fill('#dinkycal-address', 'Neustraße 1, Bochum');
     await page.getByRole('button', { name: 'Use as venue' }).click();

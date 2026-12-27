@@ -89,16 +89,6 @@ final class JsonLd {
 			);
 		}
 
-		if ( '' !== $meta['performers'] ) {
-			// Not split at commas or "&": names like "Axess & Maxxess" would turn into wrong people.
-			$data['performer'] = array(
-				array(
-					'@type' => 'PerformingGroup',
-					'name'  => $meta['performers'],
-				),
-			);
-		}
-
 		$image = get_the_post_thumbnail_url( $post, 'full' );
 
 		if ( is_string( $image ) && '' !== $image ) {
@@ -112,28 +102,6 @@ final class JsonLd {
 				'@type' => 'Organization',
 				'name'  => wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ),
 				'url'   => home_url( '/' ),
-			);
-		}
-
-		// `offers` only from the numeric amount: a free-text price cannot become a valid offer (specification 05).
-		if ( '' !== $meta['price_amount'] ) {
-			/**
-			 * Filters the currency of the admission amount (ISO 4217).
-			 *
-			 * @param string $currency Currency code.
-			 */
-			$currency = (string) apply_filters( 'dinkycal_currency', 'EUR' );
-
-			$data['offers'] = array(
-				'@type'         => 'Offer',
-				'price'         => $meta['price_amount'],
-				'priceCurrency' => $currency,
-				'url'           => '' !== $meta['ticket_url'] && str_starts_with( $meta['ticket_url'], 'http' ) ? $meta['ticket_url'] : (string) get_permalink( $post ),
-				'availability'  => match ( (string) $meta['notice'] ) {
-					'soldout'   => 'https://schema.org/SoldOut',
-					'cancelled' => 'https://schema.org/Discontinued',
-					default     => 'https://schema.org/InStock',
-				},
 			);
 		}
 
@@ -217,7 +185,7 @@ final class JsonLd {
 	 * @param \WP_Post $post Event.
 	 */
 	private static function description( \WP_Post $post ): string {
-		$source = '' !== trim( $post->post_excerpt ) ? $post->post_excerpt : $post->post_content;
+		$source = $post->post_content;
 		$text   = trim( (string) preg_replace( '/\s+/u', ' ', IcalWriter::html_to_text( strip_shortcodes( $source ) ) ) );
 
 		if ( mb_strlen( $text ) <= self::DESCRIPTION_LENGTH ) {

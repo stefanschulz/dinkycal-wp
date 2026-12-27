@@ -51,17 +51,8 @@ export function ensureVenue(title: string, address: string): void {
     void address;
 }
 
-/** Close the block editor welcome guide if it shows up. */
-async function dismissWelcome(page: Page): Promise<void> {
-    const close = page.getByRole('dialog').getByRole('button', { name: 'Close' }).first();
-    if (await close.isVisible({ timeout: 4000 }).catch(() => false)) {
-        await close.click();
-    }
-}
-
 export async function openNewEvent(page: Page): Promise<void> {
     await page.goto('/wp-admin/post-new.php?post_type=dinkycal_event');
-    await dismissWelcome(page);
     await page.locator('#dinkycal-date_from').waitFor({ state: 'visible' });
     // A category is required for publishing.
     await page.selectOption('#dinkycal-category', { index: 1 });
@@ -69,35 +60,37 @@ export async function openNewEvent(page: Page): Promise<void> {
 
 export async function openNewVenue(page: Page): Promise<void> {
     await page.goto('/wp-admin/post-new.php?post_type=dinkycal_venue');
-    await dismissWelcome(page);
     await page.locator('#dinkycal-venue-address').waitFor({ state: 'visible' });
 }
 
 export async function setTitle(page: Page, title: string): Promise<void> {
-    // The editor renders the canvas either directly or in an iframe, depending on the theme/blocks used.
-    const direct = page.getByRole('textbox', { name: 'Add title' });
-    const heading = (await direct.count()) > 0 ? direct : page.frameLocator('iframe[name="editor-canvas"]').getByRole('textbox', { name: 'Add title' });
-    await heading.first().fill(title);
+    await page.locator('#title').fill(title);
 }
 
-/** Click through the block editor's Publish / Update flow. */
+/** Choose a venue the way an editor does: open the list, click the entry. */
+export async function chooseVenue(page: Page, name: string): Promise<void> {
+    await page.locator('#dinkycal-tabname-venue').click();
+    await page.locator('#dinkycal-venue_search').fill(name);
+    await page.getByRole('option', { name }).first().click();
+}
+
 export async function clickPublish(page: Page): Promise<void> {
-    await page.getByRole('button', { name: 'Publish', exact: true }).first().click();
-    const confirm = page.locator('.editor-post-publish-panel').getByRole('button', { name: 'Publish', exact: true });
-    if (await confirm.isVisible({ timeout: 3000 }).catch(() => false)) {
-        await confirm.click();
-    }
+    // WordPress drops the click while it is busy with a draft in the background: click until the form is sent.
+    await expect(async () => {
+        const sent = page.waitForRequest((request) => request.method() === 'POST' && request.url().endsWith('/wp-admin/post.php'), { timeout: 3000 });
+        await page.locator('#publish').click();
+        await sent;
+    }).toPass({ timeout: 20000 });
+    await page.waitForURL(/post\.php\?post=\d+&action=edit/);
 }
 
 export async function publish(page: Page): Promise<void> {
     await clickPublish(page);
-    await expect(page.locator('.components-snackbar, .editor-post-publish-panel__postpublish-header').first()).toBeVisible({ timeout: 15000 });
+    await expect(page.locator('#message').first()).toBeVisible({ timeout: 15000 });
 }
 
 export async function update(page: Page): Promise<void> {
-    // WordPress 7 labels the button "Save" for published posts; older versions say "Update".
-    await page.getByRole('button', { name: /^(Update|Save)$/ }).click();
-    await expect(page.locator('.components-snackbar').first()).toBeVisible({ timeout: 15000 });
+    await publish(page);
 }
 
 export async function listRow(page: Page, title: string, view = 'all') {

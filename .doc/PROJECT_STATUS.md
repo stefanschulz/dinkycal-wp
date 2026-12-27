@@ -227,3 +227,14 @@ Offen: gleiche Umsetzung in DinkyCal (Joomla) – bis dahin ignoriert Joomla `ta
 1. Offene manuelle Prüfungen: Skin im echten Schallwende-Theme, Laien-Test, ICS-Validator/Kalender-App, Rich-Results-Test (inkl. `offers`), Alt-Termine redaktionell prüfen, bevor sie importiert werden.
 2. Entscheidung: Gutenberg-Seitenleiste ja/nein.
 3. Release 1.0.0: Version anheben, ZIP bauen (`php build-package.php`), SHA-256 notieren.
+
+## Testdrehbuch (Abnahme)
+Eine Person ohne Vorkenntnisse löst ohne Hilfe, in unter 15 Minuten, mindestens 5 von 6 Aufgaben:
+1. „Lege den Termin ‚Sommerfest‘ am 18. Juli 2027, 15–20 Uhr im ‚Gasthaus Goeke‘ an und veröffentliche ihn.“
+2. „Verschiebe ihn auf den 25. Juli.“
+3. „Der Termin am 14. November fällt aus – kennzeichne das.“
+4. „Lege eine Kopie des EM-Breakfasts für das nächste Jahr an.“
+5. „Füge zum Phobos-Festival einen Link zum Kartenverkauf hinzu.“
+6. „Markiere das Grillfest als Vereinsveranstaltung.“
+
+Die Aufgaben 1–6 sind als automatisierte Tests in der echten Bearbeitungsansicht abgebildet (`tests/e2e/editor-tasks.spec.ts`); der Test mit einer realen Person steht noch aus.

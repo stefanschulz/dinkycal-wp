@@ -77,8 +77,6 @@ final class EventView {
 			'time_text'     => self::time_text( $time_from, $time_to ),
 			'venue_title'   => $venue_title,
 			'venue_address' => $venue_address,
-			'performers'    => $meta['performers'],
-			'price'         => $meta['price'],
 			'category'      => null !== $category ? $category->name : '',
 			'category_slug' => null !== $category ? $category->slug : '',
 			'club'          => array() !== $club_tag,

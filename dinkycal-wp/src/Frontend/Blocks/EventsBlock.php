@@ -31,7 +31,6 @@ final class EventsBlock {
 		'groupByMonth'    => 'group_by_month',
 		'showDetailsLink' => 'show_details_link',
 		'showImage'       => 'show_image',
-		'showPerformers'  => 'show_performers',
 		'layout'          => 'layout',
 		'archive'         => 'archive',
 	);

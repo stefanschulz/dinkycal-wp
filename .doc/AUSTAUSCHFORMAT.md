@@ -56,7 +56,9 @@ Standard beim Export aus DinkyCal WP: „verschoben“ wird „Programmänderung
 
 ## `ext` (Angaben ohne Entsprechung in DinkyCal Joomla)
 
-`performers`, `price`, `price_amount` (optional, Dezimalstring), `ticket` (`label`, `url`), `links` (Liste), `club_event` (Wahrheitswert, nur Rückwärtskompatibilität), `notice` (Originalart, z. B. `postponed`).
+`links` (Liste mit höchstens einem Eintrag: Beschriftung und Adresse), `club_event` (Wahrheitswert, nur Rückwärtskompatibilität), `notice` (Originalart, z. B. `postponed`).
+
+Ältere WP-Dateien mit `performers`, `price`, `price_amount` oder `ticket` werden gelesen, diese Angaben aber nicht übernommen.
 
 ## Offene Punkte mit DinkyCal J!
 

@@ -196,10 +196,6 @@ final class CalendarOutputTest extends IntegrationTestCase
                 'time_from'    => '10:30',
                 'time_to'      => '12:30',
                 'venue_id'     => (string) $venue,
-                'performers'   => 'Lunaar, Axess & Maxxess',
-                'price'        => 'free',
-                'ticket_label' => 'Registration',
-                'ticket_url'   => 'mailto:info@example.org',
                 'links'        => [['label' => 'Venue', 'url' => 'https://example.org']],
                 'notice'       => 'changed',
                 'notice_text'  => 'New hall',
@@ -220,9 +216,9 @@ final class CalendarOutputTest extends IntegrationTestCase
         $this->assertStringContainsString('UID:' . IcalEvent::uid($id), $text);
         $this->assertMatchesRegularExpression('/UID:dinkycal-' . $id . '@[^\r]+/', $text);
 
-        // Description: notice, performers, admission, text, ticket, links - separated by blank lines.
+        // Description: notice, text, link - separated by blank lines.
         $this->assertStringContainsString(
-            'DESCRIPTION:[New hall]\n\nWith: Lunaar\, Axess & Maxxess\n\nAdmission: free\n\nAmbient & more.\n\nRegistration: mailto:info@example.org\n\nVenue: https://example.org',
+            'DESCRIPTION:[New hall]\n\nAmbient & more.\n\nVenue: https://example.org',
             $text
         );
     }
@@ -272,7 +268,7 @@ final class CalendarOutputTest extends IntegrationTestCase
 
     public function testAllLinesStayWithin75Octets(): void
     {
-        $this->create_event(['date_from' => '2026-12-05', 'performers' => str_repeat('Ünïcödé ', 40)], ['post_title' => str_repeat('Lång titel ', 20)]);
+        $this->create_event(['date_from' => '2026-12-05'], ['post_title' => str_repeat('Lång titel ', 20)]);
 
         foreach (explode("\r\n", $this->feed()['body']) as $line) {
             $this->assertLessThanOrEqual(75, strlen($line));
@@ -413,7 +409,7 @@ final class CalendarOutputTest extends IntegrationTestCase
     {
         $venue = $this->create_venue('Gasthaus Goeke', 'Josephinenstraße 65, 44807 Bochum');
         $id    = $this->create_event(
-            ['date_from' => '2026-12-05', 'time_from' => '10:30', 'time_to' => '12:30', 'venue_id' => (string) $venue, 'performers' => 'Meesha, Axess & Maxxess', 'club_event' => true],
+            ['date_from' => '2026-12-05', 'time_from' => '10:30', 'time_to' => '12:30', 'venue_id' => (string) $venue, 'club_event' => true],
             ['post_title' => 'EM-Breakfast', 'post_content' => '<p>Ambient <b>breakfast</b>.</p>']
         );
 
@@ -427,7 +423,6 @@ final class CalendarOutputTest extends IntegrationTestCase
         $this->assertSame('https://schema.org/EventScheduled', $data['eventStatus']);
         $this->assertSame('https://schema.org/OfflineEventAttendanceMode', $data['eventAttendanceMode']);
         $this->assertSame(['@type' => 'Place', 'name' => 'Gasthaus Goeke', 'address' => 'Josephinenstraße 65, 44807 Bochum'], $data['location']);
-        $this->assertSame([['@type' => 'PerformingGroup', 'name' => 'Meesha, Axess & Maxxess']], $data['performer'], 'one group with the whole text, no invented people');
         $this->assertSame('Ambient breakfast.', $data['description']);
         $this->assertSame(get_permalink($id), $data['url']);
         $this->assertSame('Organization', $data['organizer']['@type']);

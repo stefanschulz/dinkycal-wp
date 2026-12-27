@@ -26,7 +26,6 @@
     "groupByMonth": { "type": "boolean", "default": false },
     "showDetailsLink": { "type": "boolean", "default": false },
     "showImage": { "type": "boolean", "default": false },
-    "showPerformers": { "type": "boolean", "default": true },
     "layout": { "type": "string", "default": "list", "enum": ["list", "cards"] },
     "archive": { "type": "boolean", "default": false }
   }

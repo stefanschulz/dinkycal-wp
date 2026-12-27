@@ -90,7 +90,6 @@
                             onFilterValueChange: function (value) { setSearch(value); },
                             onChange: function (value) { setAttributes({ eventId: value ? parseInt(value, 10) : 0 }); }
                         }),
-                        toggle('showPerformers', __('Show performers', 'dinkycal')),
                         toggle('showImage', __('Show featured image', 'dinkycal')),
                         toggle('showDetailsLink', __('Show "Info" link', 'dinkycal')),
                         el(SelectControl, {

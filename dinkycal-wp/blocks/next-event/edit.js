@@ -71,7 +71,6 @@
                             value: attributes.tag,
                             onChange: function (value) { setAttributes({ tag: value }); }
                         }),
-                        toggle('showPerformers', __('Show performers', 'dinkycal')),
                         toggle('showDetailsLink', __('Show "Details" button', 'dinkycal')),
                         el(SelectControl, {
                             label: __('Heading level of the title', 'dinkycal'),

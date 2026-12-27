@@ -303,25 +303,14 @@ final class Exporter {
 			}
 		}
 
-		$links  = $meta['links'];
-		$ticket = '' !== $meta['ticket_url'] ? array(
-			'label' => $meta['ticket_label'],
-			'url'   => $meta['ticket_url'],
-		) : null;
-		$ext    = array(
-			'performers' => $meta['performers'],
-			'price'      => $meta['price'],
-			'ticket'     => $ticket,
+		$links = $meta['links'];
+		$ext   = array(
 			'links'      => $links,
 			'club_event' => $club,
 		);
 
 		if ( '' !== $ext_notice ) {
 			$ext['notice'] = $ext_notice;
-		}
-
-		if ( '' !== $meta['price_amount'] ) {
-			$ext['price_amount'] = $meta['price_amount'];
 		}
 
 		$attached = $this->attached_file( $event->ID );

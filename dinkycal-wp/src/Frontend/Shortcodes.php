@@ -29,7 +29,6 @@ final class Shortcodes {
 		'month'      => 'group_by_month',
 		'details'    => 'show_details_link',
 		'image'      => 'show_image',
-		'performers' => 'show_performers',
 		'layout'     => 'layout',
 	);
 
@@ -37,14 +36,13 @@ final class Shortcodes {
 	 * `[dinkycal_event]` and `[dinkycal_next_event]` attribute → card configuration key.
 	 */
 	private const CARD_MAP = array(
-		'label'      => 'label',
-		'category'   => 'category',
-		'club'       => 'club',
-		'tag'        => 'tag',
-		'performers' => 'show_performers',
-		'details'    => 'show_details_link',
-		'image'      => 'show_image',
-		'heading'    => 'heading_level',
+		'label'    => 'label',
+		'category' => 'category',
+		'club'     => 'club',
+		'tag'      => 'tag',
+		'details'  => 'show_details_link',
+		'image'    => 'show_image',
+		'heading'  => 'heading_level',
 	);
 
 	/**

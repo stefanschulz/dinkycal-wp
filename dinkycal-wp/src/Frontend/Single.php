@@ -46,7 +46,7 @@ final class Single {
 			'dinkycal//' . self::TEMPLATE_SLUG,
 			array(
 				'title'       => __( 'Single event', 'dinkycal' ),
-				'description' => __( 'Shows one event with date, venue, tickets and description.', 'dinkycal' ),
+				'description' => __( 'Shows one event with date, venue and description.', 'dinkycal' ),
 				'content'     => '<!-- wp:template-part {"slug":"header","area":"header","tagName":"header"} /-->'
 					. '<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}},"layout":{"type":"constrained"}} -->'
 					. '<main class="wp-block-group" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)">'

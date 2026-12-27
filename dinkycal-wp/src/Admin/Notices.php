@@ -23,7 +23,6 @@ final class Notices {
 	 */
 	public function register(): void {
 		add_action( 'admin_notices', array( $this, 'render' ) );
-		add_action( 'wp_ajax_dinkycal_pending_notices', array( $this, 'ajax_pending' ) );
 	}
 
 	/**
@@ -107,16 +106,6 @@ final class Notices {
 		}
 
 		return $pending;
-	}
-
-	/**
-	 * AJAX: hand the queued notices to the block editor, which shows them as snackbars after saving
-	 * meta boxes (the editor does not reload the page).
-	 */
-	public function ajax_pending(): void {
-		check_ajax_referer( self::AJAX_NONCE, 'nonce' );
-
-		wp_send_json_success( self::take() );
 	}
 
 	/**

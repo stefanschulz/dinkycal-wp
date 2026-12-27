@@ -137,7 +137,7 @@ final class ExportTest extends IntegrationTestCase
         $data = $this->exported();
 
         $this->assertSame('https://example.org/1', $this->event_row($data, 'Links')['link']);
-        $this->assertCount(2, $this->event_row($data, 'Links')['ext']['links']);
+        $this->assertCount(1, $this->event_row($data, 'Links')['ext']['links'], 'an event has one link');
         $this->assertSame('', $this->event_row($data, 'No links')['link']);
     }
 
@@ -157,15 +157,14 @@ final class ExportTest extends IntegrationTestCase
         $this->assertNull($this->event_row($this->exported(false), 'Club')['category_id']);
     }
 
-    public function testTicketAndExtensionFields(): void
+    public function testExtensionFields(): void
     {
-        $this->create_event(['performers' => 'Lunaar', 'price' => 'free', 'ticket_label' => 'Tickets', 'ticket_url' => 'https://example.org/t'], ['post_title' => 'Full']);
+        $this->create_event(['performers' => 'Lunaar'], ['post_title' => 'Full']);
         $this->create_event([], ['post_title' => 'Empty']);
 
         $data = $this->exported();
 
-        $this->assertSame(['performers' => 'Lunaar', 'price' => 'free', 'ticket' => ['label' => 'Tickets', 'url' => 'https://example.org/t'], 'links' => [], 'club_event' => false], $this->event_row($data, 'Full')['ext']);
-        $this->assertNull($this->event_row($data, 'Empty')['ext']['ticket']);
+        $this->assertSame(['links' => [], 'club_event' => false], $this->event_row($data, 'Full')['ext']);
     }
 
     public function testDescriptionsLoseTheirBlockComments(): void
@@ -294,7 +293,7 @@ final class ExportTest extends IntegrationTestCase
         Service::import(DINKYCAL_DIR . 'samples/beispieldaten-schallwende.json', false);
 
         // Add what the sample does not cover: extension fields, a postponed event, a club event, a ticket link.
-        $this->create_event(['performers' => 'Meesha', 'price' => '33 €', 'ticket_label' => 'Tickets', 'ticket_url' => 'https://example.org/t', 'notice' => 'postponed', 'club_event' => true], ['post_title' => 'Round trip']);
+        $this->create_event(['notice' => 'postponed', 'club_event' => true], ['post_title' => 'Round trip']);
 
         $first = (new Exporter(true))->build_data();
 

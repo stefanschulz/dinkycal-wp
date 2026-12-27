@@ -15,7 +15,6 @@
   },
   "attributes": {
     "eventId": { "type": "number", "default": 0 },
-    "showPerformers": { "type": "boolean", "default": true },
     "showDetailsLink": { "type": "boolean", "default": true },
     "showImage": { "type": "boolean", "default": false },
     "headingLevel": { "type": "number", "default": 3 }

@@ -58,6 +58,7 @@ test('the tour shows on the detail page and in the event form; leaving works', a
     const id = wp('post list --post_type=dinkycal_event --s="E2E Tour Erlensee" --format=ids');
 
     await page.goto(`/wp-admin/post.php?post=${id}&action=edit`);
+    await page.locator('#dinkycal-tabname-tour').click();
     await expect(page.locator('#dinkycal-tour')).toBeVisible();
     await expect(page.locator('.dinkycal-tour-dates')).toContainText('E2E Tour Würzburg');
 

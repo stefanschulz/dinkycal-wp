@@ -28,13 +28,16 @@ final class VenueMetabox {
 	 * Register hooks.
 	 */
 	public function register(): void {
-		add_action( 'add_meta_boxes_' . VenuePostType::NAME, array( $this, 'add_metabox' ) );
+		add_action( 'edit_form_after_title', array( $this, 'render' ) );
+		// The editor is placed in the form, with a label: the note is not the text of a page.
+		add_action( 'add_meta_boxes_' . VenuePostType::NAME, static fn () => remove_post_type_support( VenuePostType::NAME, 'editor' ) );
+		add_filter( 'wp_editor_expand', static fn ( bool $expand, string $type ): bool => VenuePostType::NAME === $type ? false : $expand, 10, 2 );
 		add_action( 'save_post_' . VenuePostType::NAME, array( $this, 'save' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 	}
 
 	/**
-	 * Admin assets on the venue edit screen: open meta box panel and notice snackbars in the block editor.
+	 * Admin assets on the venue edit screen.
 	 *
 	 * @param string $hook_suffix Current admin page.
 	 */
@@ -51,23 +54,6 @@ final class VenueMetabox {
 
 		wp_enqueue_style( 'dinkycal-admin', DINKYCAL_URL . 'assets/css/admin.css', array(), EventMetabox::asset_version( 'assets/css/admin.css' ) );
 		$this->enqueue_map();
-
-		if ( ! $screen->is_block_editor() ) {
-			return;
-		}
-
-		wp_enqueue_script( 'dinkycal-admin-event', DINKYCAL_URL . 'assets/js/admin-event.js', array( 'wp-data', 'wp-preferences' ), EventMetabox::asset_version( 'assets/js/admin-event.js' ), true );
-		wp_localize_script(
-			'dinkycal-admin-event',
-			'dinkycalEvent',
-			array(
-				'blockEditor'  => true,
-				'maxLinks'     => 0,
-				'venueScreen'  => true,
-				'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
-				'noticesNonce' => wp_create_nonce( Notices::AJAX_NONCE ),
-			)
-		);
 	}
 
 	/**
@@ -96,21 +82,18 @@ final class VenueMetabox {
 	}
 
 	/**
-	 * Add the metabox.
-	 */
-	public function add_metabox(): void {
-		add_meta_box( 'dinkycal_venue_details', __( 'Venue details', 'dinkycal' ), array( $this, 'render' ), VenuePostType::NAME, 'normal', 'high' );
-	}
-
-	/**
 	 * Render the metabox.
 	 *
 	 * @param \WP_Post $post Venue.
 	 */
 	public function render( \WP_Post $post ): void {
+		if ( VenuePostType::NAME !== $post->post_type ) {
+			return;
+		}
+
 		wp_nonce_field( self::NONCE_ACTION, self::NONCE_FIELD );
 
-		echo '<div class="dinkycal-fields"><p class="dinkycal-field"><label for="dinkycal-venue-address">' . esc_html__( 'Address', 'dinkycal' ) . '</label>';
+		echo '<div class="dinkycal-box"><div class="dinkycal-fields"><p class="dinkycal-field"><label for="dinkycal-venue-address">' . esc_html__( 'Address', 'dinkycal' ) . '</label>';
 		printf(
 			'<input type="text" id="dinkycal-venue-address" name="%1$s[address]" value="%2$s" maxlength="255" class="large-text" aria-describedby="dinkycal-help-venue-address">',
 			esc_attr( self::FORM_KEY ),
@@ -118,7 +101,10 @@ final class VenueMetabox {
 		);
 		echo '</p><p class="description" id="dinkycal-help-venue-address">' . esc_html__( 'Street, postcode and city. The address is shown with the event and used for the map link.', 'dinkycal' ) . '</p>';
 		$this->render_map( $post->ID );
-		echo '</div>';
+		echo '<p><strong>' . esc_html__( 'Internal note', 'dinkycal' ) . '</strong></p>';
+		echo '<p class="description">' . esc_html__( 'Never shown on the website.', 'dinkycal' ) . '</p>';
+		wp_editor( $post->post_content, 'content', array( 'textarea_rows' => 6 ) );
+		echo '</div></div>';
 	}
 
 	/**

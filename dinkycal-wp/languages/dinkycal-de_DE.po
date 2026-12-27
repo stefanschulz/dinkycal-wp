@@ -34,7 +34,7 @@ msgstr "Stefan Schulz"
 msgid "Concerts & Festivals"
 msgstr "Konzerte & Festivals"
 
-#: src/Activator.php:59 src/Frontend/EventView.php:85 src/Tags.php:44
+#: src/Activator.php:59 src/Frontend/EventView.php:83 src/Tags.php:44
 msgid "Club"
 msgstr "Verein"
 
@@ -143,17 +143,19 @@ msgid "Cancel"
 msgstr "Abbrechen"
 
 #: src/Admin/EventBulk.php:193 src/Admin/EventList.php:63
-#: src/Admin/ImportExportPage.php:444 templates/events-filter.php:28
-#: blocks/events/edit.js:62 blocks/next-event/edit.js:62
+#: src/Admin/EventMetabox.php:47 src/Admin/ImportExportPage.php:444
+#: templates/events-filter.php:28 blocks/events/edit.js:62
+#: blocks/next-event/edit.js:62
 msgid "Category"
 msgstr "Kategorie"
 
-#: src/Admin/EventBulk.php:193 src/Admin/EventMetabox.php:292
+#: src/Admin/EventBulk.php:193 src/Admin/EventMetabox.php:239
 msgid "— none —"
 msgstr "— keine —"
 
 #: src/Admin/EventBulk.php:202 src/Admin/EventList.php:62
-#: src/Admin/VenuePicker.php:83 templates/event-single.php:86
+#: src/Admin/EventMetabox.php:121 src/Admin/VenuePicker.php:78
+#: src/Admin/VenuePicker.php:93 templates/event-single.php:85
 msgid "Venue"
 msgstr "Ort"
 
@@ -165,7 +167,8 @@ msgstr ""
 "Der Ort wird bei den Terminen entfernt. Name und Adresse bleiben in jedem "
 "Termin als Freitext erhalten."
 
-#: src/Admin/EventBulk.php:214 src/Admin/EventMetabox.php:351
+#: src/Admin/EventBulk.php:214 src/Admin/EventMetabox.php:122
+#: src/Admin/EventMetabox.php:300
 msgid "Tour"
 msgstr "Tour"
 
@@ -185,7 +188,7 @@ msgstr ""
 msgid "Title"
 msgstr "Titel"
 
-#: src/Admin/EventList.php:61 templates/event-single.php:73
+#: src/Admin/EventList.php:61 templates/event-single.php:72
 msgid "Date"
 msgstr "Datum"
 
@@ -201,11 +204,11 @@ msgstr "Status"
 msgid "No date"
 msgstr "Kein Datum"
 
-#: src/Admin/EventList.php:200 src/Frontend/Renderer.php:355
+#: src/Admin/EventList.php:200 src/Frontend/Renderer.php:353
 msgid "Upcoming"
 msgstr "Kommende"
 
-#: src/Admin/EventList.php:201 src/Frontend/Renderer.php:381
+#: src/Admin/EventList.php:201 src/Frontend/Renderer.php:379
 msgid "Archive"
 msgstr "Archiv"
 
@@ -321,11 +324,11 @@ msgstr "„%s“ als Entwurf duplizieren"
 msgid "Duplicate"
 msgstr "Duplizieren"
 
-#: src/Admin/EventMetabox.php:46 blocks/event-single/edit.js:17
-msgid "Event details"
-msgstr "Termindetails"
+#: src/Admin/EventMetabox.php:48
+msgid "Notice"
+msgstr "Hinweis"
 
-#: src/Admin/EventMetabox.php:78 src/Admin/VenuePicker.php:85
+#: src/Admin/EventMetabox.php:78 src/Admin/VenuePicker.php:80
 msgid "— none (use the free text below) —"
 msgstr "— keiner (Freitext unten verwenden) —"
 
@@ -346,15 +349,20 @@ msgstr "Kein Ort gefunden"
 msgid "The venue could not be saved. Please try again."
 msgstr "Der Ort konnte nicht gespeichert werden. Bitte versuche es erneut."
 
-#: src/Admin/EventMetabox.php:84 src/Admin/VenuePicker.php:135
+#: src/Admin/EventMetabox.php:84 src/Admin/VenuePicker.php:114
 msgid "Please enter a name for the venue."
 msgstr "Bitte gib einen Namen für den Ort ein."
 
-#: src/Admin/EventMetabox.php:94
+#: src/Admin/EventMetabox.php:92
 msgid "The event stays visible and is marked as cancelled."
 msgstr "Der Termin bleibt sichtbar und wird als abgesagt gekennzeichnet."
 
-#: src/Admin/EventMetabox.php:121
+#. translators: %s: event title
+#: src/Admin/EventMetabox.php:120 templates/event-next.php:44
+msgid "Details"
+msgstr "Details"
+
+#: src/Admin/EventMetabox.php:136
 msgid ""
 "The publication date in the sidebar is not the date of the event. Enter the "
 "date of the event here."
@@ -362,27 +370,31 @@ msgstr ""
 "Das Veröffentlichungsdatum in der Seitenleiste ist nicht das Datum des "
 "Termins. Trage das Datum des Termins hier ein."
 
-#: src/Admin/EventMetabox.php:141
+#: src/Admin/EventMetabox.php:139
+msgid "Description"
+msgstr "Beschreibung"
+
+#: src/Admin/EventMetabox.php:159
 msgid "When"
 msgstr "Wann"
 
-#: src/Admin/EventMetabox.php:143
+#: src/Admin/EventMetabox.php:161
 msgid "Date from *"
 msgstr "Datum von *"
 
-#: src/Admin/EventMetabox.php:144
+#: src/Admin/EventMetabox.php:162
 msgid "Date to"
 msgstr "Datum bis"
 
-#: src/Admin/EventMetabox.php:145
+#: src/Admin/EventMetabox.php:163
 msgid "Start"
 msgstr "Beginn"
 
-#: src/Admin/EventMetabox.php:146
+#: src/Admin/EventMetabox.php:164
 msgid "End"
 msgstr "Ende"
 
-#: src/Admin/EventMetabox.php:148
+#: src/Admin/EventMetabox.php:166
 msgid ""
 "Date to only for multi-day events. Leave the times empty if they are not "
 "known yet."
@@ -390,23 +402,23 @@ msgstr ""
 "„Datum bis“ nur bei mehrtägigen Terminen. Lass die Uhrzeiten leer, wenn sie "
 "noch nicht feststehen."
 
-#: src/Admin/EventMetabox.php:158
+#: src/Admin/EventMetabox.php:176
 msgid "Where"
 msgstr "Wo"
 
-#: src/Admin/EventMetabox.php:163
+#: src/Admin/EventMetabox.php:182
 msgid "Venue name (free text)"
 msgstr "Name des Ortes (Freitext)"
 
-#: src/Admin/EventMetabox.php:164
+#: src/Admin/EventMetabox.php:183
 msgid "Address (free text)"
 msgstr "Adresse (Freitext)"
 
-#: src/Admin/EventMetabox.php:166
+#: src/Admin/EventMetabox.php:185
 msgid "Use as venue"
 msgstr "Als Ort verwenden"
 
-#: src/Admin/EventMetabox.php:167
+#: src/Admin/EventMetabox.php:187
 msgid ""
 "Reusing venues saves typing and avoids duplicates. The free text is only "
 "used if no venue is selected."
@@ -414,128 +426,65 @@ msgstr ""
 "Orte wiederzuverwenden spart Tipparbeit und vermeidet Dubletten. Der "
 "Freitext gilt nur, wenn kein Ort ausgewählt ist."
 
-#: src/Admin/EventMetabox.php:177
-msgid "Who"
-msgstr "Wer"
-
-#: src/Admin/EventMetabox.php:178
-msgid "Performers"
-msgstr "Mitwirkende"
-
-#: src/Admin/EventMetabox.php:179
-msgid "Artists or bands, separated by commas."
-msgstr "Künstler oder Bands, durch Kommas getrennt."
-
-#: src/Admin/EventMetabox.php:189
-msgid "Admission and tickets"
-msgstr "Eintritt und Tickets"
-
-#: src/Admin/EventMetabox.php:190 templates/event-single.php:98
-msgid "Admission"
-msgstr "Eintritt"
-
-#: src/Admin/EventMetabox.php:193
-msgid "Admission amount (optional)"
-msgstr "Eintrittsbetrag (optional)"
-
 #: src/Admin/EventMetabox.php:201
-msgid ""
-"A number such as 15 or 15,50 (0 = free). Visitors read the text above; the "
-"amount is only for search engines."
-msgstr ""
-"Eine Zahl wie 15 oder 15,50 (0 = frei). Besucher lesen den Text oben; der "
-"Betrag dient nur den Suchmaschinen."
+msgid "Link"
+msgstr "Link"
 
-#: src/Admin/EventMetabox.php:203
-msgid "Main button label"
-msgstr "Beschriftung des Hauptbuttons"
-
-#: src/Admin/EventMetabox.php:204
-msgid "Main button link"
-msgstr "Link des Hauptbuttons"
-
-#: src/Admin/EventMetabox.php:206
-msgid ""
-"For example \"Tickets\" with a link, or \"Registration\" with "
-"mailto:name@example.org"
-msgstr ""
-"Zum Beispiel „Tickets“ mit einem Link oder „Anmeldung“ mit "
-"mailto:name@example.org"
-
-#: src/Admin/EventMetabox.php:230
-msgid "More links"
-msgstr "Weitere Links"
-
-#: src/Admin/EventMetabox.php:241
-msgid "Add another link"
-msgstr "Weiteren Link hinzufügen"
-
-#: src/Admin/EventMetabox.php:242
-msgid "Organizer, artists, programme. Only http:// and https:// addresses."
-msgstr ""
-"Veranstalter, Künstler, Programm. Nur Adressen mit http:// und https://."
-
-#: src/Admin/EventMetabox.php:259
+#: src/Admin/EventMetabox.php:205
 msgid "Link label"
 msgstr "Linkbeschriftung"
 
-#: src/Admin/EventMetabox.php:265
+#: src/Admin/EventMetabox.php:211
 msgid "Link address"
 msgstr "Linkadresse"
 
-#: src/Admin/EventMetabox.php:269
-msgid "Remove"
-msgstr "Entfernen"
+#: src/Admin/EventMetabox.php:216
+msgid ""
+"Organizer, artists, programme or tickets. Only http:// and https:// "
+"addresses."
+msgstr ""
+"Veranstalter, Künstler, Programm oder Karten. Nur http://- und "
+"https://-Adressen."
 
-#: src/Admin/EventMetabox.php:288
-msgid "Classification"
-msgstr "Einordnung"
-
-#: src/Admin/EventMetabox.php:290
+#: src/Admin/EventMetabox.php:237
 msgid "Category *"
 msgstr "Kategorie *"
 
-#: src/Admin/EventMetabox.php:307
-msgid ""
-"Tags (for example \"Club\" or \"Open air\") are entered in the \"Tags\" box "
-"next to the editor."
+#: src/Admin/EventMetabox.php:254
+msgid "Tags (for example \"Club\" or \"Open air\") are entered in the \"Tags\" box."
 msgstr ""
-"Tags (zum Beispiel „Club“ oder „Open Air“) trägst du im Feld „Tags“ neben "
-"dem Editor ein."
+"Schlagwörter (zum Beispiel „Club“ oder „Open air“) werden im Kasten "
+"„Schlagwörter“ eingetragen."
 
-#: src/Admin/EventMetabox.php:317
-msgid "Notice"
-msgstr "Hinweis"
-
-#: src/Admin/EventMetabox.php:319
+#: src/Admin/EventMetabox.php:268
 msgid "Notice for visitors"
 msgstr "Hinweis für Besucher"
 
-#: src/Admin/EventMetabox.php:321
+#: src/Admin/EventMetabox.php:270
 msgid "No notice"
 msgstr "Kein Hinweis"
 
-#: src/Admin/EventMetabox.php:335
+#: src/Admin/EventMetabox.php:284
 msgid "Own notice text (optional)"
 msgstr "Eigener Hinweistext (optional)"
 
-#: src/Admin/EventMetabox.php:337
+#: src/Admin/EventMetabox.php:286
 msgid "The event stays visible, with a coloured notice."
 msgstr "Der Termin bleibt sichtbar, mit einem farbigen Hinweis."
 
-#: src/Admin/EventMetabox.php:353
+#: src/Admin/EventMetabox.php:302
 msgid "Part of a tour"
 msgstr "Teil einer Tour"
 
-#: src/Admin/EventMetabox.php:355
+#: src/Admin/EventMetabox.php:304
 msgid "Not part of a tour"
 msgstr "Nicht Teil einer Tour"
 
-#: src/Admin/EventMetabox.php:358
+#: src/Admin/EventMetabox.php:307
 msgid "Start a new tour with this event"
 msgstr "Neue Tour mit diesem Termin beginnen"
 
-#: src/Admin/EventMetabox.php:366
+#: src/Admin/EventMetabox.php:315
 msgid ""
 "A tour groups the same programme on several dates, for example in different "
 "cities. The detail page then lists the other dates. To leave a tour, choose "
@@ -545,19 +494,19 @@ msgstr ""
 "Beispiel in verschiedenen Städten. Die Detailseite listet dann die weiteren "
 "Termine. Um eine Tour zu verlassen, wähle „Nicht Teil einer Tour“."
 
-#: src/Admin/EventMetabox.php:387
+#: src/Admin/EventMetabox.php:336
 msgid "Other dates of this tour"
 msgstr "Weitere Termine dieser Tour"
 
-#: src/Admin/EventMetabox.php:474
+#: src/Admin/EventMetabox.php:423
 msgid "Please enter a date. The event was saved as a draft."
 msgstr "Bitte gib ein Datum ein. Der Termin wurde als Entwurf gespeichert."
 
-#: src/Admin/EventMetabox.php:477
+#: src/Admin/EventMetabox.php:426
 msgid "Please choose a category. The event was saved as a draft."
 msgstr "Bitte wähle eine Kategorie. Der Termin wurde als Entwurf gespeichert."
 
-#: src/Admin/EventMetabox.php:479
+#: src/Admin/EventMetabox.php:428
 msgid "This event has no category. Please choose one."
 msgstr "Dieser Termin hat keine Kategorie. Bitte wähle eine aus."
 
@@ -591,13 +540,11 @@ msgstr ""
 
 #: src/Admin/Help.php:47
 msgid ""
-"Search finds words in the title, the description, the performers, the venue "
-"name and the free-text location. Type id:12 to find the event with the "
-"number 12."
+"Search finds words in the title, the description, the venue name and the "
+"free-text location. Type id:12 to find the event with the number 12."
 msgstr ""
-"Die Suche findet Wörter im Titel, in der Beschreibung, bei den Mitwirkenden,"
-" im Ortsnamen und im Freitext-Ort. Mit id:12 findest du den Termin mit der "
-"Nummer 12."
+"Die Suche findet Wörter in Titel, Beschreibung, Ortsname und Freitext-Ort. "
+"Mit id:12 findest du den Termin mit der Nummer 12."
 
 #: src/Admin/Help.php:48
 msgid ""
@@ -617,17 +564,18 @@ msgstr "Gib einen Titel und, wenn du magst, eine Beschreibung ein."
 
 #: src/Admin/Help.php:59
 msgid ""
-"Under \"Event details\", enter at least the date. Times, venue, performers "
-"and tickets are optional."
+"Enter the date on the \"Details\" tab and choose a category on the right. "
+"Times, venue and link are optional."
 msgstr ""
-"Trage unter „Termindetails“ mindestens das Datum ein. Uhrzeiten, Ort, "
-"Mitwirkende und Tickets sind optional."
+"Im Reiter „Details“ das Datum eintragen und rechts eine Kategorie wählen. "
+"Uhrzeiten, Ort und Link sind freiwillig."
 
 #: src/Admin/Help.php:60
-msgid "Click \"Publish\". An event without a date cannot be published."
+msgid ""
+"Click \"Publish\". An event without a date or category cannot be published."
 msgstr ""
-"Klicke auf „Veröffentlichen“. Ein Termin ohne Datum kann nicht "
-"veröffentlicht werden."
+"Auf „Veröffentlichen“ klicken. Ohne Datum oder Kategorie kann ein Termin "
+"nicht veröffentlicht werden."
 
 #: src/Admin/Help.php:61
 msgid "The publication date in the sidebar is not the date of the event."
@@ -640,12 +588,16 @@ msgid "How to add an event"
 msgstr "So legst du einen Termin an"
 
 #: src/Admin/Help.php:84
-msgid "Click \"Add New\" and enter the title."
-msgstr "Klicke auf „Neu hinzufügen“ und gib den Titel ein."
+msgid "Click \"Add New Event\" and enter the title."
+msgstr "Auf „Neuen Termin hinzufügen“ klicken und den Titel eintragen."
 
 #: src/Admin/Help.php:85
-msgid "Fill in the date and, if known, the venue under \"Event details\"."
-msgstr "Trage unter „Termindetails“ das Datum und, wenn bekannt, den Ort ein."
+msgid ""
+"Enter the date on the \"Details\" tab and choose a category on the right. "
+"The venue has its own tab."
+msgstr ""
+"Im Reiter „Details“ das Datum eintragen und rechts eine Kategorie wählen. "
+"Der Ort hat einen eigenen Reiter."
 
 #: src/Admin/Help.php:86
 msgid "Click \"Publish\" – the event is online right away."
@@ -863,7 +815,7 @@ msgstr "Größe"
 msgid "Created"
 msgstr "Erstellt"
 
-#: src/Admin/ImportExportPage.php:506 templates/event-single.php:128
+#: src/Admin/ImportExportPage.php:506 templates/event-single.php:119
 msgid "Actions"
 msgstr "Aktionen"
 
@@ -967,31 +919,31 @@ msgstr ""
 "„%s“ hat keine Kategorie und bleibt ein Entwurf. Bitte wähle zuerst eine "
 "Kategorie."
 
-#: src/Admin/PublishGuard.php:155
+#: src/Admin/PublishGuard.php:150
 msgid "An event needs a date before it can be published."
 msgstr "Ein Termin braucht ein Datum, bevor er veröffentlicht werden kann."
 
-#: src/Admin/PublishGuard.php:169
+#: src/Admin/PublishGuard.php:164
 msgid "An event needs a category before it can be published."
 msgstr ""
 "Ein Termin braucht eine Kategorie, bevor er veröffentlicht werden kann."
 
 #. translators: %s: event title
-#: src/Admin/PublishGuard.php:237
+#: src/Admin/PublishGuard.php:221
 msgid ""
-"\"%s\" has no date and stays a draft. Please enter a date under \"Event "
-"details\" first."
+"\"%s\" has no date and stays a draft. Please enter a date on the \"Details\""
+" tab first."
 msgstr ""
-"„%s“ hat kein Datum und bleibt ein Entwurf. Bitte trage zuerst unter "
-"„Termindetails“ ein Datum ein."
+"„%s“ hat kein Datum und bleibt ein Entwurf. Bitte trage zuerst im Reiter "
+"„Details“ ein Datum ein."
 
-#: src/Admin/PublishGuard.php:258
+#: src/Admin/PublishGuard.php:242
 msgid ""
-"The date here is only the publication date. Enter the date of the event "
-"under \"Event details\"."
+"The date here is only the publication date. Enter the date of the event on "
+"the \"Details\" tab."
 msgstr ""
 "Das Datum hier ist nur das Veröffentlichungsdatum. Trage das Datum des "
-"Termins unter „Termindetails“ ein."
+"Termins im Reiter „Details“ ein."
 
 #: src/Admin/SettingsPage.php:37 src/Admin/SettingsPage.php:38
 msgid "Settings"
@@ -1253,7 +1205,7 @@ msgid "Name"
 msgstr "Name"
 
 #: src/Admin/VenueList.php:136 src/Admin/VenueMerge.php:108
-#: src/Admin/VenueMetabox.php:113
+#: src/Admin/VenueMetabox.php:96
 msgid "Address"
 msgstr "Adresse"
 
@@ -1296,33 +1248,33 @@ msgstr[0] ""
 msgstr[1] ""
 "Mit „%1$s“ zusammengeführt. Gelöscht: %2$s. %3$d Termine wurden verschoben."
 
-#: src/Admin/VenueMetabox.php:86
+#: src/Admin/VenueMetabox.php:72
 msgid "Click into the map to set the marker."
 msgstr "Klicke in die Karte, um den Marker zu setzen."
 
-#: src/Admin/VenueMetabox.php:87
+#: src/Admin/VenueMetabox.php:73
 msgid "The address was not found. Click into the map to set the marker."
 msgstr ""
 "Die Adresse wurde nicht gefunden. Klicke in die Karte, um den Marker zu "
 "setzen."
 
-#: src/Admin/VenueMetabox.php:88
+#: src/Admin/VenueMetabox.php:74
 msgid "The address search did not answer."
 msgstr "Die Adresssuche hat nicht geantwortet."
 
-#: src/Admin/VenueMetabox.php:89
+#: src/Admin/VenueMetabox.php:75
 msgid "Set the marker and wait until the map is loaded completely."
 msgstr "Setze den Marker und warte, bis die Karte vollständig geladen ist."
 
-#: src/Admin/VenueMetabox.php:90
+#: src/Admin/VenueMetabox.php:76
 msgid "Map picture taken. Save the venue to keep it."
 msgstr "Kartenbild übernommen. Speichere den Ort, um es zu behalten."
 
-#: src/Admin/VenueMetabox.php:91
+#: src/Admin/VenueMetabox.php:77
 msgid "The address has changed: please check the marker."
 msgstr "Die Adresse hat sich geändert: Bitte prüfe den Marker."
 
-#: src/Admin/VenueMetabox.php:92
+#: src/Admin/VenueMetabox.php:78
 msgid ""
 "The address has changed: the map is removed on saving unless you take a new "
 "one."
@@ -1331,10 +1283,6 @@ msgstr ""
 "du keine neue übernimmst."
 
 #: src/Admin/VenueMetabox.php:102
-msgid "Venue details"
-msgstr "Angaben zum Ort"
-
-#: src/Admin/VenueMetabox.php:119
 msgid ""
 "Street, postcode and city. The address is shown with the event and used for "
 "the map link."
@@ -1342,41 +1290,49 @@ msgstr ""
 "Straße, Postleitzahl und Ort. Die Adresse wird beim Termin angezeigt und für"
 " den Kartenlink verwendet."
 
-#: src/Admin/VenueMetabox.php:140
+#: src/Admin/VenueMetabox.php:104
+msgid "Internal note"
+msgstr "Interne Notiz"
+
+#: src/Admin/VenueMetabox.php:105
+msgid "Never shown on the website."
+msgstr "Wird nirgends auf der Website angezeigt."
+
+#: src/Admin/VenueMetabox.php:126
 msgid "Map picture"
 msgstr "Kartenbild"
 
-#: src/Admin/VenueMetabox.php:143
+#: src/Admin/VenueMetabox.php:129
 msgid "Map picture of this venue"
 msgstr "Kartenbild dieses Orts"
 
-#: src/Admin/VenueMetabox.php:148
+#: src/Admin/VenueMetabox.php:134
 msgid "Find address"
 msgstr "Adresse suchen"
 
-#: src/Admin/VenueMetabox.php:149
+#: src/Admin/VenueMetabox.php:135
 msgid "Choose on map"
 msgstr "In der Karte wählen"
 
-#: src/Admin/VenueMetabox.php:150
+#: src/Admin/VenueMetabox.php:136
 msgid "Only these buttons contact OpenStreetMap, from your browser."
 msgstr ""
 "Nur diese Knöpfe nehmen von deinem Browser aus Kontakt zu OpenStreetMap auf."
 
-#: src/Admin/VenueMetabox.php:153
+#: src/Admin/VenueMetabox.php:139
 msgid "Use as map picture"
 msgstr "Als Kartenbild übernehmen"
 
-#: src/Admin/VenueMetabox.php:161
+#: src/Admin/VenueMetabox.php:147
 msgid "Remove position and map picture"
 msgstr "Position und Kartenbild entfernen"
 
-#: src/Admin/VenueMetabox.php:240
+#: src/Admin/VenueMetabox.php:226
 msgid "The map picture could not be saved."
 msgstr "Das Kartenbild konnte nicht gespeichert werden."
 
 #. translators: %s: list of similar venues
-#: src/Admin/VenueMetabox.php:269
+#: src/Admin/VenueMetabox.php:255
 msgid ""
 "A venue with the same name or address already exists: %s. Please check "
 "whether this is a duplicate."
@@ -1384,25 +1340,16 @@ msgstr ""
 "Ein Ort mit gleichem Namen oder gleicher Adresse existiert bereits: %s. "
 "Bitte prüfe, ob es sich um eine Dublette handelt."
 
-#: src/Admin/VenuePicker.php:80
-msgid "Search venues"
-msgstr "Orte suchen"
+#: src/Admin/VenuePicker.php:94
+msgid "Click to browse or type to search"
+msgstr "Klicken zum Blättern oder tippen zum Suchen"
 
-#: src/Admin/VenuePicker.php:81
-msgid "Type a name or the start of an address"
-msgstr "Gib einen Namen oder den Anfang einer Adresse ein"
-
-#: src/Admin/VenuePicker.php:99
-msgid ""
-"There are many venues. Use the search field above (requires JavaScript)."
-msgstr "Es gibt viele Orte. Nutze das Suchfeld oben (benötigt JavaScript)."
-
-#: src/Admin/VenuePicker.php:140
+#: src/Admin/VenuePicker.php:119
 msgid "An existing venue with the same name and address was used."
 msgstr ""
 "Ein vorhandener Ort mit gleichem Namen und gleicher Adresse wurde verwendet."
 
-#: src/Admin/VenuePicker.php:141
+#: src/Admin/VenuePicker.php:120
 msgid "The venue was created and selected."
 msgstr "Der Ort wurde angelegt und ausgewählt."
 
@@ -1481,16 +1428,6 @@ msgstr[1] ""
 msgid "%s – Events"
 msgstr "%s – Termine"
 
-#. translators: %s: performers
-#: src/Feeds/IcalEvent.php:103
-msgid "With: %s"
-msgstr "Mit: %s"
-
-#. translators: %s: admission
-#: src/Feeds/IcalEvent.php:108
-msgid "Admission: %s"
-msgstr "Eintritt: %s"
-
 #: src/Frontend/Archive.php:100
 msgid "Event archive"
 msgstr "Terminarchiv"
@@ -1499,15 +1436,15 @@ msgstr "Terminarchiv"
 msgid "Lists upcoming and past events with filters."
 msgstr "Listet kommende und vergangene Termine mit Filtern."
 
-#: src/Frontend/Renderer.php:368
+#: src/Frontend/Renderer.php:366
 msgid "Club events"
 msgstr "Vereinsveranstaltungen"
 
-#: src/Frontend/Renderer.php:472
+#: src/Frontend/Renderer.php:470
 msgid "← Previous"
 msgstr "← Zurück"
 
-#: src/Frontend/Renderer.php:473
+#: src/Frontend/Renderer.php:471
 msgid "Next →"
 msgstr "Weiter →"
 
@@ -1516,35 +1453,27 @@ msgid "Single event"
 msgstr "Einzelner Termin"
 
 #: src/Frontend/Single.php:49
-msgid "Shows one event with date, venue, tickets and description."
-msgstr "Zeigt einen Termin mit Datum, Ort, Tickets und Beschreibung."
+msgid "Shows one event with date, venue and description."
+msgstr "Zeigt einen Termin mit Datum, Ort und Beschreibung."
 
-#: src/Frontend/SingleRenderer.php:120
-msgid "Register by email"
-msgstr "Per E-Mail anmelden"
-
-#: src/Frontend/SingleRenderer.php:120
-msgid "Tickets"
-msgstr "Tickets"
-
-#: src/Frontend/SingleRenderer.php:173
+#: src/Frontend/SingleRenderer.php:147
 msgid "This event is cancelled."
 msgstr "Diese Veranstaltung fällt aus."
 
-#: src/Frontend/SingleRenderer.php:174
+#: src/Frontend/SingleRenderer.php:148
 msgid "This event is sold out."
 msgstr "Diese Veranstaltung ist ausverkauft."
 
-#: src/Frontend/SingleRenderer.php:175
+#: src/Frontend/SingleRenderer.php:149
 msgid "The programme of this event has changed."
 msgstr "Das Programm dieser Veranstaltung hat sich geändert."
 
-#: src/Frontend/SingleRenderer.php:176
+#: src/Frontend/SingleRenderer.php:150
 msgid "This event has been postponed."
 msgstr "Diese Veranstaltung wurde verschoben."
 
 #. translators: %s: venue name
-#: src/Frontend/SingleRenderer.php:237
+#: src/Frontend/SingleRenderer.php:211
 msgid "Map showing %s"
 msgstr "Karte mit %s"
 
@@ -1568,33 +1497,33 @@ msgstr "Programmänderung"
 msgid "Postponed"
 msgstr "Verschoben"
 
-#: src/Meta/Validation.php:60
+#: src/Meta/Validation.php:57
 msgid "The start date is not a valid date."
 msgstr "Das Startdatum ist kein gültiges Datum."
 
-#: src/Meta/Validation.php:67
+#: src/Meta/Validation.php:64
 msgid "The end date is not a valid date. It was set to the start date."
 msgstr ""
 "Das Enddatum ist kein gültiges Datum. Es wurde auf das Startdatum gesetzt."
 
-#: src/Meta/Validation.php:70
+#: src/Meta/Validation.php:67
 msgid "The end date is before the start. It was set to the start date."
 msgstr ""
 "Das Enddatum liegt vor dem Beginn. Es wurde auf das Startdatum gesetzt."
 
-#: src/Meta/Validation.php:86
+#: src/Meta/Validation.php:83
 msgid "The start time is not a valid time and was removed."
 msgstr "Die Startzeit ist keine gültige Uhrzeit und wurde entfernt."
 
-#: src/Meta/Validation.php:90
+#: src/Meta/Validation.php:87
 msgid "The end time is not a valid time and was removed."
 msgstr "Die Endzeit ist keine gültige Uhrzeit und wurde entfernt."
 
-#: src/Meta/Validation.php:94
+#: src/Meta/Validation.php:91
 msgid "An end time needs a start time. The end time was removed."
 msgstr "Eine Endzeit braucht eine Startzeit. Die Endzeit wurde entfernt."
 
-#: src/Meta/Validation.php:105
+#: src/Meta/Validation.php:102
 msgid ""
 "The end is before the start. For events past midnight, please set the end "
 "date to the following day."
@@ -1602,31 +1531,17 @@ msgstr ""
 "Das Ende liegt vor dem Beginn. Bei Terminen über Mitternacht setze bitte das"
 " Enddatum auf den Folgetag."
 
-#: src/Meta/Validation.php:114
+#: src/Meta/Validation.php:111
 msgid "The selected venue does not exist and was removed."
 msgstr "Der gewählte Ort existiert nicht und wurde entfernt."
 
-#: src/Meta/Validation.php:142
+#: src/Meta/Validation.php:139
 msgid ""
-"The ticket link must start with http://, https:// or mailto: and was "
-"removed."
+"The link was removed or shortened to one: only one http:// or https:// "
+"address is allowed."
 msgstr ""
-"Der Ticket-Link muss mit http://, https:// oder mailto: beginnen und wurde "
-"entfernt."
-
-#: src/Meta/Validation.php:153
-msgid ""
-"Some info links were removed: only http:// and https:// addresses are "
-"allowed (at most 8 links)."
-msgstr ""
-"Einige Info-Links wurden entfernt: Erlaubt sind nur Adressen mit http:// und"
-" https:// (höchstens 8 Links)."
-
-#: src/Meta/Validation.php:162
-msgid ""
-"The admission amount is not a number such as 15 or 15,50 and was removed."
-msgstr ""
-"Der Eintrittsbetrag ist keine Zahl wie 15 oder 15,50 und wurde entfernt."
+"Der Link wurde entfernt oder auf einen gekürzt: Erlaubt ist eine Adresse mit"
+" http:// oder https://."
 
 #: src/PostTypes/CategoryTaxonomy.php:30
 msgctxt "taxonomy general name"
@@ -1871,12 +1786,12 @@ msgid "The file %s could not be written."
 msgstr "Die Datei %s konnte nicht geschrieben werden."
 
 #. translators: %s: file name
-#: src/Transfer/Exporter.php:440
+#: src/Transfer/Exporter.php:429
 msgid "The archive %s could not be created."
 msgstr "Das Archiv %s konnte nicht erstellt werden."
 
 #. translators: %s: file name
-#: src/Transfer/Exporter.php:463
+#: src/Transfer/Exporter.php:452
 msgid "The archive %s could not be written."
 msgstr "Das Archiv %s konnte nicht geschrieben werden."
 
@@ -1905,23 +1820,23 @@ msgstr "einige Info-Links"
 msgid "Website"
 msgstr "Website"
 
-#: src/Transfer/Importer.php:858
+#: src/Transfer/Importer.php:841
 msgid "unreadable or too large"
 msgstr "nicht lesbar oder zu groß"
 
-#: src/Transfer/Importer.php:864
+#: src/Transfer/Importer.php:847
 msgid "checksum mismatch"
 msgstr "Prüfsumme stimmt nicht"
 
-#: src/Transfer/Importer.php:870
+#: src/Transfer/Importer.php:853
 msgid "not a valid image"
 msgstr "kein gültiges Bild"
 
-#: src/Transfer/Importer.php:902
+#: src/Transfer/Importer.php:885
 msgid "unusable file name"
 msgstr "unbrauchbarer Dateiname"
 
-#: src/Transfer/Importer.php:927
+#: src/Transfer/Importer.php:910
 msgid "name collision"
 msgstr "Namenskollision"
 
@@ -2060,13 +1975,13 @@ msgid "The folder %s is not writable."
 msgstr "Der Ordner %s ist nicht beschreibbar."
 
 #. translators: %s: event title
-#: templates/event-card.php:42 templates/event-item.php:52
-#: templates/event-next.php:47
+#: templates/event-card.php:39 templates/event-item.php:49
+#: templates/event-next.php:44
 msgid "Details: %s"
 msgstr "Details: %s"
 
 #. translators: %s: event title
-#: templates/event-card.php:42 templates/event-item.php:52
+#: templates/event-card.php:39 templates/event-item.php:49
 msgid "Info →"
 msgstr "Info →"
 
@@ -2074,44 +1989,35 @@ msgstr "Info →"
 msgid "Next event"
 msgstr "Nächster Termin"
 
-#. translators: %s: event title
-#: templates/event-next.php:47
-msgid "Details"
-msgstr "Details"
-
-#: templates/event-single.php:82
+#: templates/event-single.php:81
 msgid "Time"
 msgstr "Zeit"
 
-#: templates/event-single.php:94
-msgid "With"
-msgstr "Mit"
-
-#: templates/event-single.php:102
+#: templates/event-single.php:93
 msgid "Info"
 msgstr "Info"
 
-#: templates/event-single.php:124
+#: templates/event-single.php:115
 msgid "Find the venue on a map (OpenStreetMap)"
 msgstr "Ort auf der Karte suchen (OpenStreetMap)"
 
-#: templates/event-single.php:129
+#: templates/event-single.php:120
 msgid "Join in"
 msgstr "Dabei sein"
 
-#: templates/event-single.php:131
+#: templates/event-single.php:122
 msgid "Add to calendar"
 msgstr "Zum Kalender hinzufügen"
 
-#: templates/event-single.php:136
+#: templates/event-single.php:124
 msgid "← All events"
 msgstr "← Alle Termine"
 
-#: templates/event-single.php:142
+#: templates/event-single.php:130
 msgid "More dates of this tour"
 msgstr "Weitere Termine dieser Tour"
 
-#: templates/event-single.php:155
+#: templates/event-single.php:143
 msgid "More events"
 msgstr "Weitere Termine"
 
@@ -2163,13 +2069,16 @@ msgstr "Kalender abonnieren (iCal)"
 msgid "Pages"
 msgstr "Seiten"
 
+#: blocks/event-single/edit.js:17
+msgid "Event details"
+msgstr "Termindetails"
+
 #: blocks/event-single/edit.js:18
 msgid ""
-"Title, date, venue, performers, tickets, description and further events of "
-"the event are shown here."
+"Title, date, venue, description, link and further events of the event are "
+"shown here."
 msgstr ""
-"Hier erscheinen Titel, Datum, Ort, Mitwirkende, Tickets, Beschreibung und "
-"weitere Termine des Termins."
+"Hier erscheinen Titel, Datum, Ort, Beschreibung, Link und weitere Termine."
 
 #: blocks/event/edit.js:19
 msgid "(no title)"
@@ -2196,19 +2105,14 @@ msgid "Type to search the title."
 msgstr "Tippe, um den Titel zu suchen."
 
 #: blocks/event/edit.js:93 blocks/events/edit.js:95
-#: blocks/next-event/edit.js:74
-msgid "Show performers"
-msgstr "Mitwirkende anzeigen"
-
-#: blocks/event/edit.js:94 blocks/events/edit.js:96
 msgid "Show featured image"
 msgstr "Beitragsbild anzeigen"
 
-#: blocks/event/edit.js:95 blocks/events/edit.js:97
+#: blocks/event/edit.js:94 blocks/events/edit.js:96
 msgid "Show \"Info\" link"
 msgstr "„Info“-Link anzeigen"
 
-#: blocks/event/edit.js:97 blocks/next-event/edit.js:77
+#: blocks/event/edit.js:96 blocks/next-event/edit.js:76
 msgid "Heading level of the title"
 msgstr "Überschriftenebene des Titels"
 
@@ -2240,19 +2144,19 @@ msgstr "Liste"
 msgid "Cards"
 msgstr "Karten"
 
-#: blocks/events/edit.js:101
+#: blocks/events/edit.js:100
 msgid "Filters and pages"
 msgstr "Filter und Seiten"
 
-#: blocks/events/edit.js:102
+#: blocks/events/edit.js:101
 msgid "Show filter links and date range"
 msgstr "Filterlinks und Zeitraum anzeigen"
 
-#: blocks/events/edit.js:103
+#: blocks/events/edit.js:102
 msgid "Show search field"
 msgstr "Suchfeld anzeigen"
 
-#: blocks/events/edit.js:104
+#: blocks/events/edit.js:103
 msgid "Show page links"
 msgstr "Seitenlinks anzeigen"
 
@@ -2264,11 +2168,11 @@ msgstr "Beschriftung über der Karte"
 msgid "Leave empty for \"Next event\"."
 msgstr "Leer lassen für „Nächster Termin“."
 
-#: blocks/next-event/edit.js:75
+#: blocks/next-event/edit.js:74
 msgid "Show \"Details\" button"
 msgstr "Button „Details“ anzeigen"
 
-#: blocks/next-event/edit.js:91
+#: blocks/next-event/edit.js:90
 msgid ""
 "There is no upcoming event. The page shows nothing here until there is one."
 msgstr ""
@@ -2283,12 +2187,11 @@ msgstr "Termindetails"
 #: blocks/event-single/block.json
 msgctxt "block description"
 msgid ""
-"The detail page of the current event: date, venue, performers, tickets, "
-"description and further events. Meant for the single event template."
+"The detail page of the current event: date, venue, description, link and "
+"further events. Meant for the single event template."
 msgstr ""
-"Die Detailseite des aktuellen Termins: Datum, Ort, Mitwirkende, Tickets, "
-"Beschreibung und weitere Termine. Gedacht für die Vorlage „Einzelner "
-"Termin“."
+"Die Detailseite des aktuellen Termins: Datum, Ort, Beschreibung, Link und "
+"weitere Termine. Gedacht für die Vorlage des einzelnen Termins."
 
 #: blocks/event/block.json
 msgctxt "block title"

@@ -33,14 +33,10 @@ final class ApiPublishTest extends IntegrationTestCase
     }
 
     /** @param array<string, mixed> $params */
-    private function send(array $params, int $id = 0, bool $editor = false): WP_REST_Response
+    private function send(array $params, int $id = 0): WP_REST_Response
     {
         $request = new WP_REST_Request('POST', '/wp/v2/dinkycal-events' . ($id > 0 ? '/' . $id : ''));
         $request->set_body_params($params);
-
-        if ($editor) {
-            $request->set_header('X-WP-Nonce', wp_create_nonce('wp_rest'));
-        }
 
         return rest_do_request($request);
     }
@@ -79,11 +75,5 @@ final class ApiPublishTest extends IntegrationTestCase
         $id = $this->create_event();
 
         $this->assertSame(200, $this->send(['title' => 'C', 'status' => 'publish'], $id)->get_status());
-    }
-
-    public function testTheEditorIsNotHeldBack(): void
-    {
-        // The block editor publishes first and sends the form (date, category) afterwards.
-        $this->assertSame(201, $this->send(['title' => 'D', 'status' => 'publish'], 0, true)->get_status());
     }
 }

@@ -5,7 +5,7 @@
   "title": "Event details",
   "category": "widgets",
   "icon": "calendar-alt",
-  "description": "The detail page of the current event: date, venue, performers, tickets, description and further events. Meant for the single event template.",
+  "description": "The detail page of the current event: date, venue, description, link and further events. Meant for the single event template.",
   "textdomain": "dinkycal",
   "editorScript": "file:./edit.js",
   "render": "file:./render.php",

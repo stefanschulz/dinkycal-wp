@@ -16,7 +16,7 @@ final class Fields {
 
 	public const PREFIX = '_dinkycal_';
 
-	public const MAX_LINKS = 8;
+	public const MAX_LINKS = 1;
 
 	/**
 	 * All meta fields without prefix.
@@ -29,11 +29,6 @@ final class Fields {
 		'venue_id',
 		'location',
 		'address',
-		'performers',
-		'price',
-		'price_amount',
-		'ticket_label',
-		'ticket_url',
 		'links',
 		'notice',
 		'notice_text',

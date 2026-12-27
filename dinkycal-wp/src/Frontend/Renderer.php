@@ -30,7 +30,7 @@ final class Renderer {
 	/**
 	 * Default configuration of a list.
 	 *
-	 * @return array{scope: string, category: string, club: bool, tag: string, limit: int, show_filter: bool, show_search: bool, show_pagination: bool, group_by_month: bool, show_details_link: bool, show_image: bool, show_performers: bool, layout: string, archive: bool}
+	 * @return array{scope: string, category: string, club: bool, tag: string, limit: int, show_filter: bool, show_search: bool, show_pagination: bool, group_by_month: bool, show_details_link: bool, show_image: bool, layout: string, archive: bool}
 	 */
 	public static function defaults(): array {
 		return array(
@@ -45,7 +45,6 @@ final class Renderer {
 			'group_by_month'    => false,
 			'show_details_link' => false,
 			'show_image'        => false,
-			'show_performers'   => true,
 			'layout'            => 'list',
 			'archive'           => false,
 		);
@@ -54,7 +53,7 @@ final class Renderer {
 	/**
 	 * Configuration of the archive page, from the settings.
 	 *
-	 * @return array{scope: string, category: string, club: bool, tag: string, limit: int, show_filter: bool, show_search: bool, show_pagination: bool, group_by_month: bool, show_details_link: bool, show_image: bool, show_performers: bool, layout: string, archive: bool}
+	 * @return array{scope: string, category: string, club: bool, tag: string, limit: int, show_filter: bool, show_search: bool, show_pagination: bool, group_by_month: bool, show_details_link: bool, show_image: bool, layout: string, archive: bool}
 	 */
 	public static function archive_config(): array {
 		return array_merge(
@@ -74,7 +73,7 @@ final class Renderer {
 	 * Merge and validate configuration values (shortcode attributes, block attributes).
 	 *
 	 * @param array<string, mixed> $atts Values (snake_case keys of {@see Renderer::defaults()}).
-	 * @return array{scope: string, category: string, club: bool, tag: string, limit: int, show_filter: bool, show_search: bool, show_pagination: bool, group_by_month: bool, show_details_link: bool, show_image: bool, show_performers: bool, layout: string, archive: bool}
+	 * @return array{scope: string, category: string, club: bool, tag: string, limit: int, show_filter: bool, show_search: bool, show_pagination: bool, group_by_month: bool, show_details_link: bool, show_image: bool, layout: string, archive: bool}
 	 */
 	public static function normalize( array $atts ): array {
 		$config = array_merge( self::defaults(), array_intersect_key( $atts, self::defaults() ) );
@@ -93,7 +92,6 @@ final class Renderer {
 			'group_by_month'    => Validation::bool( $config['group_by_month'] ),
 			'show_details_link' => Validation::bool( $config['show_details_link'] ),
 			'show_image'        => Validation::bool( $config['show_image'] ),
-			'show_performers'   => Validation::bool( $config['show_performers'] ),
 			'layout'            => in_array( $config['layout'], self::LAYOUTS, true ) ? (string) $config['layout'] : 'list',
 			'archive'           => Validation::bool( $config['archive'] ),
 		);
@@ -122,7 +120,7 @@ final class Renderer {
 		if ( $config['archive'] ) {
 			// The archive takes scope, filters, paging and grouping from the settings and the URL; the block only
 			// decides how each event looks.
-			return self::archive( array_intersect_key( $config, array_flip( array( 'layout', 'show_details_link', 'show_image', 'show_performers' ) ) ) );
+			return self::archive( array_intersect_key( $config, array_flip( array( 'layout', 'show_details_link', 'show_image' ) ) ) );
 		}
 
 		$request = $interactive ? Params::from_request() : Params::parse( array() );

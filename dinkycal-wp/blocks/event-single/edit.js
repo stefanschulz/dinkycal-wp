@@ -15,7 +15,7 @@
                 'div',
                 blockProps,
                 el('strong', null, __('Event details', 'dinkycal')),
-                el('p', null, __('Title, date, venue, performers, tickets, description and further events of the event are shown here.', 'dinkycal'))
+                el('p', null, __('Title, date, venue, description, link and further events of the event are shown here.', 'dinkycal'))
             );
         },
         save: function () {

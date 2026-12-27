@@ -86,7 +86,7 @@ final class ImportTest extends IntegrationTestCase
         $this->assertSame('19:00', $meta['time_from']);
         $this->assertSame('21:00', $meta['time_to']);
         $this->assertSame('publish', $cancelled->post_status);
-        $this->assertCount(2, $meta['links']);
+        $this->assertCount(1, $meta['links']);
         $this->assertStringContainsString('Zeven', VenueRepository::address_of($meta['venue_id']));
 
         $tour = $this->eventByTitle('Konzert mit Bridge to Imla');
@@ -134,7 +134,7 @@ final class ImportTest extends IntegrationTestCase
 
     public function testAnExistingEventIsNeverUpdated(): void
     {
-        $id = $this->create_event(['date_from' => '2026-12-05', 'time_from' => '19:30', 'performers' => 'Local edit'], ['post_title' => 'Concert']);
+        $id = $this->create_event(['date_from' => '2026-12-05', 'time_from' => '19:30', 'notice_text' => 'Local edit'], ['post_title' => 'Concert']);
 
         $result = $this->import_document($this->export_document([
             $this->export_event(1, ['title' => 'concert', 'time_from' => '19:30:00', 'description' => '<p>From the file</p>']),
@@ -142,7 +142,7 @@ final class ImportTest extends IntegrationTestCase
 
         $this->assertSame(1, $result['events_existing']);
         $this->assertSame(0, $result['events_created']);
-        $this->assertSame('Local edit', EventMeta::get($id)['performers']);
+        $this->assertSame('Local edit', EventMeta::get($id)['notice_text']);
         $this->assertSame('', get_post_field('post_content', $id));
     }
 
@@ -344,7 +344,6 @@ final class ImportTest extends IntegrationTestCase
         $this->assertSame([['label' => 'Website', 'url' => 'https://example.org/info']], $meta['links']);
         $this->assertSame('changed', $meta['notice']);
         $this->assertSame('New hall', $meta['notice_text']);
-        $this->assertSame('', $meta['performers']);
         $this->assertFalse(Tags::is_club($this->eventByTitle('From Joomla')->ID));
     }
 
@@ -356,9 +355,6 @@ final class ImportTest extends IntegrationTestCase
                 'link'  => 'https://example.org/first',
                 'notice' => 'changed',
                 'ext'   => [
-                    'performers' => 'Lunaar',
-                    'price'      => 'free',
-                    'ticket'     => ['label' => 'Register', 'url' => 'mailto:info@example.org'],
                     'links'      => [['label' => 'Own', 'url' => 'https://example.org/own']],
                     'club_event' => true,
                     'notice'     => 'postponed',
@@ -368,10 +364,6 @@ final class ImportTest extends IntegrationTestCase
 
         $meta = EventMeta::get($this->eventByTitle('Plugin export')->ID);
 
-        $this->assertSame('Lunaar', $meta['performers']);
-        $this->assertSame('free', $meta['price']);
-        $this->assertSame('mailto:info@example.org', $meta['ticket_url']);
-        $this->assertSame('Register', $meta['ticket_label']);
         $this->assertSame([['label' => 'Own', 'url' => 'https://example.org/own']], $meta['links'], 'the list wins over the old single link');
         $this->assertTrue(Tags::is_club($this->eventByTitle('Plugin export')->ID));
         $this->assertSame('postponed', $meta['notice'], 'the original type wins over the Joomla-compatible one');

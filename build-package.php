@@ -38,6 +38,7 @@ $iterator = new RecursiveIteratorIterator(
 $handbook = __DIR__ . '/.doc/USER_GUIDE.md';
 if (file_exists($handbook)) {
     $zip->addFile($handbook, 'dinkycal-wp/docs/redaktion.md');
+    $zip->addFile(__DIR__ . '/.doc/USER_GUIDE.en.md', 'dinkycal-wp/docs/editors.md');
 }
 
 foreach ($iterator as $file) {

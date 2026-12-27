@@ -6,7 +6,7 @@ GPL-3.0-or-later. Built for the schallwende e. V. website. Requires WordPress 7.
 
 ## Features
 
-- Manage events with start and end dates, optional times, categories, any number of tags, a featured image, a description, ticket and info links, and flag them with a notice badge (cancelled, sold out, programme change, postponed).
+- Manage events with start and end dates, optional times, categories, any number of tags, a featured image, a description, one link, and flag them with a notice badge (cancelled, sold out, programme change, postponed).
 - Keep a shared pool of venues with an address: entered once, reused often; spot duplicates and unused venues, and merge them without losing a single event. The event page links the venue to OpenStreetMap and can show a map picture stored on your own site.
 - Group the same show on several dates into a tour: every date keeps its own venue and description, and each date's page lists the other upcoming dates of the tour.
 - Show the calendar your way: an event list with upcoming or past entries, category, tag and club filters, search, date range, month grouping, paging, and a list or card layout; place events anywhere with blocks (event list, next event, single event) or shortcodes.
@@ -20,7 +20,7 @@ GPL-3.0-or-later. Built for the schallwende e. V. website. Requires WordPress 7.
 Download `dinkycal-wp-<version>.zip` (see `php build-package.php`, SHA-256 file alongside), upload it under *Plugins → Add New → Upload*, activate. Events appear under **Events**; the list is at `/termine/` (the address can be changed in the settings), the calendar feed at `/termine/feed.ics`.
 
 ## Documentation
-- Editors: [.doc/USER_GUIDE.md](.doc/USER_GUIDE.md) (German; also shown under *Events → Handbook*)
+- Editors: [.doc/USER_GUIDE.md](.doc/USER_GUIDE.md) (German) and [.doc/USER_GUIDE.en.md](.doc/USER_GUIDE.en.md) (English); shown under *Events → Handbook* in the language of the user
 - Theme authors: [.doc/THEME_GUIDE.md](.doc/THEME_GUIDE.md) – markup contract, overrides, hooks, skin
 - Exchange format: [.doc/AUSTAUSCHFORMAT.md](.doc/AUSTAUSCHFORMAT.md)
 - Developers: [.doc/DEVELOPER_GUIDE.md](.doc/DEVELOPER_GUIDE.md), [.doc/ARCHITECTURE.md](.doc/ARCHITECTURE.md)

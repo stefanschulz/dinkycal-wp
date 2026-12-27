@@ -48,6 +48,17 @@ final class HandbookTest extends IntegrationTestCase
         $this->assertStringNotContainsString('href="THEME.md"', $html, 'relative file links make no sense inside the admin');
     }
 
+    public function testGermanUsersReadTheGermanHandbookAndOthersTheEnglishOne(): void
+    {
+        $german = static fn () => 'de_DE';
+        add_filter('locale', $german);
+        $source = Handbook::source();
+        remove_filter('locale', $german);
+
+        $this->assertMatchesRegularExpression('/(redaktion|USER_GUIDE)\.md$/', $source);
+        $this->assertMatchesRegularExpression('/(editors|USER_GUIDE\.en)\.md$/', Handbook::source());
+    }
+
     public function testTheRealHandbookConverts(): void
     {
         $source = Handbook::source();
@@ -69,7 +80,7 @@ final class HandbookTest extends IntegrationTestCase
         $html = (string) ob_get_clean();
 
         $this->assertStringContainsString('dinkycal-handbook', $html);
-        $this->assertStringContainsString('Einen Termin anlegen', $html);
+        $this->assertStringContainsString('Add an event', $html);
     }
 
     public function testNoAccessWithoutTheCapability(): void

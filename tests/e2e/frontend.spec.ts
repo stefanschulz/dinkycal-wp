@@ -55,7 +55,7 @@ test('chips are links: club events, archive and back', async ({ page }) => {
     await expect(page.locator('.dinkycal-event-title').first()).toHaveText('E2E Konzert A');
 });
 
-test('search finds performers and works without JavaScript', async ({ browser }) => {
+test('search finds the location and works without JavaScript', async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
 

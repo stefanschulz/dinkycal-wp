@@ -60,7 +60,7 @@ final class FrontendListTest extends IntegrationTestCase
         $term  = (int) term_exists('verein', CategoryTaxonomy::NAME)['term_id'];
 
         $id = $this->create_event(
-            ['date_from' => '2026-12-05', 'time_from' => '10:30', 'venue_id' => (string) $venue, 'performers' => 'Lunaar (Dirk Scussel)', 'club_event' => true, 'notice' => 'cancelled'],
+            ['date_from' => '2026-12-05', 'time_from' => '10:30', 'venue_id' => (string) $venue, 'club_event' => true, 'notice' => 'cancelled'],
             ['post_title' => '29. EM-Breakfast']
         );
         wp_set_object_terms($id, [$term], CategoryTaxonomy::NAME);
@@ -83,7 +83,6 @@ final class FrontendListTest extends IntegrationTestCase
         $this->assertSame('Saturday, December 5, 2026, 10:30', $xp->query('.//p[@class="dinkycal-event-date"]/time', $li)->item(0)->textContent);
         $this->assertStringContainsString('Gasthaus Goeke', $xp->query('.//p[@class="dinkycal-event-location"]', $li)->item(0)->textContent);
         $this->assertStringContainsString('Bochum-Grumme', $xp->query('.//p[@class="dinkycal-event-location"]', $li)->item(0)->textContent);
-        $this->assertSame('Lunaar (Dirk Scussel)', $xp->query('.//p[@class="dinkycal-event-performers"]', $li)->item(0)->textContent);
         $this->assertSame('Club', $xp->query('.//p[@class="dinkycal-event-category"]', $li)->item(0)->textContent);
 
         // Badges carry text, not only colour.
@@ -111,7 +110,7 @@ final class FrontendListTest extends IntegrationTestCase
         $html = $this->list();
         $xp   = $this->dom($html);
 
-        foreach (['dinkycal-event-location', 'dinkycal-event-performers', 'dinkycal-event-category', 'dinkycal-badge'] as $class) {
+        foreach (['dinkycal-event-location', 'dinkycal-event-category', 'dinkycal-badge'] as $class) {
             $this->assertSame(0, $xp->query('//*[contains(@class,"' . $class . '")]')->length, $class);
         }
         $this->assertSame('Saturday, December 5, 2026', $xp->query('//p[@class="dinkycal-event-date"]/time')->item(0)->textContent, 'no time -> no time text');
@@ -209,7 +208,7 @@ final class FrontendListTest extends IntegrationTestCase
 
     public function testRequestParametersFilterTheListWhenInteractive(): void
     {
-        $this->create_event(['date_from' => '2026-12-05', 'club_event' => true, 'performers' => 'Lunaar'], ['post_title' => 'Club night']);
+        $this->create_event(['date_from' => '2026-12-05', 'club_event' => true, 'location' => 'Lunaar'], ['post_title' => 'Club night']);
         $this->create_event(['date_from' => '2026-12-06'], ['post_title' => 'Concert']);
         $this->create_event(['date_from' => '2027-02-01'], ['post_title' => 'Far away']);
 
@@ -320,12 +319,11 @@ final class FrontendListTest extends IntegrationTestCase
         $this->assertStringContainsString('dinkycal-card-list', $this->list('layout="cards"'));
         $this->assertStringContainsString('dinkycal-card', $this->list('layout="cards"'));
         $this->assertStringNotContainsString('dinkycal-card', $this->list('layout="bogus"'));
-        $this->assertStringNotContainsString('dinkycal-event-performers', $this->list('performers="0"'));
     }
 
     public function testBlockRendersTheSameMarkup(): void
     {
-        $this->create_event(['date_from' => '2026-12-05', 'performers' => 'Lunaar'], ['post_title' => 'Block event']);
+        $this->create_event(['date_from' => '2026-12-05'], ['post_title' => 'Block event']);
         $this->create_event(['date_from' => '2026-12-06'], ['post_title' => 'Second']);
 
         $html = do_blocks('<!-- wp:dinkycal/events {"limit":1,"showDetailsLink":true} /-->');
@@ -390,7 +388,7 @@ final class FrontendListTest extends IntegrationTestCase
         $venue = $this->create_venue('Venue', 'Street 1');
 
         for ($i = 1; $i <= 20; $i++) {
-            $id = $this->create_event(['date_from' => '2026-12-' . sprintf('%02d', $i + 1), 'venue_id' => (string) $venue, 'performers' => 'P' . $i]);
+            $id = $this->create_event(['date_from' => '2026-12-' . sprintf('%02d', $i + 1), 'venue_id' => (string) $venue . $i]);
             wp_set_object_terms($id, [$term], CategoryTaxonomy::NAME);
         }
 

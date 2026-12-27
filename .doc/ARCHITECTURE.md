@@ -55,7 +55,6 @@ Transient je Benutzer. Der Block-Editor speichert Meta-Boxen per POST, der auf e
 - **Blöcke/Shortcodes** nutzen eine eigene Abfrage; URL-Parameter gelten dort nur, wenn die Liste interaktiv ist (Filter, Suche oder Seitenblätterung aktiv). Ohne diese Optionen ist die Liste statisch und vom Request unabhängig.
 - **Zeit:** „heute“ = `Time::today()`; Datum/Uhrzeit werden als schwebende Werte ohne Zeitzonenverschiebung formatiert (`Frontend/Format`: UTC-Formatierung, Namen über `wp_date`). „Uhr“ gehört in das WordPress-Zeitformat (`H:i \U\h\r`), nicht ins Plugin. Sortierung: `date_from`, dann `time_from` (Termine ohne Uhrzeit zuerst), dann Titel; kommend aufsteigend, Archiv absteigend.
 - **Performance:** Orte, Kategorien, Meta und Beitragsbilder werden vorab geladen; < 15 zusätzliche Abfragen für 20 Termine (Test). Stylesheet nur bei Ausgabe einer Liste.
-- **Suche** erweitert gegenüber der Spec: auch das Feld „Mitwirkende“ (Künstler sind der häufigste Suchbegriff).
 - **A11y:** axe (WCAG 2 A/AA, 2.1/2.2 AA) im E2E-Test; das Plugin-CSS sorgt für 24 px Zielgröße der Seitenlinks.
 
 ## Detailseite (M4)
@@ -110,7 +109,6 @@ Transient je Benutzer. Der Block-Editor speichert Meta-Boxen per POST, der auf e
 - **Stapelaktionen mit Wert** (`Admin/EventBulk`): Aktionen der Liste führen auf eine versteckte Bestätigungsseite (Anzahl, Wertfeld, Nonce); `EventBulk::apply()` prüft Kategorie/Ort/Tour-Schlüssel und ändert nur Termine, die der Nutzer bearbeiten darf.
 - **Feeds**: `Feeds/EventFeed` ordnet den WordPress-Feed des Archivs (`pre_get_posts`, nur Feed + Beitragstyp) nach Termindatum, Titel mit Datum, Datum/Ort vor dem Text. `Frontend/LegacyRedirects` (Einstellung, Standard aus) leitet alte Adressen nur bei 404 um.
 - **Klick-Karte**: `map_mode=click`; Platzhalter im Template `event-single.php`, `assets/js/map.js` (ES5, `defer`) lädt erst nach dem Klick Leaflet (`assets/vendor/leaflet`, BSD-2) und fragt Nominatim; Kacheln von `tile.openstreetmap.org`; Marker als `circleMarker` (keine Bilddateien). Ohne JavaScript bleibt der OSM-Link (`<noscript>`).
-- **Eintrittsbetrag** `price_amount` (Dezimalstring, `Validation::amount()`), im Austauschformat unter `ext.price_amount`, im JSON-LD als `offers` (Währung per Filter, Verfügbarkeit aus dem Hinweis).
 - **Handbuch** (`Admin/Handbook`, `Support/MiniMarkdown`): `docs/redaktion.md` (der Build kopiert `.doc/USER_GUIDE.md` hinein; im Entwicklungs-Checkout wird das Original gelesen). Der Konverter versteht nur die im Handbuch verwendeten Markdown-Elemente und maskiert alles andere.
 - **Alt-Termine**: `bin/convert-legacy-events.py` (einmalig, außerhalb des Plugins).
 

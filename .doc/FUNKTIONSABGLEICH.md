@@ -46,7 +46,7 @@ Detailseite · Export JSON/ZIP/ICS, Import mit Probelauf, Dateien auf dem Server
 
 ## 4. Nur in WP
 
-Öffentlicher ICS-Feed und „Zum Kalender hinzufügen“, RSS/Atom, JSON-LD, Open Graph, Mitwirkende, Eintritt/Preis/Tickets,
+Öffentlicher ICS-Feed und „Zum Kalender hinzufügen“, RSS/Atom, JSON-LD, Open Graph, 
 mehrere Links, Hinweis „verschoben“, Club-Tag, Kartenlayout, Block „Nächster Termin“, Handbuch im Backend, WP-CLI.
 
 ## 5. Korrekturen an früheren Angaben
