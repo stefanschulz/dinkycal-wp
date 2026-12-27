@@ -1,6 +1,10 @@
 # DinkyCal WP – Projektstatus
 
-**Version**: 1.1.0 (vorbereitet, noch nicht veröffentlicht) · **Stand**: 2026-12-27
+**Version**: 1.1.0 (veröffentlicht als `v1.1.0`) · **Stand**: 2026-12-27
+
+## Release 1.1.0
+
+Geprüft am 2026-12-27: phpcs und PHPStan sauber, 76 Unit-, 377 Integrations- und 81 E2E-Tests grün, CI und Release-Lauf grün. Bearbeitung in der klassischen Ansicht, Kartenbilder, Handbuch auf Deutsch und Englisch, Terminfelder wie DinkyCal J! (PLAN A14–A16). Das Ortsformular mit den echten OpenStreetMap-Diensten hat der Auftraggeber geprüft.
 
 ## Release 1.0.0
 
